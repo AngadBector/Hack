@@ -1307,10 +1307,10 @@ body.water-theme .section-title {
     background-clip: text;
 }
 
-/* Glass Cards */
+/* Enhanced Glass Cards with Live Effects */
 .glass-card {
     background: var(--glass-bg);
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(12px);
     border-radius: var(--radius-lg);
     border: 1px solid var(--glass-border);
     box-shadow: var(--shadow-lg);
@@ -1319,7 +1319,23 @@ body.water-theme .section-title {
     overflow: hidden;
 }
 
-/* Animated border effect */
+/* Live data pulse effect */
+.glass-card.live-data {
+    animation: liveDataPulse 3s ease-in-out infinite;
+}
+
+@keyframes liveDataPulse {
+    0%, 100% {
+        box-shadow: var(--shadow-lg);
+        border-color: var(--glass-border);
+    }
+    50% {
+        box-shadow: 0 8px 32px rgba(var(--theme-primary), 0.3);
+        border-color: rgba(var(--theme-primary), 0.4);
+    }
+}
+
+/* Enhanced animated border effect */
 .glass-card::before {
     content: '';
     position: absolute;
@@ -1328,18 +1344,18 @@ body.water-theme .section-title {
     right: -2px;
     bottom: -2px;
     background: linear-gradient(45deg, 
-        rgba(158, 255, 165, 0.3) 0%, 
+        rgba(var(--theme-primary), 0.4) 0%, 
         rgba(255, 255, 255, 0.1) 25%, 
-        rgba(129, 199, 132, 0.2) 50%, 
+        rgba(var(--theme-secondary), 0.3) 50%, 
         rgba(255, 255, 255, 0.1) 75%, 
-        rgba(76, 175, 80, 0.3) 100%
+        rgba(var(--theme-accent), 0.4) 100%
     );
     border-radius: var(--radius-lg);
     z-index: -1;
-    animation: borderGlow 3s ease-in-out infinite;
+    animation: borderGlow 4s ease-in-out infinite;
 }
 
-/* Shimmer effect */
+/* Enhanced shimmer effect */
 .glass-card::after {
     content: '';
     position: absolute;
@@ -1349,31 +1365,44 @@ body.water-theme .section-title {
     height: 200%;
     background: linear-gradient(45deg, 
         transparent 30%, 
-        rgba(255, 255, 255, 0.1) 50%, 
+        rgba(255, 255, 255, 0.15) 50%, 
         transparent 70%
     );
     transform: rotate(45deg);
-    animation: shimmer 4s ease-in-out infinite;
+    animation: shimmer 6s ease-in-out infinite;
     z-index: -1;
 }
 
 @keyframes borderGlow {
     0%, 100% {
-        opacity: 0.5;
+        opacity: 0.6;
         transform: scale(1);
+    }
+    25% {
+        opacity: 0.8;
+        transform: scale(1.01);
     }
     50% {
         opacity: 1;
         transform: scale(1.02);
+    }
+    75% {
+        opacity: 0.8;
+        transform: scale(1.01);
     }
 }
 
 @keyframes shimmer {
     0% {
         transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
     }
     100% {
         transform: translateX(100%) translateY(100%) rotate(45deg);
+        opacity: 0;
     }
 }
 
