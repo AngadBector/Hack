@@ -1,0 +1,116 @@
+<!-- AI Chatbot Modal -->
+<div id="aiChatbotModal" class="modal chatbot-modal">
+    <div class="modal-content chatbot-content">
+        <div class="modal-header chatbot-header">
+            <div class="chatbot-title">
+                <div class="chatbot-avatar"><i class="fas fa-robot"></i></div>
+                <div class="chatbot-info">
+                    <h3><i class="fas fa-brain"></i> INNOVENGERS AI Chatbot</h3>
+                    <div class="chatbot-status">
+                        <span class="status-indicator online"></span>
+                        <span>AI Assistant Online - Ready to help</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-controls">
+                <select id="chatbotLanguage" class="language-select">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="hi">🇮🇳 हिंदी</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="de">🇩🇪 Deutsch</option>
+                    <option value="pt">🇧🇷 Português</option>
+                    <option value="ja">🇯🇵 日本語</option>
+                    <option value="ko">🇰🇷 한국어</option>
+                </select>
+                <button class="voice-toggle" id="voiceToggle" title="Toggle Voice">
+                    <span class="voice-icon">🎤</span>
+                </button>
+                <span class="modal-close chatbot-close">&times;</span>
+            </div>
+        </div>
+        
+        <div class="chatbot-body">
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message bot-message welcome-message">
+                    <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            <p><strong>🤖 Hello! I'm your INNOVENGERS AI Chatbot.</strong></p>
+                            <p>I'm an intelligent assistant powered by AI to help you with environmental tasks. I can assist you with:</p>
+                            <ul>
+                                <li>🌱 Environmental task guidance and completion</li>
+                                <li>🌍 Air pollution and water conservation tips</li>
+                                <li>📋 Step-by-step task instructions</li>
+                                <li>🏆 Rewards system and points tracking</li>
+                                <li>📝 Environmental issue reporting guidance</li>
+                                <li>🎯 Personalized environmental recommendations</li>
+                            </ul>
+                            <p><i class="fas fa-brain"></i> <strong>Ask me anything about environmental protection - I'm here to help!</strong></p>
+                        </div>
+                        <div class="message-actions">
+                            <button class="quick-action" onclick="sendQuickMessage('How do I complete environmental tasks?')">
+                                📋 Task Help
+                            </button>
+                            <button class="quick-action" onclick="sendQuickMessage('Tell me about air pollution')">
+                                🌬️ Air Pollution
+                            </button>
+                            <button class="quick-action" onclick="sendQuickMessage('How do I earn rewards?')">
+                                🏆 Rewards
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="voice-indicator" id="voiceIndicator">
+                <div class="voice-animation">
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                </div>
+                <span class="voice-text">Listening...</span>
+            </div>
+        </div>
+        
+        <div class="chatbot-footer">
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" class="chat-input" 
+                       placeholder="Ask me about environmental tasks, pollution, or rewards..." 
+                       maxlength="500">
+                <button id="voiceInputBtn" class="voice-input-btn" title="Voice Input">
+                    🎤
+                </button>
+                <button id="sendChatBtn" class="send-chat-btn" title="Send Message">
+                    📤
+                </button>
+            </div>
+            <div class="chat-footer-info">
+                <span class="typing-indicator" id="typingIndicator">
+                    <span class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                    AI is typing...
+                </span>
+                <div class="chat-info">
+                    <span>🔒 Your conversations are private</span>
+                    <span>•</span>
+                    <span>🌍 Multilingual support</span>
+                    <span>•</span>
+                    <span>🎤 Voice enabled</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Chatbot Floating Button -->
+<div class="chatbot-float-btn" id="chatbotFloatBtn" title="Open AI Chatbot Assistant">
+    <div class="float-btn-icon"><i class="fas fa-robot"></i></div>
+    <div class="float-btn-pulse"></div>
+    <div class="notification-badge" id="chatbotBadge">AI</div>
+</div>

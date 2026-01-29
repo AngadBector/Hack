@@ -1,0 +1,405 @@
+/* Fixed Advertisement Box Styles */
+
+.fixed-ad-container {
+    position: fixed;
+    top: 80px; /* Below navbar */
+    right: 20px;
+    width: 220px; /* Reduced from 300px */
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(248, 255, 248, 0.98) 50%,
+        rgba(240, 248, 255, 0.95) 100%);
+    backdrop-filter: blur(15px);
+    border-radius: 12px; /* Reduced from 15px */
+    box-shadow: 
+        0 10px 25px rgba(76, 175, 80, 0.15), /* Reduced shadow */
+        0 6px 15px rgba(33, 150, 243, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(76, 175, 80, 0.2);
+    z-index: 1000;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: slideInRight 0.8s ease-out;
+}
+
+/* Water theme styling for fixed advertisement */
+body.water-theme .fixed-ad-container {
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(240, 248, 255, 0.98) 50%,
+        rgba(227, 242, 253, 0.95) 100%);
+    box-shadow: 
+        0 10px 25px rgba(33, 150, 243, 0.15),
+        0 6px 15px rgba(76, 175, 80, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+.fixed-ad-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 20px 40px rgba(76, 175, 80, 0.2),
+        0 12px 25px rgba(33, 150, 243, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Water theme hover effect */
+body.water-theme .fixed-ad-container:hover {
+    box-shadow: 
+        0 20px 40px rgba(33, 150, 243, 0.2),
+        0 12px 25px rgba(76, 175, 80, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Environmental background pattern */
+.fixed-ad-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(76, 175, 80, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(33, 150, 243, 0.05) 0%, transparent 50%);
+    z-index: -1;
+}
+
+/* Water theme background pattern */
+body.water-theme .fixed-ad-container::before {
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(33, 150, 243, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(76, 175, 80, 0.05) 0%, transparent 50%);
+}
+
+.fixed-ad-header {
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+    color: white;
+    padding: 8px 12px; /* Reduced from 12px 15px */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Water theme header styling */
+body.water-theme .fixed-ad-header {
+    background: linear-gradient(135deg, #2196F3, #42A5F5);
+}
+
+.fixed-ad-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 15px 15px;
+    animation: floatingPattern 15s linear infinite;
+    z-index: 0;
+}
+
+@keyframes floatingPattern {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(15px, 15px); }
+}
+
+.fixed-ad-close {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    color: #333;
+    font-size: 16px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 1002;
+    user-select: none;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.fixed-ad-close:hover {
+    background: rgba(255, 255, 255, 1);
+    border-color: rgba(255, 255, 255, 1);
+    transform: scale(1.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    color: #d32f2f;
+}
+
+.fixed-ad-close:active {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 1);
+    color: #d32f2f;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.fixed-ad-close i {
+    pointer-events: none;
+    font-size: 14px;
+}
+
+.fixed-ad-title {
+    font-size: 0.85rem; /* Reduced from 1rem */
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px; /* Reduced from 8px */
+    z-index: 1;
+    position: relative;
+}
+
+.fixed-ad-subtitle {
+    font-size: 0.7rem; /* Reduced from 0.75rem */
+    opacity: 0.9;
+    margin: 2px 0 0 0; /* Reduced from 3px */
+    z-index: 1;
+    position: relative;
+}
+
+.fixed-ad-content {
+    padding: 10px; /* Reduced from 15px */
+}
+
+.fixed-ad-message {
+    text-align: center;
+    margin-bottom: 10px; /* Reduced from 15px */
+}
+
+.fixed-ad-message h4 {
+    color: #2E7D32;
+    font-size: 0.8rem; /* Reduced from 0.95rem */
+    margin: 0 0 6px 0; /* Reduced from 8px */
+    font-weight: 600;
+}
+
+/* Water theme message title */
+body.water-theme .fixed-ad-message h4 {
+    color: #1976D2;
+}
+
+.fixed-ad-message p {
+    color: #555;
+    font-size: 0.7rem; /* Reduced from 0.8rem */
+    line-height: 1.3; /* Reduced from 1.4 */
+    margin: 0;
+}
+
+.fixed-ad-stats {
+    display: flex;
+    gap: 6px; /* Reduced from 8px */
+    margin: 8px 0; /* Reduced from 12px */
+}
+
+.fixed-ad-stat {
+    flex: 1;
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 6px; /* Reduced from 8px */
+    padding: 6px; /* Reduced from 8px */
+    text-align: center;
+    border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.fixed-ad-stat.water {
+    background: rgba(33, 150, 243, 0.1);
+    border-color: rgba(33, 150, 243, 0.2);
+}
+
+.fixed-ad-stat-icon {
+    font-size: 0.9rem; /* Reduced from 1rem */
+    margin-bottom: 1px; /* Reduced from 2px */
+    display: block;
+}
+
+.fixed-ad-stat-number {
+    font-size: 0.75rem; /* Reduced from 0.85rem */
+    font-weight: bold;
+    color: #2E7D32;
+    margin: 0;
+}
+
+/* Water theme stat numbers */
+body.water-theme .fixed-ad-stat-number {
+    color: #1976D2;
+}
+
+.fixed-ad-stat.water .fixed-ad-stat-number {
+    color: #1976D2;
+}
+
+.fixed-ad-stat-label {
+    font-size: 0.6rem; /* Reduced from 0.65rem */
+    color: #666;
+    margin: 1px 0 0 0;
+}
+
+.fixed-ad-sponsor {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 6px; /* Reduced from 8px */
+    padding: 8px; /* Reduced from 10px */
+    margin-top: 8px; /* Reduced from 12px */
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.fixed-ad-sponsor-label {
+    font-size: 0.6rem; /* Reduced from 0.65rem */
+    color: #666;
+    margin-bottom: 4px; /* Reduced from 6px */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.fixed-ad-sponsor-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px; /* Reduced from 8px */
+}
+
+.fixed-ad-sponsor-logo {
+    width: 30px; /* Reduced from 40px */
+    height: 15px; /* Reduced from 20px */
+    object-fit: contain;
+    border-radius: 3px; /* Reduced from 4px */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Reduced shadow */
+}
+
+.fixed-ad-sponsor-info h5 {
+    margin: 0;
+    font-size: 0.7rem; /* Reduced from 0.8rem */
+    color: #2E7D32;
+    font-weight: 600;
+}
+
+/* Water theme sponsor name */
+body.water-theme .fixed-ad-sponsor-info h5 {
+    color: #1976D2;
+}
+
+.fixed-ad-sponsor-info p {
+    margin: 1px 0 0 0;
+    font-size: 0.6rem; /* Reduced from 0.65rem */
+    color: #666;
+}
+
+.fixed-ad-cta {
+    margin-top: 8px; /* Reduced from 12px */
+}
+
+.fixed-ad-btn {
+    width: 100%;
+    padding: 6px 12px; /* Reduced from 8px 15px */
+    border: none;
+    border-radius: 5px; /* Reduced from 6px */
+    font-size: 0.7rem; /* Reduced from 0.8rem */
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px; /* Reduced from 6px */
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+    color: white;
+}
+
+/* Water theme button */
+body.water-theme .fixed-ad-btn {
+    background: linear-gradient(135deg, #2196F3, #42A5F5);
+}
+
+.fixed-ad-btn:hover {
+    background: linear-gradient(135deg, #45a049, #5cb85c);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(76, 175, 80, 0.3);
+}
+
+/* Water theme button hover */
+body.water-theme .fixed-ad-btn:hover {
+    background: linear-gradient(135deg, #1976D2, #1E88E5);
+    box-shadow: 0 3px 8px rgba(33, 150, 243, 0.3);
+}
+
+/* Slide in animation */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide out animation */
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+.fixed-ad-container.closing {
+    animation: slideOutRight 0.5s ease-in forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .fixed-ad-container {
+        width: 200px; /* Reduced from 280px */
+        right: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .fixed-ad-container {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        margin: 15px auto; /* Reduced from 20px */
+        max-width: 280px; /* Reduced from 350px */
+        animation: none;
+    }
+    
+    .fixed-ad-container:hover {
+        transform: none;
+    }
+}
+
+/* Hide on very small screens */
+@media (max-width: 480px) {
+    .fixed-ad-container {
+        display: none;
+    }
+}
+
+/* Accessibility */
+.fixed-ad-container:focus-within {
+    outline: 2px solid #4CAF50;
+    outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .fixed-ad-container,
+    .fixed-ad-header::before,
+    .fixed-ad-btn {
+        animation: none;
+        transition: none;
+    }
+}

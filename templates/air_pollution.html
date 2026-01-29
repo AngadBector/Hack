@@ -1,0 +1,441 @@
+{% extends "base.html" %}
+
+{% block title %}Air Pollution Dashboard | INNOVENGERS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Hero Section -->
+    <section class="dashboard-hero air-theme">
+        <div class="container">
+            <div class="hero-content">
+                <h1>🌬️ Air Quality Dashboard</h1>
+                <p>Real-time air pollution monitoring and analysis for Indian cities</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current AQI Section -->
+    <section class="current-status">
+        <div class="container">
+            <div class="status-grid">
+                <div class="status-card main-aqi">
+                    <div class="card-header">
+                        <h2>Current Air Quality Index</h2>
+                        <span class="update-time">Last updated: 2 hours ago</span>
+                    </div>
+                    <div class="aqi-display">
+                        <div class="aqi-number">{{ data.current_aqi }}</div>
+                        <div class="aqi-status status-{{ data.status.lower().replace(' ', '-') }}">
+                            <span class="aqi-emoji">
+                                {% if data.current_aqi <= 50 %}
+                                    😊
+                                {% elif data.current_aqi <= 100 %}
+                                    🙂
+                                {% elif data.current_aqi <= 150 %}
+                                    😐
+                                {% elif data.current_aqi <= 200 %}
+                                    😷
+                                {% elif data.current_aqi <= 300 %}
+                                    😨
+                                {% else %}
+                                    ☠️
+                                {% endif %}
+                            </span>
+                            {{ data.status }}
+                        </div>
+                        <div class="aqi-description">
+                            {% if data.current_aqi <= 50 %}
+                                <strong>😊 Excellent Air Quality!</strong><br>
+                                Air quality is satisfactory, and air pollution poses little or no risk. Perfect for outdoor activities.
+                            {% elif data.current_aqi <= 100 %}
+                                <strong>🙂 Moderate Air Quality</strong><br>
+                                Air quality is acceptable for most people. Sensitive individuals should consider limiting prolonged outdoor activities.
+                            {% elif data.current_aqi <= 150 %}
+                                <strong>😐 Unhealthy for Sensitive Groups</strong><br>
+                                Members of sensitive groups may experience health effects. The general public is less likely to be affected.
+                            {% elif data.current_aqi <= 200 %}
+                                <strong>😷 Unhealthy Air Quality</strong><br>
+                                Some members of the general public may experience health effects; members of sensitive groups may experience more serious health effects.
+                            {% elif data.current_aqi <= 300 %}
+                                <strong>😨 Very Unhealthy Air Quality</strong><br>
+                                Health alert: Everyone may experience more serious health effects. Avoid outdoor activities.
+                            {% else %}
+                                <strong>☠️ Hazardous Air Quality</strong><br>
+                                Emergency conditions: The entire population is more likely to be affected. Stay indoors and avoid all outdoor activities.
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Current Level Indicator with Emoji -->
+                        <div class="current-level-indicator">
+                            <div class="level-emoji-display">
+                                {% if data.current_aqi <= 50 %}
+                                    <div class="level-emoji excellent-level">😊</div>
+                                    <div class="level-text">Good (0-50)</div>
+                                {% elif data.current_aqi <= 100 %}
+                                    <div class="level-emoji moderate-level">🙂</div>
+                                    <div class="level-text">Moderate (51-100)</div>
+                                {% elif data.current_aqi <= 150 %}
+                                    <div class="level-emoji unhealthy-sensitive-level">😐</div>
+                                    <div class="level-text">Unhealthy for Sensitive (101-150)</div>
+                                {% elif data.current_aqi <= 200 %}
+                                    <div class="level-emoji unhealthy-level">😷</div>
+                                    <div class="level-text">Unhealthy (151-200)</div>
+                                {% elif data.current_aqi <= 300 %}
+                                    <div class="level-emoji very-unhealthy-level">😨</div>
+                                    <div class="level-text">Very Unhealthy (201-300)</div>
+                                {% else %}
+                                    <div class="level-emoji hazardous-level">☠️</div>
+                                    <div class="level-text">Hazardous (301+)</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-card aqi-scale">
+                    <h3><i class="fas fa-chart-bar"></i> AQI Scale & Health Impact</h3>
+                    <div class="scale-items">
+                        <div class="scale-item excellent" data-aqi="0-50">
+                            <div class="scale-info">
+                                <div class="scale-emoji">😊</div>
+                                <div class="scale-details">
+                                    <span class="range">0-50</span>
+                                    <span class="label">Good</span>
+                                    <span class="health-impact">Minimal Impact</span>
+                                </div>
+                            </div>
+                            <div class="scale-bar">
+                                <div class="scale-fill excellent-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="scale-item moderate" data-aqi="51-100">
+                            <div class="scale-info">
+                                <div class="scale-emoji">🙂</div>
+                                <div class="scale-details">
+                                    <span class="range">51-100</span>
+                                    <span class="label">Moderate</span>
+                                    <span class="health-impact">Acceptable for most</span>
+                                </div>
+                            </div>
+                            <div class="scale-bar">
+                                <div class="scale-fill moderate-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="scale-item unhealthy-sensitive" data-aqi="101-150">
+                            <div class="scale-info">
+                                <div class="scale-emoji">😐</div>
+                                <div class="scale-details">
+                                    <span class="range">101-150</span>
+                                    <span class="label">Unhealthy for Sensitive</span>
+                                    <span class="health-impact">Sensitive groups affected</span>
+                                </div>
+                            </div>
+                            <div class="scale-bar">
+                                <div class="scale-fill unhealthy-sensitive-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="scale-item unhealthy" data-aqi="151-200">
+                            <div class="scale-info">
+                                <div class="scale-emoji">😷</div>
+                                <div class="scale-details">
+                                    <span class="range">151-200</span>
+                                    <span class="label">Unhealthy</span>
+                                    <span class="health-impact">Everyone affected</span>
+                                </div>
+                            </div>
+                            <div class="scale-bar">
+                                <div class="scale-fill unhealthy-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="scale-item very-unhealthy" data-aqi="201-300">
+                            <div class="scale-info">
+                                <div class="scale-emoji">😨</div>
+                                <div class="scale-details">
+                                    <span class="range">201-300</span>
+                                    <span class="label">Very Unhealthy</span>
+                                    <span class="health-impact">Serious health effects</span>
+                                </div>
+                            </div>
+                            <div class="scale-bar">
+                                <div class="scale-fill very-unhealthy-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="scale-item hazardous" data-aqi="301+">
+                            <div class="scale-info">
+                                <div class="scale-emoji">☠️</div>
+                                <div class="scale-details">
+                                    <span class="range">301+</span>
+                                    <span class="label">Hazardous</span>
+                                    <span class="health-impact">Emergency conditions</span>
+                                </div>
+                            </div>
+                            <div class="scale-bar">
+                                <div class="scale-fill hazardous-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Interactive AQI Indicator -->
+                    <div class="aqi-indicator">
+                        <div class="indicator-title">Current AQI Level</div>
+                        <div class="indicator-scale">
+                            <div class="indicator-track">
+                                <div class="indicator-segments">
+                                    <div class="segment excellent"></div>
+                                    <div class="segment moderate"></div>
+                                    <div class="segment unhealthy-sensitive"></div>
+                                    <div class="segment unhealthy"></div>
+                                    <div class="segment very-unhealthy"></div>
+                                    <div class="segment hazardous"></div>
+                                </div>
+                                <div class="indicator-pointer" id="aqiPointer" style="left: {{ (data.current_aqi / 500 * 100)|round }}%">
+                                    <div class="pointer-value">{{ data.current_aqi }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="indicator-labels">
+                            <span>0</span>
+                            <span>50</span>
+                            <span>100</span>
+                            <span>150</span>
+                            <span>200</span>
+                            <span>300</span>
+                            <span>500+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- City Comparison -->
+    <section class="city-comparison">
+        <div class="container">
+            <h2 class="section-title">City-wise Air Quality Comparison</h2>
+            <div class="cities-grid">
+                {% for city in data.cities %}
+                <div class="city-card">
+                    <div class="city-header">
+                        <h3>{{ city.name }}</h3>
+                        <span class="city-aqi">{{ city.aqi }}</span>
+                    </div>
+                    <div class="city-status">
+                        <div class="status-bar">
+                            <div class="status-fill" style="width: {{ (city.aqi / 300 * 100)|round }}%"></div>
+                        </div>
+                        <span class="status-label status-{{ city.status.lower().replace(' ', '-') }}">
+                            {{ city.status }}
+                        </span>
+                    </div>
+                    <div class="city-actions">
+                        <button class="btn btn-outline btn-sm" onclick="viewCityDetails('{{ city.name }}')">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Historical Trends -->
+    <section class="historical-trends">
+        <div class="container">
+            <h2 class="section-title">Historical Air Quality Trends</h2>
+            <div class="chart-container">
+                <canvas id="aqiTrendChart"></canvas>
+            </div>
+            <div class="trend-insights">
+                <div class="insight-card">
+                    <div class="insight-icon">📈</div>
+                    <div class="insight-content">
+                        <h4>Trend Analysis</h4>
+                        <p>Air quality has shown improvement over the last year with a 12% reduction in average AQI levels.</p>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">🏭</div>
+                    <div class="insight-content">
+                        <h4>Major Contributors</h4>
+                        <p>Vehicle emissions (40%), industrial pollution (30%), and construction dust (20%) are primary sources.</p>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">🌱</div>
+                    <div class="insight-content">
+                        <h4>Improvement Measures</h4>
+                        <p>Government initiatives and public awareness campaigns have contributed to recent improvements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Causes and Solutions -->
+    <section class="causes-solutions">
+        <div class="container">
+            <div class="content-grid">
+                <div class="causes-section">
+                    <h2>🏭 Major Causes of Air Pollution</h2>
+                    <div class="causes-list">
+                        <div class="cause-item">
+                            <div class="cause-icon">🚗</div>
+                            <div class="cause-content">
+                                <h4>Vehicle Emissions</h4>
+                                <p>Cars, trucks, and motorcycles release harmful pollutants including CO, NOx, and particulate matter.</p>
+                                <div class="cause-percentage">40%</div>
+                            </div>
+                        </div>
+                        <div class="cause-item">
+                            <div class="cause-icon">🏭</div>
+                            <div class="cause-content">
+                                <h4>Industrial Pollution</h4>
+                                <p>Factories and power plants emit sulfur dioxide, nitrogen oxides, and other toxic substances.</p>
+                                <div class="cause-percentage">30%</div>
+                            </div>
+                        </div>
+                        <div class="cause-item">
+                            <div class="cause-icon">🏗️</div>
+                            <div class="cause-content">
+                                <h4>Construction Dust</h4>
+                                <p>Building activities generate significant amounts of particulate matter and dust pollution.</p>
+                                <div class="cause-percentage">20%</div>
+                            </div>
+                        </div>
+                        <div class="cause-item">
+                            <div class="cause-icon">🔥</div>
+                            <div class="cause-content">
+                                <h4>Crop Burning</h4>
+                                <p>Agricultural waste burning contributes to seasonal spikes in air pollution levels.</p>
+                                <div class="cause-percentage">10%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="solutions-section">
+                    <h2>🌱 Solutions & Prevention</h2>
+                    <div class="solutions-list">
+                        <div class="solution-item">
+                            <div class="solution-icon">🚌</div>
+                            <div class="solution-content">
+                                <h4>Public Transportation</h4>
+                                <p>Use buses, trains, and metro systems to reduce individual vehicle emissions.</p>
+                                <div class="solution-impact">High Impact</div>
+                            </div>
+                        </div>
+                        <div class="solution-item">
+                            <div class="solution-icon">🌳</div>
+                            <div class="solution-content">
+                                <h4>Plant Trees</h4>
+                                <p>Trees absorb CO2 and filter air pollutants, improving local air quality.</p>
+                                <div class="solution-impact">Medium Impact</div>
+                            </div>
+                        </div>
+                        <div class="solution-item">
+                            <div class="solution-icon">⚡</div>
+                            <div class="solution-content">
+                                <h4>Renewable Energy</h4>
+                                <p>Solar and wind power reduce dependence on fossil fuel-based electricity.</p>
+                                <div class="solution-impact">High Impact</div>
+                            </div>
+                        </div>
+                        <div class="solution-item">
+                            <div class="solution-icon">🏠</div>
+                            <div class="solution-content">
+                                <h4>Energy Efficiency</h4>
+                                <p>Use LED lights, efficient appliances, and proper insulation to reduce energy consumption.</p>
+                                <div class="solution-impact">Medium Impact</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action Call-to-Action -->
+    <section class="action-cta air-theme">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Take Action for Cleaner Air</h2>
+                <p>Join thousands of environmental warriors making a real difference in air quality.</p>
+                <div class="cta-buttons">
+                    <a href="{{ url_for('public_input') }}" class="btn btn-primary btn-large">
+                        Report Air Pollution 📸
+                    </a>
+                    <a href="{{ url_for('news', theme='air') }}" class="btn btn-outline btn-large">
+                        View Air Quality News 📰
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// AQI Trend Chart
+const ctx = document.getElementById('aqiTrendChart').getContext('2d');
+const aqiChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: [{% for item in data.historical %}'{{ item.year }}'{% if not loop.last %},{% endif %}{% endfor %}],
+        datasets: [{
+            label: 'Average AQI',
+            data: [{% for item in data.historical %}{{ item.aqi }}{% if not loop.last %},{% endif %}{% endfor %}],
+            borderColor: '#00c853',
+            backgroundColor: 'rgba(0, 200, 83, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                labels: {
+                    color: '#ffffff'
+                }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.1)'
+                },
+                ticks: {
+                    color: '#ffffff'
+                }
+            },
+            x: {
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.1)'
+                },
+                ticks: {
+                    color: '#ffffff'
+                }
+            }
+        }
+    }
+});
+
+function viewCityDetails(cityName) {
+    alert(`Detailed information for ${cityName} will be available in the full version.`);
+}
+</script>
+{% endblock %}

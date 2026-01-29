@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Background Test - INNOVENGERS</title>
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        /* VIDEO BACKGROUND */
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .video-bg video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* DARK OVERLAY (for readability) */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: -1;
+        }
+
+        /* PAGE CONTENT */
+        .content {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .card h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .theme-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .theme-btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .air-btn {
+            background: #4CAF50;
+        }
+
+        .water-btn {
+            background: #2196F3;
+        }
+
+        .theme-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .status {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- BACKGROUND VIDEO -->
+    <div class="video-bg">
+        <video autoplay muted loop id="bgVideo">
+            <source src="{{ url_for('static', filename='videos/air.mp4') }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    <div class="overlay"></div>
+
+    <!-- PAGE CONTENT -->
+    <div class="content">
+        <div class="card">
+            <h1>🌍 INNOVENGERS</h1>
+            <p>Video Background Test Page</p>
+            <p>Together for a Cleaner Air & Water</p>
+            
+            <div class="theme-buttons">
+                <button class="theme-btn air-btn" onclick="switchTheme('air')">
+                    🌬️ Air Theme
+                </button>
+                <button class="theme-btn water-btn" onclick="switchTheme('water')">
+                    💧 Water Theme
+                </button>
+            </div>
+        </div>
+        
+        <div class="status">
+            <p><strong>Current Theme:</strong> <span id="currentTheme">Air</span></p>
+            <p><strong>Video Source:</strong> <span id="videoSource">air.mp4</span></p>
+            <p><strong>Status:</strong> <span id="videoStatus">Loading...</span></p>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('bgVideo');
+        const currentThemeSpan = document.getElementById('currentTheme');
+        const videoSourceSpan = document.getElementById('videoSource');
+        const videoStatusSpan = document.getElementById('videoStatus');
+
+        // Update status when video loads
+        video.addEventListener('loadeddata', function() {
+            videoStatusSpan.textContent = '✅ Video Loaded Successfully';
+            videoStatusSpan.style.color = '#4CAF50';
+        });
+
+        video.addEventListener('error', function() {
+            videoStatusSpan.textContent = '❌ Video Failed to Load';
+            videoStatusSpan.style.color = '#f44336';
+        });
+
+        video.addEventListener('canplay', function() {
+            videoStatusSpan.textContent = '▶️ Video Ready to Play';
+            videoStatusSpan.style.color = '#2196F3';
+        });
+
+        function switchTheme(theme) {
+            const videoSource = video.querySelector('source');
+            const newSrc = theme === 'water' 
+                ? "{{ url_for('static', filename='videos/water.mp4') }}"
+                : "{{ url_for('static', filename='videos/air.mp4') }}";
+            
+            console.log(`🎬 Switching to ${theme} theme`);
+            console.log(`📹 New video source: ${newSrc}`);
+            
+            // Update video source
+            videoSource.src = newSrc;
+            video.load();
+            
+            // Update UI
+            currentThemeSpan.textContent = theme.charAt(0).toUpperCase() + theme.slice(1);
+            videoSourceSpan.textContent = `${theme}.mp4`;
+            videoStatusSpan.textContent = '🔄 Switching Video...';
+            videoStatusSpan.style.color = '#FF9800';
+            
+            // Update body class for theme
+            document.body.className = `${theme}-theme`;
+            
+            // Update overlay color
+            const overlay = document.querySelector('.overlay');
+            if (theme === 'water') {
+                overlay.style.background = 'rgba(0, 50, 100, 0.25)';
+            } else {
+                overlay.style.background = 'rgba(0, 0, 0, 0.35)';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Video background test page loaded');
+            switchTheme('air'); // Start with air theme
+        });
+    </script>
+</body>
+</html>

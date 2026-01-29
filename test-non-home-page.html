@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Pollution Dashboard - INNOVENGERS</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    <link rel="stylesheet" href="static/css/fixed-ad.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffebee, #f3e5f5);
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .test-header h1 {
+            color: #d32f2f;
+            margin-bottom: 10px;
+        }
+        
+        .current-page-info {
+            background: rgba(244, 67, 54, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f44336;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .instructions {
+            background: rgba(33, 150, 243, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #2196F3;
+            margin: 20px 0;
+        }
+        
+        .instructions h3 {
+            color: #1976D2;
+            margin-top: 0;
+        }
+        
+        .success-box {
+            background: rgba(76, 175, 80, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+            margin: 20px 0;
+        }
+        
+        .success-box h3 {
+            color: #2E7D32;
+            margin-top: 0;
+        }
+        
+        .warning-box {
+            background: rgba(255, 152, 0, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ff9800;
+            margin: 20px 0;
+        }
+        
+        .warning-box h3 {
+            color: #f57c00;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body data-page="air-pollution" class="air-pollution-page">
+    <div class="test-container">
+        <div class="test-header">
+            <h1><i class="fas fa-wind"></i> Non-Home Page Test</h1>
+            <p>Testing that advertisements do NOT appear on other pages</p>
+        </div>
+        
+        <div class="current-page-info">
+            <strong>Current Page Detection:</strong><br>
+            <span id="pageInfo">Loading...</span>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Test Purpose</h3>
+            <p><strong>This page simulates a NON-HOME PAGE</strong> (like Air Pollution Dashboard).</p>
+            <ul>
+                <li>❌ <strong>Fixed Advertisement:</strong> Should NOT appear</li>
+                <li>❌ <strong>Eco Popup:</strong> Should NOT appear</li>
+                <li>✅ <strong>Page Content:</strong> Should load normally without ads</li>
+            </ul>
+        </div>
+        
+        <div id="testResults" class="warning-box">
+            <h3><i class="fas fa-clock"></i> Test Results</h3>
+            <p>Checking for advertisements... Please wait.</p>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-list"></i> Pages That Should NOT Show Ads</h3>
+            <ul>
+                <li>/air_pollution - Air Quality Dashboard</li>
+                <li>/water_quality - Water Quality Dashboard</li>
+                <li>/news - News & Awareness</li>
+                <li>/contact - Contact & Support</li>
+                <li>/rewards - Actions & Rewards</li>
+                <li>/public_input - Public Voice</li>
+                <li>/login - User Login</li>
+                <li>/register - User Registration</li>
+                <li>/profile - User Profile</li>
+            </ul>
+        </div>
+        
+        <div class="success-box">
+            <h3><i class="fas fa-shield-alt"></i> Expected Behavior</h3>
+            <p><strong>✅ No Advertisements:</strong> This page should be clean without any popups or fixed ads</p>
+            <p><strong>✅ Clean Experience:</strong> Users can focus on content without distractions</p>
+            <p><strong>✅ Home Page Only:</strong> Advertisements are reserved for the home page welcome experience</p>
+        </div>
+        
+        <div style="margin-top: 40px; text-align: center;">
+            <p><strong>To test home page ads:</strong> <a href="test-home-page-only.html" style="color: #4CAF50;">Click here for Home Page Test</a></p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="static/js/eco-popup.js"></script>
+    <script src="static/js/fixed-ad.js"></script>
+    
+    <script>
+        // Display current page detection info
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname;
+            const currentUrl = window.location.href;
+            const pageTitle = document.title;
+            const bodyClasses = document.body.className;
+            const bodyDataPage = document.body.dataset.page;
+            
+            const pageInfo = `
+                <strong>URL Path:</strong> ${currentPath}<br>
+                <strong>Full URL:</strong> ${currentUrl}<br>
+                <strong>Page Title:</strong> ${pageTitle}<br>
+                <strong>Body Classes:</strong> ${bodyClasses}<br>
+                <strong>Body Data-Page:</strong> ${bodyDataPage}<br>
+                <strong>Is Home Page:</strong> ${checkIfHomePage() ? '✅ YES' : '❌ NO'}
+            `;
+            
+            document.getElementById('pageInfo').innerHTML = pageInfo;
+            
+            // Monitor for advertisements after 2 seconds
+            setTimeout(() => {
+                const ecoPopup = document.getElementById('ecoPopupOverlay');
+                const fixedAd = document.getElementById('fixedAdContainer');
+                const testResults = document.getElementById('testResults');
+                
+                console.log('🧪 Advertisement Status:', {
+                    ecoPopupVisible: !!ecoPopup,
+                    fixedAdVisible: !!fixedAd,
+                    isHomePage: checkIfHomePage(),
+                    timestamp: new Date().toISOString()
+                });
+                
+                if (!ecoPopup && !fixedAd) {
+                    testResults.className = 'success-box';
+                    testResults.innerHTML = `
+                        <h3><i class="fas fa-check-circle"></i> Test PASSED</h3>
+                        <p><strong>✅ SUCCESS:</strong> No advertisements detected on this non-home page.</p>
+                        <p>The advertisement system is working correctly - ads only show on home page.</p>
+                    `;
+                } else {
+                    testResults.className = 'warning-box';
+                    testResults.innerHTML = `
+                        <h3><i class="fas fa-exclamation-triangle"></i> Test FAILED</h3>
+                        <p><strong>❌ ERROR:</strong> Advertisements detected on non-home page!</p>
+                        <p>Eco Popup: ${ecoPopup ? 'VISIBLE' : 'Hidden'}</p>
+                        <p>Fixed Ad: ${fixedAd ? 'VISIBLE' : 'Hidden'}</p>
+                        <p>This indicates the home page detection is not working properly.</p>
+                    `;
+                }
+            }, 2000);
+        });
+        
+        // Helper function to check if we're on home page (same as in the main scripts)
+        function checkIfHomePage() {
+            const currentPath = window.location.pathname;
+            const currentUrl = window.location.href;
+            
+            const homePatterns = [
+                '/',
+                '/home',
+                '/index',
+                '/index.html',
+                ''
+            ];
+            
+            const isHomeByPath = homePatterns.includes(currentPath) || 
+                                currentPath === '/' || 
+                                currentPath.endsWith('/') && currentPath.length <= 1;
+            
+            const isHomeByUrl = currentUrl.includes('/home') || 
+                               currentUrl.endsWith('/') || 
+                               currentUrl.split('/').pop() === '' ||
+                               currentUrl.split('/').pop() === 'index.html';
+            
+            const isHomeByTitle = document.title.includes('Home') || 
+                                 document.title.includes('INNOVENGERS | Environmental Awareness');
+            
+            const bodyClasses = document.body.className;
+            const isHomeByBody = bodyClasses.includes('home') || 
+                                bodyClasses.includes('index') ||
+                                document.body.dataset.page === 'home';
+            
+            return isHomeByPath || isHomeByUrl || isHomeByTitle || isHomeByBody;
+        }
+    </script>
+</body>
+</html>

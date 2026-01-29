@@ -1,0 +1,409 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | INNOVENGERS{% endblock %}
+
+{% block extra_css %}
+<style>
+.profile-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.profile-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 2.5rem;
+    max-width: 1000px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    gap: 2.5rem;
+    align-items: flex-start;
+}
+
+.profile-avatar {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4CAF50, #81C784);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: white;
+    font-weight: bold;
+    flex-shrink: 0;
+    border: 4px solid rgba(76, 175, 80, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.avatar-status {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    background: #4CAF50;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.user-name {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.user-details {
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.user-details p {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+.rewards-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.5rem 0 1rem 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 1.25rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #4CAF50;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.stat-number {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #4CAF50;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #f0f0f0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease-out;
+}
+
+.progress-green { background: linear-gradient(90deg, #4CAF50, #81C784); width: 72%; }
+.progress-orange { background: linear-gradient(90deg, #FF9800, #FFB74D); width: 85%; }
+.progress-gray { background: linear-gradient(90deg, #757575, #BDBDBD); width: 40%; }
+
+.rewards-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.rewards-info, .certificate-info {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    padding: 1.25rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.reward-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.reward-icon {
+    font-size: 1.1rem;
+    color: #4CAF50;
+}
+
+.cert-status {
+    color: #4CAF50;
+    font-weight: 600;
+}
+
+.download-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 1rem;
+    transition: background 0.2s ease;
+}
+
+.download-btn:hover {
+    background: #45a049;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 1rem;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #666;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.action-btn:hover {
+    background: #f5f5f5;
+    border-color: #4CAF50;
+    color: #4CAF50;
+    transform: translateY(-1px);
+}
+
+.logout-btn:hover {
+    border-color: #f44336;
+    color: #f44336;
+}
+
+@media (max-width: 768px) {
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem;
+    }
+    
+    .profile-avatar {
+        width: 150px;
+        height: 150px;
+        font-size: 3rem;
+        margin: 0 auto;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .rewards-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="profile-card">
+        <div class="profile-avatar">
+            {{ user.name[0].upper() if user.name else 'A' }}
+            <div class="avatar-status"><i class="fas fa-check"></i></div>
+        </div>
+        
+        <div class="profile-info">
+            <h1 class="user-name">
+                <i class="fas fa-user"></i>
+                {{ user.name if user else 'Angad Bector' }}
+            </h1>
+            
+            <div class="user-details">
+                <p><i class="fas fa-phone"></i> Phone: <strong>{{ user.phone if user.phone else '9876XXXXX' }}</strong></p>
+                <p><i class="fas fa-id-card"></i> Aadhaar ID: <strong>{{ user.aadhaar if user.aadhaar else 'XXXX-XXXX-4321' }}</strong></p>
+                <p><i class="fas fa-map-marker-alt"></i> City: <strong>{{ user.city if user.city else 'Chandigarh' }}</strong> <i class="fas fa-check-circle" style="color: #4CAF50;"></i></p>
+            </div>
+            
+            <div class="rewards-header">
+                <i class="fas fa-seedling"></i>
+                Your Points & Rewards
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-label">Total Points</div>
+                    <div class="stat-number">{{ reward_system.total_points if reward_system.total_points else 145 }}</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill progress-green"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-label">Leaderboard Rank</div>
+                    <div class="stat-number">{{ stats.rank if stats.rank else 18 }}</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill progress-orange"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                    <div class="stat-label">Contribution Streak</div>
+                    <div class="stat-number">{{ stats.streak if stats.streak else 7 }} days</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill progress-gray"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="rewards-section">
+                <div class="rewards-info">
+                    <div class="reward-item">
+                        <i class="fas fa-gift reward-icon"></i>
+                        <span>Rewards Earned: <strong>Eco Gift</strong></span>
+                    </div>
+                    <div class="reward-item">
+                        <span>Rewards Claimed: <strong>{{ reward_system.badges|length if reward_system.badges else 1 }}</strong></span>
+                    </div>
+                    <div class="reward-item">
+                        <span>Pending Rewards: <strong>0</strong></span>
+                    </div>
+                </div>
+                
+                <div class="certificate-info">
+                    <div class="reward-item">
+                        <i class="fas fa-certificate reward-icon"></i>
+                        <span>Certificate Status: <strong class="cert-status"><i class="fas fa-check"></i> Eligible</strong></span>
+                    </div>
+                    <div class="reward-item">
+                        <span>Certificate Issued On: <strong>12 Jan 2026</strong></span>
+                    </div>
+                    <button class="download-btn" onclick="downloadCertificate()">
+                        <i class="fas fa-download"></i> Download Certificate
+                    </button>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn" onclick="window.location.href='{{ url_for('my_reports') }}'">
+                    <i class="fas fa-clipboard-list"></i> View My Reports
+                </button>
+                <button class="action-btn" onclick="window.location.href='{{ url_for('rewards') }}'">
+                    <i class="fas fa-gift"></i> View My Rewards
+                </button>
+                <button class="action-btn logout-btn" onclick="window.location.href='{{ url_for('logout') }}'">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function downloadCertificate() {
+    const certificateContent = `INNOVENGERS Environmental Certificate
+
+Certificate Name: Environmental Champion Certificate
+Recipient: {{ user.name if user else 'Angad Bector' }}
+Total Points: {{ reward_system.total_points if reward_system.total_points else 145 }}
+Reports Submitted: {{ stats.reports_submitted if stats.reports_submitted else 3 }}
+Leaderboard Rank: {{ stats.rank if stats.rank else 18 }}
+Contribution Streak: {{ stats.streak if stats.streak else 7 }} days
+
+This certifies exceptional contribution to environmental protection and awareness.
+
+Certificate ID: ENV-{{ user.id if user else '001' }}-2026
+Issued by: INNOVENGERS Environmental Platform
+Date: 12 Jan 2026
+Verified: ✓ Authentic Certificate`;
+
+    const link = document.createElement('a');
+    link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(certificateContent);
+    link.download = 'INNOVENGERS_Environmental_Certificate.txt';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    alert('🎉 Certificate downloaded successfully!');
+}
+
+// Animate progress bars on load
+document.addEventListener('DOMContentLoaded', function() {
+    const progressBars = document.querySelectorAll('.progress-fill');
+    progressBars.forEach((bar, index) => {
+        const targetWidth = bar.style.width || bar.classList.contains('progress-green') ? '72%' : 
+                           bar.classList.contains('progress-orange') ? '85%' : '40%';
+        bar.style.width = '0%';
+        setTimeout(() => {
+            bar.style.width = targetWidth;
+        }, 300 + (index * 200));
+    });
+});
+</script>
+{% endblock %}

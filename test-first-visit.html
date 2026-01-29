@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOVENGERS | First Visit Test</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #e8f5e8, #e3f2fd);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+        }
+        .test-btn {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+        }
+        .status {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+        .status.warning { background: #fff3cd; color: #856404; }
+        h1 {
+            color: #2E7D32;
+            margin-bottom: 20px;
+        }
+        .countdown {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1><i class="fas fa-rocket"></i> First Visit Test</h1>
+        
+        <div class="status info" id="status">
+            This page simulates a first-time visitor experience
+        </div>
+        
+        <div class="countdown" id="countdown" style="display: none;">
+            Advertisement will appear in: <span id="timer">3</span> seconds
+        </div>
+        
+        <div>
+            <button class="test-btn" onclick="simulateFirstVisit()">
+                <i class="fas fa-user-plus"></i> Simulate First Visit
+            </button>
+            <button class="test-btn" onclick="checkStatus()">
+                <i class="fas fa-info"></i> Check Status
+            </button>
+            <button class="test-btn" onclick="clearAll()">
+                <i class="fas fa-trash"></i> Clear All Data
+            </button>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <a href="/" class="test-btn" style="text-decoration: none;">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+        
+        <div style="margin-top: 20px; font-size: 14px; color: #666;">
+            <p><strong>Instructions:</strong></p>
+            <p>1. Click "Simulate First Visit" to clear localStorage and trigger popup</p>
+            <p>2. The advertisement should appear automatically after 2 seconds</p>
+            <p>3. It will auto-close after 5 seconds with countdown timer</p>
+        </div>
+    </div>
+
+    <script src="static/js/eco-popup.js"></script>
+    <script>
+        const statusEl = document.getElementById('status');
+        const countdownEl = document.getElementById('countdown');
+        const timerEl = document.getElementById('timer');
+        
+        function updateStatus(message, type = 'info') {
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+        }
+        
+        function simulateFirstVisit() {
+            updateStatus('Simulating first-time visitor...', 'info');
+            
+            // Clear all localStorage to simulate first visit
+            localStorage.clear();
+            
+            // Show countdown
+            countdownEl.style.display = 'block';
+            let countdown = 3;
+            timerEl.textContent = countdown;
+            
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                timerEl.textContent = countdown;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownEl.style.display = 'none';
+                    
+                    // Force initialize popup
+                    try {
+                        if (typeof initializeEcoPopup === 'function') {
+                            initializeEcoPopup();
+                            updateStatus('First visit popup triggered!', 'success');
+                        } else if (typeof EcoPopup !== 'undefined') {
+                            new EcoPopup();
+                            updateStatus('Popup created directly!', 'success');
+                        } else {
+                            updateStatus('Error: EcoPopup not found', 'warning');
+                        }
+                    } catch (error) {
+                        updateStatus(`Error: ${error.message}`, 'warning');
+                        console.error('Error creating popup:', error);
+                    }
+                }
+            }, 1000);
+        }
+        
+        function checkStatus() {
+            const hasSeenPopup = localStorage.getItem('innovengers-eco-popup-seen');
+            const lastShown = localStorage.getItem('innovengers-eco-popup-date');
+            
+            if (!hasSeenPopup) {
+                updateStatus('Status: First-time visitor (no popup history)', 'success');
+            } else {
+                updateStatus(`Status: Returning visitor (last shown: ${lastShown})`, 'info');
+            }
+            
+            console.log('Storage status:', {
+                hasSeenPopup,
+                lastShown,
+                ecoPopupAvailable: typeof EcoPopup !== 'undefined',
+                initFunctionAvailable: typeof initializeEcoPopup === 'function'
+            });
+        }
+        
+        function clearAll() {
+            localStorage.clear();
+            updateStatus('All data cleared - ready for first visit simulation', 'success');
+            countdownEl.style.display = 'none';
+        }
+        
+        // Auto-check status on load
+        setTimeout(checkStatus, 1000);
+        
+        // Listen for popup events
+        window.addEventListener('load', () => {
+            console.log('🌱 Test page loaded');
+        });
+        
+        // Auto-simulate first visit after 5 seconds if no popup history
+        setTimeout(() => {
+            const hasSeenPopup = localStorage.getItem('innovengers-eco-popup-seen');
+            if (!hasSeenPopup) {
+                updateStatus('Auto-triggering first visit experience...', 'info');
+                setTimeout(simulateFirstVisit, 2000);
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

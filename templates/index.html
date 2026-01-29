@@ -1,0 +1,512 @@
+{% extends "base.html" %}
+
+{% block title %}INNOVENGERS | Environmental Awareness Platform{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Home Page Identifier for JavaScript -->
+<script>
+    // Mark this as home page for advertisement detection
+    document.body.dataset.page = 'home';
+    document.body.classList.add('home-page');
+</script>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="hero-quote" id="heroQuote">
+            "The Earth is what we all have in common."
+        </div>
+        <div class="hero-author" id="heroAuthor">
+            — Wendell Berry
+        </div>
+        <div class="hero-buttons">
+            <a href="{{ url_for('rewards') }}" class="btn btn-action">
+                Take Action 🍃
+            </a>
+            <a href="{{ url_for('rewards') }}#leaderboard" class="btn btn-reward">
+                View Rewards 🏆
+            </a>
+        </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+        <div class="scroll-arrow">↓</div>
+        <span>Explore More</span>
+    </div>
+</section>
+
+<!-- Quick Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <h2 class="section-title">Environmental Status Overview</h2>
+        <div class="stats-grid">
+            <div class="stat-card air-theme">
+                <div class="stat-icon">🌬️</div>
+                <div class="stat-content">
+                    <div class="stat-number" data-target="{{ env_data.current_aqi }}">0</div>
+                    <div class="stat-label">Current AQI</div>
+                    <div class="stat-status {{ env_data.aqi_status.lower() }}">{{ env_data.aqi_status }}</div>
+                </div>
+            </div>
+            
+            <div class="stat-card water-theme">
+                <div class="stat-icon">💧</div>
+                <div class="stat-content">
+                    <div class="stat-number" data-target="{{ env_data.current_wqi }}">0</div>
+                    <div class="stat-label">Current WQI</div>
+                    <div class="stat-status {{ env_data.wqi_status.lower() }}">{{ env_data.wqi_status }}</div>
+                </div>
+            </div>
+            
+            <div class="stat-card community-theme">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-number" data-target="{{ env_data.active_users }}">0</div>
+                    <div class="stat-label">Active Users</div>
+                    <div class="stat-status excellent">Growing</div>
+                </div>
+            </div>
+            
+            <div class="stat-card impact-theme">
+                <div class="stat-icon">🌱</div>
+                <div class="stat-content">
+                    <div class="stat-number" data-target="{{ env_data.actions_completed }}">0</div>
+                    <div class="stat-label">Actions Completed</div>
+                    <div class="stat-status excellent">Impact Made</div>
+                </div>
+            </div>
+            
+            <div class="stat-card pollution-theme">
+                <div class="stat-icon">🏭</div>
+                <div class="stat-content">
+                    <div class="stat-number" data-target="{{ env_data.pollution_reports }}">0</div>
+                    <div class="stat-label">Pollution Reports</div>
+                    <div class="stat-status moderate">Monitoring</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- User Dashboard Section (for logged-in users) -->
+{% if session.user_id %}
+<section class="user-dashboard-section">
+    <div class="container">
+        <h2 class="section-title">Your Environmental Impact</h2>
+        <div class="dashboard-grid">
+            <div class="dashboard-card points-card">
+                <div class="card-header">
+                    <div class="card-icon">💎</div>
+                    <h3>Your Points</h3>
+                </div>
+                <div class="card-content">
+                    <div class="points-display">{{ user_stats.points or 0 }}</div>
+                    <div class="points-label">Total Points Earned</div>
+                </div>
+                <div class="card-actions">
+                    <a href="{{ url_for('rewards') }}" class="btn btn-outline btn-sm">View Rewards</a>
+                </div>
+            </div>
+            
+            <div class="dashboard-card rank-card">
+                <div class="card-header">
+                    <div class="card-icon">🏆</div>
+                    <h3>Your Rank</h3>
+                </div>
+                <div class="card-content">
+                    <div class="rank-display">#{{ user_stats.rank or 'N/A' }}</div>
+                    <div class="rank-label">Community Ranking</div>
+                </div>
+                <div class="card-actions">
+                    <a href="{{ url_for('rewards') }}#leaderboard" class="btn btn-outline btn-sm">View Leaderboard</a>
+                </div>
+            </div>
+            
+            <div class="dashboard-card tasks-card">
+                <div class="card-header">
+                    <div class="card-icon">✅</div>
+                    <h3>Tasks Completed</h3>
+                </div>
+                <div class="card-content">
+                    <div class="tasks-display">{{ user_stats.tasks_completed or 0 }}</div>
+                    <div class="tasks-label">Environmental Actions</div>
+                </div>
+                <div class="card-actions">
+                    <a href="{{ url_for('rewards') }}#tasks" class="btn btn-outline btn-sm">View Tasks</a>
+                </div>
+            </div>
+            
+            <div class="dashboard-card reports-card">
+                <div class="card-header">
+                    <div class="card-icon">📝</div>
+                    <h3>Reports Submitted</h3>
+                </div>
+                <div class="card-content">
+                    <div class="reports-display">{{ user_stats.reports_submitted or 0 }}</div>
+                    <div class="reports-label">Issues Reported</div>
+                </div>
+                <div class="card-actions">
+                    <a href="{{ url_for('my_reports') }}" class="btn btn-outline btn-sm">View Reports</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="quick-actions">
+            <h3>Quick Actions</h3>
+            <div class="actions-grid">
+                <a href="{{ url_for('public_input') }}" class="action-btn">
+                    <span class="action-icon">📸</span>
+                    <span class="action-text">Report Issue</span>
+                </a>
+                <a href="{{ url_for('rewards') }}#tasks" class="action-btn">
+                    <span class="action-icon">🌱</span>
+                    <span class="action-text">Start Task</span>
+                </a>
+                <a href="{{ url_for('news') }}" class="action-btn">
+                    <span class="action-icon">📰</span>
+                    <span class="action-text">Read News</span>
+                </a>
+                <a href="{{ url_for('contact') }}" class="action-btn">
+                    <span class="action-icon">📞</span>
+                    <span class="action-text">Get Help</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Featured Content Section -->
+<section class="featured-section">
+    <div class="container">
+        <h2 class="section-title">Latest Environmental Updates</h2>
+        
+        <div class="featured-grid">
+            <!-- Air Quality Card -->
+            <div class="featured-card air-card air-theme">
+                <div class="card-header">
+                    <div class="card-icon">🌬️</div>
+                    <h3>Air Quality Alert</h3>
+                </div>
+                <div class="card-content">
+                    <p>Delhi AQI reaches hazardous levels. Immediate action needed to protect public health.</p>
+                    <div class="card-stats">
+                        <span class="stat">AQI: {{ env_data.current_aqi }}</span>
+                        <span class="status {{ env_data.aqi_status.lower() }}">{{ env_data.aqi_status }}</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="{{ url_for('air_pollution') }}" class="btn btn-outline">View Details</a>
+                    <a href="{{ url_for('public_input') }}" class="btn btn-primary">Report Issue</a>
+                </div>
+            </div>
+            
+            <!-- Water Quality Card -->
+            <div class="featured-card water-card water-theme">
+                <div class="card-header">
+                    <div class="card-icon">💧</div>
+                    <h3>Water Quality Status</h3>
+                </div>
+                <div class="card-content">
+                    <p>Ganga water quality shows improvement with ongoing conservation efforts and pollution control measures.</p>
+                    <div class="card-stats">
+                        <span class="stat">WQI: {{ env_data.current_wqi }}</span>
+                        <span class="status {{ env_data.wqi_status.lower() }}">{{ env_data.wqi_status }}</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="{{ url_for('water_quality') }}" class="btn btn-outline">View Details</a>
+                    <a href="{{ url_for('public_input') }}" class="btn btn-primary">Report Issue</a>
+                </div>
+            </div>
+            
+            <!-- Vehicle Emissions Card -->
+            <div class="featured-card emission-card air-theme">
+                <div class="card-header">
+                    <div class="card-icon">🚗</div>
+                    <h3>Vehicle Emissions Control</h3>
+                </div>
+                <div class="card-content">
+                    <p>New BS-VI emission standards reduce vehicular pollution by 30%. Join car-free initiatives.</p>
+                    <div class="card-stats">
+                        <span class="stat">30% Reduction</span>
+                        <span class="status good">Improving</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="{{ url_for('air_pollution') }}" class="btn btn-outline">View Details</a>
+                    <button class="btn btn-primary" data-action="joinEmissionControl">Join Initiative</button>
+                </div>
+            </div>
+            
+            <!-- Water Conservation Card -->
+            <div class="featured-card conservation-card water-theme">
+                <div class="card-header">
+                    <div class="card-icon">🌊</div>
+                    <h3>Water Conservation Drive</h3>
+                </div>
+                <div class="card-content">
+                    <p>Community rainwater harvesting project saves 50,000 liters daily. Join conservation efforts.</p>
+                    <div class="card-stats">
+                        <span class="stat">50K Liters Saved</span>
+                        <span class="status excellent">Success</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="{{ url_for('water_quality') }}" class="btn btn-outline">View Details</a>
+                    <button class="btn btn-primary" data-action="joinWaterConservation">Join Drive</button>
+                </div>
+            </div>
+            
+            <!-- Success Story Card -->
+            <div class="featured-card success-card">
+                <div class="card-header">
+                    <div class="card-icon">🏆</div>
+                    <h3>Success Story</h3>
+                </div>
+                <div class="card-content">
+                    <p>Mumbai community plants 10,000 trees, reducing CO2 by 500 tons annually.</p>
+                    <div class="card-stats">
+                        <span class="stat">10,000 Trees</span>
+                        <span class="status excellent">Success</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="{{ url_for('news') }}" class="btn btn-outline">Read More</a>
+                    <button class="btn btn-primary" data-action="startSuccessStory">Start Task</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Action Categories Section -->
+<section class="categories-section">
+    <div class="container">
+        <h2 class="section-title">Take Environmental Action</h2>
+        <div class="categories-grid">
+            <div class="category-card" data-url="{{ url_for('public_input') }}">
+                <div class="category-icon">📸</div>
+                <h3>Report Pollution</h3>
+                <p>Submit evidence of environmental issues in your area</p>
+                <div class="category-reward">+50 Points</div>
+            </div>
+            
+            <div class="category-card" data-url="{{ url_for('rewards') }}">
+                <div class="category-icon">🌳</div>
+                <h3>Plant Trees</h3>
+                <p>Participate in tree plantation drives and green initiatives</p>
+                <div class="category-reward">+75 Points</div>
+            </div>
+            
+            <div class="category-card" data-url="{{ url_for('rewards') }}">
+                <div class="category-icon">♻️</div>
+                <h3>Waste Management</h3>
+                <p>Promote proper waste segregation and recycling</p>
+                <div class="category-reward">+25 Points</div>
+            </div>
+            
+            <div class="category-card" data-url="{{ url_for('rewards') }}">
+                <div class="category-icon">💡</div>
+                <h3>Awareness Campaign</h3>
+                <p>Educate others about environmental conservation</p>
+                <div class="category-reward">+100 Points</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section" id="about">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>About INNOVENGERS</h2>
+                <p>INNOVENGERS is a community-driven environmental platform built to spread awareness, inspire action, and reward positive impact.</p>
+                <p>We focus on challenges like air pollution, water conservation, waste management, and climate awareness by combining verified information and public participation.</p>
+                
+                <div class="about-features">
+                    <div class="feature">
+                        <div class="feature-icon">🌍</div>
+                        <div class="feature-content">
+                            <h4>What We Do</h4>
+                            <ul>
+                                <li>Share reliable environmental news</li>
+                                <li>Highlight positive impact stories</li>
+                                <li>Enable pollution reporting</li>
+                                <li>Reward eco-friendly actions</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">💡</div>
+                        <div class="feature-content">
+                            <h4>Why It Matters</h4>
+                            <p>Environmental issues affect health, communities, and future generations. Small actions together create real change.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature">
+                        <div class="feature-icon">🤝</div>
+                        <div class="feature-content">
+                            <h4>How You Can Participate</h4>
+                            <ul>
+                                <li>Stay informed with latest updates</li>
+                                <li>Complete eco-friendly tasks</li>
+                                <li>Report issues responsibly</li>
+                                <li>Share ideas via Public Voice</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready to Make a Difference?</h2>
+            <p>Join thousands of environmental warriors making real impact in their communities.</p>
+            <div class="cta-buttons">
+                {% if not session.user_id %}
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-large">
+                        Join INNOVENGERS 🌱
+                    </a>
+                {% endif %}
+                <a href="{{ url_for('rewards') }}" class="btn btn-outline btn-large">
+                    Explore Rewards 🏆
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+
+<!-- Template data for JavaScript -->
+<script type="application/json" id="template-data">
+{
+    "isLoggedIn": {% if session.user_id %}true{% else %}false{% endif %},
+    "urls": {
+        "rewards": "{{ url_for('rewards') }}",
+        "login": "{{ url_for('login') }}"
+    },
+    "environmentData": {
+        "air": {
+            "current_aqi": {{ env_data.current_aqi }},
+            "aqi_status": "{{ env_data.aqi_status }}",
+            "alerts": {{ env_data.air_alerts | tojson }},
+            "success_highlights": {{ env_data.air_success_highlights | tojson }}
+        },
+        "water": {
+            "current_wqi": {{ env_data.current_wqi }},
+            "wqi_status": "{{ env_data.wqi_status }}",
+            "alerts": {{ env_data.water_alerts | tojson }},
+            "success_highlights": {{ env_data.water_success_highlights | tojson }}
+        },
+        "common": {
+            "active_users": {{ env_data.active_users }},
+            "actions_completed": {{ env_data.actions_completed }},
+            "pollution_reports": {{ env_data.pollution_reports }}
+        }
+    }
+}
+</script>
+
+<script>
+// Get template data
+const templateData = JSON.parse(document.getElementById('template-data').textContent);
+
+// Functions for home page action buttons
+function joinWaterConservationFromHome() {
+    if (templateData.isLoggedIn) {
+        // Redirect to rewards page with water conservation focus
+        window.location.href = templateData.urls.rewards + '#water-conservation';
+    } else {
+        if (confirm('You need to login to join water conservation activities. Would you like to login now?')) {
+            window.location.href = templateData.urls.login;
+        }
+    }
+}
+
+function startSuccessStoryFromHome() {
+    if (templateData.isLoggedIn) {
+        // Redirect to rewards page with success story focus
+        window.location.href = templateData.urls.rewards + '#success-story';
+    } else {
+        if (confirm('You need to login to share your success story. Would you like to login now?')) {
+            window.location.href = templateData.urls.login;
+        }
+    }
+}
+
+function joinEmissionControlFromHome() {
+    if (templateData.isLoggedIn) {
+        // Redirect to rewards page with emission control focus
+        window.location.href = templateData.urls.rewards + '#emission-control';
+    } else {
+        if (confirm('You need to login to join emission control initiatives. Would you like to login now?')) {
+            window.location.href = templateData.urls.login;
+        }
+    }
+}
+
+// Auto-scroll to specific sections when coming from home page
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle action buttons
+    document.querySelectorAll('[data-action]').forEach(button => {
+        button.addEventListener('click', function() {
+            const action = this.getAttribute('data-action');
+            switch(action) {
+                case 'joinEmissionControl':
+                    joinEmissionControlFromHome();
+                    break;
+                case 'joinWaterConservation':
+                    joinWaterConservationFromHome();
+                    break;
+                case 'startSuccessStory':
+                    startSuccessStoryFromHome();
+                    break;
+            }
+        });
+    });
+    
+    // Handle category cards
+    document.querySelectorAll('.category-card[data-url]').forEach(card => {
+        card.addEventListener('click', function() {
+            const url = this.getAttribute('data-url');
+            if (url) {
+                window.location.href = url;
+            }
+        });
+    });
+    
+    // Auto-scroll functionality
+    const hash = window.location.hash;
+    if (hash === '#water-conservation') {
+        const waterCard = document.querySelector('[data-task-id="water-conservation"]');
+        if (waterCard) {
+            waterCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            waterCard.style.animation = 'pulse 2s ease-in-out';
+        }
+    } else if (hash === '#success-story') {
+        const successCard = document.querySelector('[data-task-id="success-story"]');
+        if (successCard) {
+            successCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            successCard.style.animation = 'pulse 2s ease-in-out';
+        }
+    }
+});
+</script>
+{% endblock %}

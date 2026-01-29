@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Button Test</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #333;
+            padding: 50px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .theme-btn {
+            cursor: pointer;
+            opacity: 0.8;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            user-select: none;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin: 20px;
+        }
+
+        /* Air theme button with mountain background */
+        .theme-btn[data-theme="air"] {
+            background: linear-gradient(135deg, #4CAF50, #81C784), url('static/images/air-background.jpg');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+
+        /* Subtle overlay to maintain icon visibility */
+        .theme-btn[data-theme="air"]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.05));
+            border-radius: inherit;
+            z-index: 0;
+        }
+
+        .theme-btn[data-theme="air"]:hover {
+            background: linear-gradient(135deg, #4CAF50, #81C784), url('static/images/air-background.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .theme-btn[data-theme="air"]:hover::before {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.1));
+        }
+
+        /* Water theme button */
+        .theme-btn[data-theme="water"] {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.8), rgba(100, 181, 246, 0.6));
+            border: 1px solid rgba(33, 150, 243, 0.3);
+        }
+
+        .theme-btn i {
+            margin: 0;
+            font-size: 1.2rem;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+            z-index: 2;
+            position: relative;
+        }
+        
+        .info {
+            color: white;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">
+        <h2>Theme Button Test</h2>
+        <p>Air theme button should show mountain background:</p>
+    </div>
+    
+    <div class="theme-btn" data-theme="air">
+        <i class="fas fa-wind"></i>
+    </div>
+    
+    <div class="theme-btn" data-theme="water">
+        <i class="fas fa-tint"></i>
+    </div>
+    
+    <div class="info">
+        <p>If the air button shows a mountain landscape, the implementation is working!</p>
+    </div>
+</body>
+</html>

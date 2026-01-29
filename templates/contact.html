@@ -1,0 +1,390 @@
+{% extends "base.html" %}
+
+{% block title %}Contact & Support | INNOVENGERS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="contact-container">
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>📞 Contact & Support</h1>
+                <p>Get help, report issues, or connect with environmental authorities and organizations</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Support Available</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Partner Organizations</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Issues Resolved</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Contacts -->
+    <section class="emergency-section">
+        <div class="container">
+            <h2 class="section-title">🚨 Emergency Environmental Contacts</h2>
+            <div class="emergency-grid">
+                <div class="emergency-card high-priority">
+                    <div class="emergency-header">
+                        <div class="emergency-icon">🚨</div>
+                        <h3>Environmental Emergency</h3>
+                    </div>
+                    <div class="emergency-content">
+                        <p>For immediate environmental hazards, chemical spills, or wildlife emergencies</p>
+                        <div class="emergency-contact">
+                            <a href="tel:1800-11-0122" class="emergency-number">📞 1800-11-0122</a>
+                            <span class="emergency-label">National Emergency Helpline</span>
+                        </div>
+                        <div class="emergency-actions">
+                            <button class="btn btn-danger" onclick="callEmergency('1800-11-0122')">
+                                📞 Call Now
+                            </button>
+                            <button class="btn btn-outline" onclick="reportEmergency()">
+                                📝 Report Online
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="emergency-card medium-priority">
+                    <div class="emergency-header">
+                        <div class="emergency-icon">🏥</div>
+                        <h3>Pollution Health Issues</h3>
+                    </div>
+                    <div class="emergency-content">
+                        <p>For health issues related to air or water pollution</p>
+                        <div class="emergency-contact">
+                            <a href="tel:104" class="emergency-number">📞 104</a>
+                            <span class="emergency-label">National Health Helpline</span>
+                        </div>
+                        <div class="emergency-actions">
+                            <button class="btn btn-warning" onclick="callEmergency('104')">
+                                📞 Call Now
+                            </button>
+                            <button class="btn btn-outline" onclick="findNearbyHospital()">
+                                🏥 Find Hospital
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pollution Control Boards -->
+    <section class="pcb-section">
+        <div class="container">
+            <h2 class="section-title">🏛️ Pollution Control Boards</h2>
+            <div class="pcb-grid">
+                {% for board in contacts.pollution_boards %}
+                <div class="pcb-card">
+                    <div class="pcb-header">
+                        <div class="pcb-logo">🏛️</div>
+                        <h3>{{ board.name }}</h3>
+                        <div class="pcb-jurisdiction">{{ board.jurisdiction or 'National' }}</div>
+                    </div>
+                    <div class="pcb-content">
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <span class="contact-icon">📞</span>
+                                <a href="tel:{{ board.phone }}">{{ board.phone }}</a>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📧</span>
+                                <a href="mailto:{{ board.email }}">{{ board.email }}</a>
+                            </div>
+                            {% if board.website %}
+                            <div class="contact-item">
+                                <span class="contact-icon">🌐</span>
+                                <a href="{{ board.website }}" target="_blank">{{ board.website }}</a>
+                            </div>
+                            {% endif %}
+                            {% if board.address %}
+                            <div class="contact-item">
+                                <span class="contact-icon">📍</span>
+                                <span>{{ board.address }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="pcb-services">
+                            <h4>Services:</h4>
+                            <ul>
+                                {% for service in board.services %}
+                                <li>{{ service }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="pcb-actions">
+                            <button class="btn btn-primary btn-sm" onclick="contactBoard('{{ board.id }}')">
+                                📞 Contact
+                            </button>
+                            <button class="btn btn-outline btn-sm" onclick="fileComplaint('{{ board.id }}')">
+                                📝 File Complaint
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- NGOs and Organizations -->
+    <section class="ngo-section">
+        <div class="container">
+            <h2 class="section-title">🤝 Environmental NGOs & Organizations</h2>
+            <div class="ngo-grid">
+                {% for ngo in contacts.ngos %}
+                <div class="ngo-card">
+                    <div class="ngo-header">
+                        <div class="ngo-logo">🌱</div>
+                        <h3>{{ ngo.name }}</h3>
+                        <div class="ngo-focus">{{ ngo.focus_area or 'General Environment' }}</div>
+                    </div>
+                    <div class="ngo-content">
+                        <p>{{ ngo.description }}</p>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <span class="contact-icon">📞</span>
+                                <a href="tel:{{ ngo.phone }}">{{ ngo.phone }}</a>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📧</span>
+                                <a href="mailto:{{ ngo.email }}">{{ ngo.email }}</a>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">🌐</span>
+                                <a href="{{ ngo.website }}" target="_blank">{{ ngo.website }}</a>
+                            </div>
+                        </div>
+                        <div class="ngo-programs">
+                            <h4>Programs:</h4>
+                            <div class="program-tags">
+                                {% for program in ngo.programs %}
+                                <span class="program-tag">{{ program }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="ngo-actions">
+                            <button class="btn btn-primary btn-sm" onclick="contactNGO('{{ ngo.id }}')">
+                                🤝 Get Involved
+                            </button>
+                            <button class="btn btn-outline btn-sm" onclick="donateToNGO('{{ ngo.id }}')">
+                                💝 Donate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- INNOVENGERS Support -->
+    <section class="support-section">
+        <div class="container">
+            <h2 class="section-title">💬 INNOVENGERS Support</h2>
+            <div class="support-grid">
+                <div class="support-card">
+                    <div class="support-header">
+                        <div class="support-icon">💬</div>
+                        <h3>Live Chat Support</h3>
+                    </div>
+                    <div class="support-content">
+                        <p>Get instant help with platform issues, reporting problems, or general questions.</p>
+                        <div class="support-hours">
+                            <strong>Available:</strong> 24/7
+                        </div>
+                        <button class="btn btn-primary" onclick="openLiveChat()">
+                            💬 Start Chat
+                        </button>
+                    </div>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-header">
+                        <div class="support-icon">📧</div>
+                        <h3>Email Support</h3>
+                    </div>
+                    <div class="support-content">
+                        <p>Send detailed queries or feedback via email. We respond within 24 hours.</p>
+                        <div class="support-email">
+                            <a href="mailto:support@innovengers.org">support@innovengers.org</a>
+                        </div>
+                        <button class="btn btn-primary" onclick="composeEmail()">
+                            📧 Send Email
+                        </button>
+                    </div>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-header">
+                        <div class="support-icon">📚</div>
+                        <h3>Help Center</h3>
+                    </div>
+                    <div class="support-content">
+                        <p>Browse our comprehensive help articles and frequently asked questions.</p>
+                        <div class="help-stats">
+                            <span>200+ Articles</span> • <span>95% Success Rate</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openHelpCenter()">
+                            📚 Browse Help
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact-form-section">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>📝 Send us a Message</h2>
+                    <p>Have a specific question or need personalized assistance? Fill out the form below.</p>
+                </div>
+                <form class="contact-form" onsubmit="submitContactForm(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" name="name" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" name="email" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" name="phone" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Subject Category *</label>
+                            <select name="category" class="form-select" required>
+                                <option value="">Select Category</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="reporting">Report an Issue</option>
+                                <option value="partnership">Partnership Inquiry</option>
+                                <option value="feedback">Feedback & Suggestions</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message *</label>
+                        <textarea name="message" class="form-textarea" rows="5" required 
+                                  placeholder="Please describe your question or issue in detail..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="newsletter">
+                            <span class="checkmark"></span>
+                            Subscribe to our environmental newsletter
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">
+                            📤 Send Message
+                        </button>
+                        <button type="reset" class="btn btn-outline">
+                            🔄 Reset Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">❓ Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                {% for faq in contacts.faqs %}
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4>{{ faq.question }}</h4>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>{{ faq.answer }}</p>
+                        {% if faq.related_links %}
+                        <div class="faq-links">
+                            <strong>Related:</strong>
+                            {% for link in faq.related_links %}
+                            <a href="{{ link.url }}">{{ link.text }}</a>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media & Community -->
+    <section class="social-section">
+        <div class="container">
+            <div class="social-card">
+                <h2>🌐 Join Our Community</h2>
+                <p>Connect with fellow environmental enthusiasts and stay updated on our latest initiatives.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link twitter">
+                        <span class="social-icon">🐦</span>
+                        <span>Twitter</span>
+                    </a>
+                    <a href="#" class="social-link facebook">
+                        <span class="social-icon">📘</span>
+                        <span>Facebook</span>
+                    </a>
+                    <a href="#" class="social-link instagram">
+                        <span class="social-icon">📷</span>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="#" class="social-link linkedin">
+                        <span class="social-icon">💼</span>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="#" class="social-link youtube">
+                        <span class="social-icon">📺</span>
+                        <span>YouTube</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Contact Modal -->
+<div id="contactModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Contact Details</h3>
+            <span class="modal-close">&times;</span>
+        </div>
+        <div class="modal-body" id="contactModalBody">
+            <!-- Contact details will be loaded here -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+{% endblock %}

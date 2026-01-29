@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Login | INNOVENGERS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>🌱 Welcome Back</h1>
+                <p>Sign in to continue your environmental journey</p>
+            </div>
+
+            <form method="POST" class="auth-form">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-input" required 
+                           placeholder="Enter your email address" value="{{ request.form.email or '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password" class="form-input" required 
+                           placeholder="Enter your password">
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember" name="remember">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large btn-full">
+                    Sign In 🚀
+                </button>
+            </form>
+
+            <div class="auth-divider">
+                <span>or</span>
+            </div>
+
+            <div class="auth-alternatives">
+                <button class="btn btn-outline btn-full" onclick="alert('Demo login feature - use regular login')">
+                    🎮 Try Demo Account
+                </button>
+            </div>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="{{ url_for('register') }}" class="link">Create Account</a></p>
+                <p><a href="#" class="link">Forgot Password?</a></p>
+            </div>
+        </div>
+
+        <div class="auth-stats">
+            <h3>📊 Community Impact</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">47,850</div>
+                    <div class="stat-label">Actions Completed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3,247</div>
+                    <div class="stat-label">Reports Submitted</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Cities Covered</div>
+                </div>
+            </div>
+
+            <div class="recent-achievements">
+                <h4>🏆 Recent Achievements</h4>
+                <div class="achievement-list">
+                    <div class="achievement-item">
+                        <span class="achievement-icon">🌳</span>
+                        <span class="achievement-text">Priya S. planted 50 trees in Mumbai</span>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-icon">💧</span>
+                        <span class="achievement-text">Rahul K. organized water cleanup drive</span>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-icon">📸</span>
+                        <span class="achievement-text">Anita M. reported 10 pollution incidents</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('.auth-form');
+    
+    // Form validation
+    form.addEventListener('submit', function(e) {
+        if (!form.checkValidity()) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    });
+
+    // Real-time validation feedback
+    const inputs = form.querySelectorAll('input[required]');
+    inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+            if (this.checkValidity()) {
+                this.classList.remove('error');
+                this.classList.add('valid');
+            } else {
+                this.classList.remove('valid');
+                this.classList.add('error');
+            }
+        });
+    });
+
+    // Demo account info
+    const demoBtn = document.querySelector('.btn-outline');
+    if (demoBtn) {
+        demoBtn.addEventListener('click', function() {
+            document.getElementById('email').value = 'demo@innovengers.com';
+            document.getElementById('password').value = 'demo123';
+        });
+    }
+});
+</script>
+{% endblock %}

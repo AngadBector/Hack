@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOVENGERS | Environmental Awareness Platform</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    <link rel="stylesheet" href="static/css/fixed-ad.css">
+    <link rel="stylesheet" href="static/css/home.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f5e8, #f0f8ff);
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .test-header h1 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        
+        .page-simulator {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .page-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .page-card:hover {
+            border-color: #4CAF50;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-card.home {
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+        
+        .page-card.other {
+            border-color: #f44336;
+            background: rgba(244, 67, 54, 0.1);
+        }
+        
+        .page-card h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 10px;
+        }
+        
+        .status-green {
+            background-color: #4CAF50;
+        }
+        
+        .status-red {
+            background-color: #f44336;
+        }
+        
+        .instructions {
+            background: rgba(33, 150, 243, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #2196F3;
+            margin: 20px 0;
+        }
+        
+        .instructions h3 {
+            color: #1976D2;
+            margin-top: 0;
+        }
+        
+        .current-page-info {
+            background: rgba(76, 175, 80, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body data-page="home" class="home-page">
+    <!-- Home Page Identifier for JavaScript -->
+    <script>
+        // Mark this as home page for advertisement detection
+        document.body.dataset.page = 'home';
+        document.body.classList.add('home-page');
+    </script>
+
+    <div class="test-container">
+        <div class="test-header">
+            <h1><i class="fas fa-home"></i> Home Page Only Advertisement Test</h1>
+            <p>Testing that advertisements only appear on the home page</p>
+        </div>
+        
+        <div class="current-page-info">
+            <strong>Current Page Detection:</strong><br>
+            <span id="pageInfo">Loading...</span>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Test Instructions</h3>
+            <p><strong>This page simulates the HOME PAGE</strong> - advertisements should appear here.</p>
+            <ul>
+                <li>✅ <strong>Fixed Advertisement:</strong> Should appear in top-right corner</li>
+                <li>✅ <strong>Eco Popup:</strong> Should appear as overlay</li>
+                <li>✅ <strong>Close Buttons:</strong> Should work to remove advertisements</li>
+                <li>✅ <strong>Page Refresh:</strong> Advertisements should reappear</li>
+            </ul>
+        </div>
+        
+        <div class="page-simulator">
+            <div class="page-card home">
+                <h3>
+                    <i class="fas fa-home"></i> 
+                    Home Page
+                    <span class="status-indicator status-green"></span>
+                </h3>
+                <p><strong>Current Page</strong></p>
+                <p>Advertisements SHOULD show here</p>
+                <small>Path: / or /home</small>
+            </div>
+            
+            <div class="page-card other">
+                <h3>
+                    <i class="fas fa-wind"></i> 
+                    Other Pages
+                    <span class="status-indicator status-red"></span>
+                </h3>
+                <p>Air Pollution, News, Contact, etc.</p>
+                <p>Advertisements should NOT show here</p>
+                <small>Path: /air_pollution, /news, /contact</small>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-cog"></i> Technical Implementation</h3>
+            <ul>
+                <li><strong>URL Detection:</strong> Checks window.location.pathname for home patterns</li>
+                <li><strong>Title Detection:</strong> Looks for "Home" or "INNOVENGERS | Environmental Awareness"</li>
+                <li><strong>Body Attributes:</strong> Checks data-page="home" and .home-page class</li>
+                <li><strong>Multiple Fallbacks:</strong> Uses several detection methods for reliability</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 40px; text-align: center;">
+            <p><strong>Expected Result:</strong> Both advertisements should be visible on this page</p>
+            <p><em>To test other pages, navigate to /air_pollution or /news - no ads should appear</em></p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="static/js/eco-popup.js"></script>
+    <script src="static/js/fixed-ad.js"></script>
+    
+    <script>
+        // Display current page detection info
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname;
+            const currentUrl = window.location.href;
+            const pageTitle = document.title;
+            const bodyClasses = document.body.className;
+            const bodyDataPage = document.body.dataset.page;
+            
+            const pageInfo = `
+                <strong>URL Path:</strong> ${currentPath}<br>
+                <strong>Full URL:</strong> ${currentUrl}<br>
+                <strong>Page Title:</strong> ${pageTitle}<br>
+                <strong>Body Classes:</strong> ${bodyClasses}<br>
+                <strong>Body Data-Page:</strong> ${bodyDataPage}<br>
+                <strong>Is Home Page:</strong> ${checkIfHomePage() ? '✅ YES' : '❌ NO'}
+            `;
+            
+            document.getElementById('pageInfo').innerHTML = pageInfo;
+            
+            // Monitor for advertisements
+            setTimeout(() => {
+                const ecoPopup = document.getElementById('ecoPopupOverlay');
+                const fixedAd = document.getElementById('fixedAdContainer');
+                
+                console.log('🧪 Advertisement Status:', {
+                    ecoPopupVisible: !!ecoPopup,
+                    fixedAdVisible: !!fixedAd,
+                    isHomePage: checkIfHomePage(),
+                    timestamp: new Date().toISOString()
+                });
+                
+                if (checkIfHomePage()) {
+                    if (ecoPopup && fixedAd) {
+                        console.log('✅ SUCCESS: Both advertisements visible on home page');
+                    } else {
+                        console.log('⚠️ WARNING: Some advertisements missing on home page');
+                    }
+                } else {
+                    if (!ecoPopup && !fixedAd) {
+                        console.log('✅ SUCCESS: No advertisements on non-home page');
+                    } else {
+                        console.log('❌ ERROR: Advertisements showing on non-home page');
+                    }
+                }
+            }, 1500);
+        });
+        
+        // Helper function to check if we're on home page (same as in the main scripts)
+        function checkIfHomePage() {
+            const currentPath = window.location.pathname;
+            const currentUrl = window.location.href;
+            
+            const homePatterns = [
+                '/',
+                '/home',
+                '/index',
+                '/index.html',
+                ''
+            ];
+            
+            const isHomeByPath = homePatterns.includes(currentPath) || 
+                                currentPath === '/' || 
+                                currentPath.endsWith('/') && currentPath.length <= 1;
+            
+            const isHomeByUrl = currentUrl.includes('/home') || 
+                               currentUrl.endsWith('/') || 
+                               currentUrl.split('/').pop() === '' ||
+                               currentUrl.split('/').pop() === 'index.html';
+            
+            const isHomeByTitle = document.title.includes('Home') || 
+                                 document.title.includes('INNOVENGERS | Environmental Awareness');
+            
+            const bodyClasses = document.body.className;
+            const isHomeByBody = bodyClasses.includes('home') || 
+                                bodyClasses.includes('index') ||
+                                document.body.dataset.page === 'home';
+            
+            return isHomeByPath || isHomeByUrl || isHomeByTitle || isHomeByBody;
+        }
+    </script>
+</body>
+</html>

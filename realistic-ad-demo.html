@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realistic Environmental Advertisement Demo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e8f5e8, #e3f2fd);
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .demo-container {
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .demo-btn {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+        }
+        .ad-preview {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .feature-list {
+            text-align: left;
+            margin: 20px 0;
+        }
+        .feature-list li {
+            margin: 8px 0;
+            padding-left: 10px;
+        }
+        h1 {
+            color: #2E7D32;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1><i class="fas fa-globe-americas"></i> Realistic Environmental Advertisement</h1>
+        
+        <div class="ad-preview">
+            <h3>🌍 Sample Campaign: "Clean Air Cities Initiative"</h3>
+            <p><strong>Partner:</strong> Tesla Energy - Accelerating Sustainable Energy</p>
+            <p><strong>Message:</strong> "Air pollution causes 7 million premature deaths annually. Join leading companies in creating cleaner, healthier communities worldwide."</p>
+            <p><strong>Impact Stats:</strong></p>
+            <ul class="feature-list">
+                <li>🌱 12M+ Trees Planted Globally</li>
+                <li>🏭 45% Industrial Emissions Cut</li>
+                <li>💚 Partnership with Environmental Action Network</li>
+            </ul>
+        </div>
+        
+        <div style="margin: 30px 0;">
+            <button class="demo-btn" onclick="showRealisticAd()">
+                <i class="fas fa-play"></i> Show Realistic Advertisement
+            </button>
+            <button class="demo-btn" onclick="showWaterAd()">
+                <i class="fas fa-tint"></i> Show Water Campaign
+            </button>
+            <button class="demo-btn" onclick="closeAd()">
+                <i class="fas fa-times"></i> Close Advertisement
+            </button>
+        </div>
+        
+        <div class="ad-preview">
+            <h4>✨ Advertisement Features:</h4>
+            <ul class="feature-list">
+                <li>Real company partnerships (Tesla, Microsoft, Patagonia, etc.)</li>
+                <li>Authentic environmental statistics and impact data</li>
+                <li>Professional campaign messaging and branding</li>
+                <li>Call-to-action buttons for environmental initiatives</li>
+                <li>5-second auto-close with countdown timer</li>
+                <li>Responsive design with smooth animations</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function showRealisticAd() {
+            closeAd(); // Remove any existing popup
+            
+            const adHTML = `
+                <div class="eco-popup-overlay show" id="realisticAdOverlay">
+                    <div class="eco-popup" role="dialog">
+                        <div class="eco-popup-header">
+                            <button class="eco-popup-close" onclick="closeAd()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <h2 class="eco-popup-title">
+                                <i class="fas fa-globe-americas"></i>
+                                Environmental Action Network
+                            </h2>
+                            <p class="eco-popup-subtitle">Creating sustainable change together</p>
+                        </div>
+                        
+                        <div class="eco-popup-content">
+                            <div class="eco-message">
+                                <h3>Clean Air for Healthy Cities</h3>
+                                <p>Air pollution causes 7 million premature deaths annually. Join leading companies in creating cleaner, healthier communities worldwide.</p>
+                            </div>
+                            
+                            <div class="eco-stats">
+                                <div class="eco-stat">
+                                    <span class="eco-stat-icon">🌱</span>
+                                    <div class="eco-stat-number">12M+</div>
+                                    <div class="eco-stat-label">Trees Planted Globally</div>
+                                </div>
+                                <div class="eco-stat">
+                                    <span class="eco-stat-icon">🏭</span>
+                                    <div class="eco-stat-number">45%</div>
+                                    <div class="eco-stat-label">Industrial Emissions Cut</div>
+                                </div>
+                            </div>
+                            
+                            <div class="sponsor-section">
+                                <div class="sponsor-label">In Partnership With</div>
+                                <div class="sponsor-content">
+                                    <img src="static/images/sponsor-1.png" alt="Tesla Energy" class="sponsor-logo">
+                                    <div class="sponsor-info">
+                                        <h4>Tesla Energy</h4>
+                                        <p>Accelerating Sustainable Energy</p>
+                                        <small style="color: #666; font-size: 0.75rem;">Clean Air Cities Initiative</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="countdown-section">
+                                <div class="countdown-text">This message will close automatically in:</div>
+                                <div class="countdown-timer">
+                                    <div class="countdown-circle">
+                                        <span id="countdownNumber">5</span>
+                                    </div>
+                                    <span>seconds</span>
+                                </div>
+                            </div>
+                            
+                            <div class="eco-actions">
+                                <button class="eco-btn eco-btn-primary" onclick="supportInitiative()">
+                                    <i class="fas fa-heart"></i>
+                                    Support Clean Air Initiatives
+                                </button>
+                                <button class="eco-btn eco-btn-secondary" onclick="closeAd()">
+                                    <i class="fas fa-times"></i>
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', adHTML);
+            startCountdown();
+        }
+        
+        function showWaterAd() {
+            closeAd(); // Remove any existing popup
+            
+            const adHTML = `
+                <div class="eco-popup-overlay show" id="realisticAdOverlay">
+                    <div class="eco-popup" role="dialog">
+                        <div class="eco-popup-header">
+                            <button class="eco-popup-close" onclick="closeAd()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <h2 class="eco-popup-title">
+                                <i class="fas fa-globe-americas"></i>
+                                Environmental Action Network
+                            </h2>
+                            <p class="eco-popup-subtitle">Creating sustainable change together</p>
+                        </div>
+                        
+                        <div class="eco-popup-content">
+                            <div class="eco-message">
+                                <h3>Safe Water for Every Community</h3>
+                                <p>2 billion people lack access to safely managed drinking water. Together, we can ensure clean water reaches every corner of the world.</p>
+                            </div>
+                            
+                            <div class="eco-stats">
+                                <div class="eco-stat water">
+                                    <span class="eco-stat-icon">💧</span>
+                                    <div class="eco-stat-number">50M+</div>
+                                    <div class="eco-stat-label">People Served Clean Water</div>
+                                </div>
+                                <div class="eco-stat water">
+                                    <span class="eco-stat-icon">🌊</span>
+                                    <div class="eco-stat-number">2,500+</div>
+                                    <div class="eco-stat-label">Water Projects Funded</div>
+                                </div>
+                            </div>
+                            
+                            <div class="sponsor-section">
+                                <div class="sponsor-label">In Partnership With</div>
+                                <div class="sponsor-content">
+                                    <img src="static/images/sponsor-4.png" alt="Unilever" class="sponsor-logo">
+                                    <div class="sponsor-info">
+                                        <h4>Unilever</h4>
+                                        <p>Sustainable Living Brands</p>
+                                        <small style="color: #666; font-size: 0.75rem;">Clean Water for All Campaign</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="countdown-section">
+                                <div class="countdown-text">This message will close automatically in:</div>
+                                <div class="countdown-timer">
+                                    <div class="countdown-circle">
+                                        <span id="countdownNumber">5</span>
+                                    </div>
+                                    <span>seconds</span>
+                                </div>
+                            </div>
+                            
+                            <div class="eco-actions">
+                                <button class="eco-btn eco-btn-primary" onclick="supportInitiative()">
+                                    <i class="fas fa-heart"></i>
+                                    Join Water Conservation Efforts
+                                </button>
+                                <button class="eco-btn eco-btn-secondary" onclick="closeAd()">
+                                    <i class="fas fa-times"></i>
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', adHTML);
+            startCountdown();
+        }
+        
+        function startCountdown() {
+            let countdown = 5;
+            const countdownEl = document.getElementById('countdownNumber');
+            
+            const interval = setInterval(() => {
+                countdown--;
+                if (countdownEl) {
+                    countdownEl.textContent = countdown;
+                    
+                    // Add pulsing animation on last 3 seconds
+                    if (countdown <= 3) {
+                        countdownEl.parentElement.style.animation = 'pulse 0.5s ease-in-out';
+                    }
+                }
+                
+                if (countdown <= 0) {
+                    clearInterval(interval);
+                    closeAd();
+                }
+            }, 1000);
+        }
+        
+        function closeAd() {
+            const popup = document.getElementById('realisticAdOverlay');
+            if (popup) {
+                popup.classList.add('closing');
+                setTimeout(() => {
+                    popup.remove();
+                }, 300);
+            }
+        }
+        
+        function supportInitiative() {
+            alert('In a real implementation, this would redirect to environmental action pages, donation forms, or volunteer sign-up forms.');
+            closeAd();
+        }
+        
+        // Add CSS for pulse animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

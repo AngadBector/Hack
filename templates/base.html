@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}INNOVENGERS | Environmental Awareness{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}?v=10.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/eco-popup.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/fixed-ad.css') }}">
+    {% block extra_css %}{% endblock %}
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+    <!-- Environmental Pattern Background -->
+    <div class="environmental-pattern"></div>
+    
+    <!-- Background Videos -->
+    <video id="airVideo" muted loop playsinline preload="auto" class="bg-video active">
+        <source src="{{ url_for('static', filename='videos/air.mp4') }}" type="video/mp4">
+    </video>
+    <video id="waterVideo" muted loop playsinline preload="auto" class="bg-video">
+        <source src="{{ url_for('static', filename='videos/water.mp4') }}" type="video/mp4">
+    </video>
+    <div class="video-overlay" id="videoOverlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='{{ url_for('home') }}'">
+                <span class="logo-air active">
+                    <i class="fas fa-seedling"></i> INNOVENGERS
+                </span>
+                <span class="logo-water">
+                    <i class="fas fa-tint"></i> INNOVENGERS
+                </span>
+            </div>
+            
+            <div class="nav-menu">
+                <div class="nav-item">
+                    <a href="{{ url_for('home') }}">Home</a>
+                </div>
+                
+                <div class="nav-item dropdown">
+                    <span>Environment Data</span>
+                    <div class="dropdown-menu" id="environment-data-menu">
+                        <a href="{{ url_for('air_pollution') }}"><i class="fas fa-wind"></i> Air Pollution</a>
+                    </div>
+                </div>
+                
+                <div class="nav-item dropdown">
+                    <span>News & Awareness</span>
+                    <div class="dropdown-menu" id="news-awareness-menu">
+                        <a href="{{ url_for('news') }}"><i class="fas fa-newspaper"></i> All Environmental News</a>
+                        <a href="{{ url_for('news', theme='air') }}"><i class="fas fa-wind"></i> Air Pollution News</a>
+                        <a href="{{ url_for('news') }}#positive"><i class="fas fa-star"></i> Success Stories</a>
+                        <a href="{{ url_for('news') }}#government"><i class="fas fa-landmark"></i> Government Initiatives</a>
+                    </div>
+                </div>
+                
+                <div class="nav-item dropdown">
+                    <span>Actions & Rewards</span>
+                    <div class="dropdown-menu">
+                        <a href="{{ url_for('rewards') }}"><i class="fas fa-trophy"></i> View Rewards</a>
+                        <a href="{{ url_for('rewards') }}#tasks"><i class="fas fa-tasks"></i> Available Tasks</a>
+                        <a href="{{ url_for('rewards') }}#leaderboard"><i class="fas fa-medal"></i> Leaderboard</a>
+                    </div>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="{{ url_for('public_input') }}">Public Voice</a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="{{ url_for('contact') }}">Contact & Support</a>
+                </div>
+            </div>
+            
+            <div class="nav-controls">
+                <div class="theme-switcher">
+                    <span id="airBtn" class="theme-btn active" data-theme="air"><i class="fas fa-wind"></i></span>
+                    <span id="waterBtn" class="theme-btn" data-theme="water"><i class="fas fa-tint"></i></span>
+                </div>
+                
+                <div class="profile-menu">
+                    {% if session.user_id %}
+                        <div class="profile-icon dropdown">
+                            <span><i class="fas fa-user"></i></span>
+                            <div class="dropdown-menu">
+                                <a href="{{ url_for('profile') }}"><i class="fas fa-user"></i> My Profile</a>
+                                <a href="{{ url_for('my_reports') }}"><i class="fas fa-clipboard-list"></i> My Reports</a>
+                                <a href="{{ url_for('rewards') }}"><i class="fas fa-trophy"></i> My Rewards</a>
+                                <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="auth-buttons">
+                            <a href="{{ url_for('login') }}" class="btn btn-outline">Login</a>
+                            <a href="{{ url_for('register') }}" class="btn btn-primary">Register</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        <span>{{ message }}</span>
+                        <button class="flash-close">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-seedling"></i> INNOVENGERS</h3>
+                <p>Empowering communities for environmental action and awareness.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{{ url_for('air_pollution') }}">Air Quality</a></li>
+                    <li><a href="{{ url_for('rewards') }}">Rewards</a></li>
+                    <li><a href="{{ url_for('news') }}">News</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+                    <li><a href="#" onclick="openChatbot()"><i class="fas fa-robot"></i> AI Chatbot</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Emergency Contacts</h4>
+                <ul>
+                    <li><i class="fas fa-phone"></i> Pollution Helpline: 1800-11-0031</li>
+                    <li><i class="fas fa-exclamation-triangle"></i> Environmental Emergency: 112</li>
+                    <li><i class="fas fa-tint"></i> Water Quality Issues: 1916</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 INNOVENGERS. Made with 💚 for a cleaner environment.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot HTML will be loaded by chatbot.js -->
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/interactive-background.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/base.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/eco-popup.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/fixed-ad.js') }}"></script>
+    
+    
+    <script>
+        // Auto-show popup for first-time visitors
+        document.addEventListener('DOMContentLoaded', function() {
+            const hasSeenPopup = localStorage.getItem('innovengers-eco-popup-seen');
+            
+            if (!hasSeenPopup) {
+                console.log('🌱 First-time visitor detected on main site');
+            }
+        });
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

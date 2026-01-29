@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Eco Popup</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+        }
+        .debug-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .debug-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .debug-btn:hover {
+            background: #45a049;
+        }
+        .debug-info {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <h1>🐛 Eco Popup Debug Tool</h1>
+        
+        <div class="status info">
+            <strong>Debug Status:</strong> <span id="debugStatus">Initializing...</span>
+        </div>
+        
+        <div>
+            <button class="debug-btn" onclick="checkLocalStorage()">Check localStorage</button>
+            <button class="debug-btn" onclick="clearLocalStorage()">Clear localStorage</button>
+            <button class="debug-btn" onclick="forceShowPopup()">Force Show Popup</button>
+            <button class="debug-btn" onclick="testPopupClass()">Test Popup Class</button>
+        </div>
+        
+        <div class="debug-info" id="debugOutput">
+            Click buttons above to debug the popup system...
+        </div>
+        
+        <div>
+            <h3>Manual Popup Test</h3>
+            <button class="debug-btn" onclick="createManualPopup()">Create Manual Popup</button>
+        </div>
+    </div>
+
+    <script src="static/js/eco-popup.js"></script>
+    <script>
+        let debugOutput = document.getElementById('debugOutput');
+        let debugStatus = document.getElementById('debugStatus');
+        
+        function log(message) {
+            debugOutput.innerHTML += message + '<br>';
+            console.log(message);
+        }
+        
+        function updateStatus(message) {
+            debugStatus.textContent = message;
+        }
+        
+        function checkLocalStorage() {
+            log('=== localStorage Check ===');
+            const hasSeenPopup = localStorage.getItem('innovengers-eco-popup-seen');
+            const lastShown = localStorage.getItem('innovengers-eco-popup-date');
+            
+            log(`Has seen popup: ${hasSeenPopup}`);
+            log(`Last shown date: ${lastShown}`);
+            log(`Current date: ${new Date().toDateString()}`);
+            
+            if (hasSeenPopup) {
+                updateStatus('Popup has been shown before');
+            } else {
+                updateStatus('Popup has not been shown');
+            }
+        }
+        
+        function clearLocalStorage() {
+            localStorage.removeItem('innovengers-eco-popup-seen');
+            localStorage.removeItem('innovengers-eco-popup-date');
+            log('=== localStorage Cleared ===');
+            updateStatus('localStorage cleared - popup will show on next load');
+        }
+        
+        function forceShowPopup() {
+            log('=== Force Show Popup ===');
+            try {
+                if (typeof EcoPopup !== 'undefined') {
+                    EcoPopup.showTestPopup();
+                    log('✅ EcoPopup.showTestPopup() called');
+                    updateStatus('Popup forced to show');
+                } else {
+                    log('❌ EcoPopup class not found');
+                    updateStatus('ERROR: EcoPopup class not loaded');
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`);
+                updateStatus(`ERROR: ${error.message}`);
+            }
+        }
+        
+        function testPopupClass() {
+            log('=== Testing Popup Class ===');
+            log(`EcoPopup available: ${typeof EcoPopup !== 'undefined'}`);
+            log(`EcoPopup constructor: ${typeof EcoPopup}`);
+            
+            if (typeof EcoPopup !== 'undefined') {
+                log('✅ EcoPopup class is loaded');
+                log(`Methods available: ${Object.getOwnPropertyNames(EcoPopup.prototype)}`);
+                updateStatus('EcoPopup class is working');
+            } else {
+                log('❌ EcoPopup class not found');
+                updateStatus('ERROR: EcoPopup class not loaded');
+            }
+        }
+        
+        function createManualPopup() {
+            log('=== Creating Manual Popup ===');
+            
+            // Create popup HTML manually
+            const popupHTML = `
+                <div class="eco-popup-overlay show" id="manualPopup">
+                    <div class="eco-popup">
+                        <div class="eco-popup-header">
+                            <button class="eco-popup-close" onclick="closeManualPopup()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <h2 class="eco-popup-title">
+                                <i class="fas fa-leaf"></i>
+                                Manual Test Popup
+                            </h2>
+                            <p class="eco-popup-subtitle">Testing popup display</p>
+                        </div>
+                        
+                        <div class="eco-popup-content">
+                            <div class="eco-message">
+                                <h3>Test Popup Working!</h3>
+                                <p>This is a manual test to verify the popup styling and functionality.</p>
+                            </div>
+                            
+                            <div class="eco-actions">
+                                <button class="eco-btn eco-btn-primary" onclick="closeManualPopup()">
+                                    <i class="fas fa-check"></i>
+                                    It Works!
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', popupHTML);
+            log('✅ Manual popup created');
+            updateStatus('Manual popup displayed');
+        }
+        
+        function closeManualPopup() {
+            const popup = document.getElementById('manualPopup');
+            if (popup) {
+                popup.remove();
+                log('✅ Manual popup closed');
+                updateStatus('Manual popup closed');
+            }
+        }
+        
+        // Initialize debug
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatus('Debug tool ready');
+            log('=== Debug Tool Initialized ===');
+            log('Ready to debug eco popup system...');
+            
+            // Auto-check localStorage on load
+            setTimeout(checkLocalStorage, 1000);
+        });
+        
+        // Listen for any JavaScript errors
+        window.addEventListener('error', function(e) {
+            log(`❌ JavaScript Error: ${e.message} at ${e.filename}:${e.lineno}`);
+            updateStatus(`JavaScript Error: ${e.message}`);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Switching Test</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #333;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 50px;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 40px;
+            margin: 20px 0;
+            border: 2px solid #555;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .logo-air,
+        .logo-water {
+            display: flex;
+            align-items: center;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            transform: translateY(10px);
+        }
+        
+        .logo-air.active,
+        .logo-water.active {
+            opacity: 1;
+            transform: translateY(0);
+            position: relative;
+            top: 0;
+            left: 0;
+        }
+        
+        .logo-air i,
+        .logo-water i {
+            font-size: 1.8rem;
+            margin-right: 8px;
+        }
+        
+        .theme-buttons {
+            margin: 30px 0;
+        }
+        
+        .theme-btn {
+            background: #555;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .theme-btn.active {
+            background: #4CAF50;
+        }
+        
+        .theme-btn[data-theme="water"].active {
+            background: #2196F3;
+        }
+        
+        .info {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Logo Switching Test</h1>
+        
+        <div class="info">
+            <p><strong>Instructions:</strong></p>
+            <p>1. Click the theme buttons below to switch between air and water themes</p>
+            <p>2. Watch the logo change from text to image and back</p>
+            <p>3. The water logo should show your custom image when implemented</p>
+        </div>
+        
+        <div class="logo">
+            <span class="logo-air active">
+                <i class="fas fa-seedling"></i> INNOVENGERS
+            </span>
+            <span class="logo-water">
+                <i class="fas fa-tint"></i> INNOVENGERS
+            </span>
+        </div>
+        
+        <div class="theme-buttons">
+            <button class="theme-btn active" data-theme="air" onclick="switchTheme('air')">
+                <i class="fas fa-wind"></i> Air Theme
+            </button>
+            <button class="theme-btn" data-theme="water" onclick="switchTheme('water')">
+                <i class="fas fa-tint"></i> Water Theme
+            </button>
+        </div>
+        
+        <div class="info">
+            <p><strong>Current Status:</strong></p>
+            <p id="status">Air theme active - showing text logo</p>
+        </div>
+    </div>
+    
+    <script>
+        function switchTheme(theme) {
+            const airLogo = document.querySelector('.logo-air');
+            const waterLogo = document.querySelector('.logo-water');
+            const airBtn = document.querySelector('[data-theme="air"]');
+            const waterBtn = document.querySelector('[data-theme="water"]');
+            const status = document.getElementById('status');
+            
+            // Update buttons
+            airBtn.classList.remove('active');
+            waterBtn.classList.remove('active');
+            
+            if (theme === 'water') {
+                waterBtn.classList.add('active');
+                airLogo.classList.remove('active');
+                waterLogo.classList.add('active');
+                status.textContent = 'Water theme active - showing image logo';
+            } else {
+                airBtn.classList.add('active');
+                waterLogo.classList.remove('active');
+                airLogo.classList.add('active');
+                status.textContent = 'Air theme active - showing text logo';
+            }
+        }
+    </script>
+</body>
+</html>

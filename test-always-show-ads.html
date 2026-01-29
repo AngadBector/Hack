@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Always Show Advertisements Test - INNOVENGERS</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    <link rel="stylesheet" href="static/css/fixed-ad.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f5e8, #f0f8ff);
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .test-header h1 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        
+        .refresh-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 20px auto;
+            transition: all 0.2s ease;
+        }
+        
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .instructions {
+            background: rgba(33, 150, 243, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #2196F3;
+            margin: 20px 0;
+        }
+        
+        .instructions h3 {
+            color: #1976D2;
+            margin-top: 0;
+        }
+        
+        .instructions ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+        
+        .success-box {
+            background: rgba(76, 175, 80, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+            margin: 20px 0;
+        }
+        
+        .success-box h3 {
+            color: #2E7D32;
+            margin-top: 0;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-green {
+            background-color: #4CAF50;
+        }
+        
+        .status-red {
+            background-color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1><i class="fas fa-sync-alt"></i> Always Show Advertisements Test</h1>
+            <p>Testing that advertisements appear on every page load and close buttons work</p>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Test Behavior</h3>
+            <ul>
+                <li><span class="status-indicator status-green"></span><strong>Fixed Advertisement:</strong> Always appears in top-right corner on page load</li>
+                <li><span class="status-indicator status-green"></span><strong>Eco Popup:</strong> Always appears as overlay on page load</li>
+                <li><span class="status-indicator status-green"></span><strong>Close Buttons:</strong> Remove advertisements immediately when clicked</li>
+                <li><span class="status-indicator status-green"></span><strong>Page Refresh:</strong> Advertisements reappear after refresh (no localStorage memory)</li>
+                <li><span class="status-indicator status-green"></span><strong>No Delays:</strong> All advertisements appear immediately</li>
+            </ul>
+        </div>
+        
+        <div class="success-box">
+            <h3><i class="fas fa-check-circle"></i> Expected Results</h3>
+            <p><strong>✅ On Page Load:</strong> Both advertisements should appear immediately</p>
+            <p><strong>✅ Click Close Button:</strong> Advertisement disappears instantly</p>
+            <p><strong>✅ Refresh Page:</strong> Advertisements reappear (they don't remember being closed)</p>
+            <p><strong>✅ Cross-Browser:</strong> Works in all modern browsers</p>
+        </div>
+        
+        <div style="text-align: center;">
+            <button class="refresh-btn" onclick="window.location.reload()">
+                <i class="fas fa-redo"></i>
+                Refresh Page to Test
+            </button>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-cog"></i> Technical Changes Made</h3>
+            <ul>
+                <li>Removed localStorage checks - advertisements always show</li>
+                <li>Removed localStorage saving on close - no memory of dismissal</li>
+                <li>Multiple event handlers ensure close buttons work reliably</li>
+                <li>Immediate appearance - no delays or timeouts</li>
+                <li>Enhanced close button visibility and responsiveness</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 40px; text-align: center; color: #666; font-size: 14px;">
+            <p><i class="fas fa-leaf"></i> INNOVENGERS Environmental Awareness Platform</p>
+            <p>Advertisements support environmental initiatives and clean energy projects</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="static/js/eco-popup.js"></script>
+    <script src="static/js/fixed-ad.js"></script>
+    
+    <script>
+        // Monitor page load and advertisement appearance
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🧪 Test Page: DOM loaded, monitoring advertisements...');
+            
+            // Check for advertisements after a short delay
+            setTimeout(() => {
+                const ecoPopup = document.getElementById('ecoPopupOverlay');
+                const fixedAd = document.getElementById('fixedAdContainer');
+                
+                console.log('🧪 Test Results:', {
+                    ecoPopupVisible: !!ecoPopup,
+                    fixedAdVisible: !!fixedAd,
+                    timestamp: new Date().toISOString()
+                });
+                
+                if (ecoPopup) {
+                    console.log('✅ Eco popup is visible');
+                } else {
+                    console.log('❌ Eco popup not found');
+                }
+                
+                if (fixedAd) {
+                    console.log('✅ Fixed advertisement is visible');
+                } else {
+                    console.log('❌ Fixed advertisement not found');
+                }
+            }, 1000);
+        });
+        
+        // Monitor for advertisement removal
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                mutation.removedNodes.forEach(function(node) {
+                    if (node.nodeType === 1) { // Element node
+                        if (node.id === 'ecoPopupOverlay') {
+                            console.log('✅ Eco popup removed successfully');
+                        }
+                        if (node.id === 'fixedAdContainer') {
+                            console.log('✅ Fixed advertisement removed successfully');
+                        }
+                    }
+                });
+            });
+        });
+        
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    </script>
+</body>
+</html>

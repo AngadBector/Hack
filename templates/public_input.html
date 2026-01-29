@@ -1,0 +1,333 @@
+{% extends "base.html" %}
+
+{% block title %}Report Environmental Issues | INNOVENGERS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/public_input.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="report-container">
+    <!-- Hero Section -->
+    <section class="report-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>📸 Report Environmental Issues</h1>
+                <p>Help us protect the environment by reporting pollution and environmental issues in your area</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">1,256</div>
+                        <div class="stat-label">Reports Submitted</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">89%</div>
+                        <div class="stat-label">Issues Resolved</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24hrs</div>
+                        <div class="stat-label">Avg Response Time</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Form Section -->
+    <section class="report-form-section">
+        <div class="container">
+            <div class="form-wrapper">
+                <div class="form-header">
+                    <h2>Submit Environmental Report</h2>
+                    <p>Provide detailed information about the environmental issue you've observed</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('submit_report') }}" enctype="multipart/form-data" class="report-form" id="reportForm">
+                    <div class="form-grid">
+                        <!-- Left Column -->
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="title" class="form-label">
+                                    <span class="label-text">Issue Title</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="text" id="title" name="title" class="form-input" required 
+                                       placeholder="Brief description of the issue">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category" class="form-label">
+                                    <span class="label-text">Issue Category</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <select id="category" name="category" class="form-select" required>
+                                    <option value="">Select issue category</option>
+                                    <option value="air_pollution">🌬️ Air Pollution</option>
+                                    <option value="water_contamination">💧 Water Contamination</option>
+                                    <option value="waste_dumping">🗑️ Illegal Waste Dumping</option>
+                                    <option value="noise_pollution">🔊 Noise Pollution</option>
+                                    <option value="deforestation">🌳 Deforestation</option>
+                                    <option value="industrial_pollution">🏭 Industrial Pollution</option>
+                                    <option value="other">❓ Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="city" class="form-label">
+                                    <span class="label-text">City/Location</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <select id="city" name="city" class="form-select" required>
+                                    <option value="">Select your city</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Kolkata">Kolkata</option>
+                                    <option value="Chennai">Chennai</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Pune">Pune</option>
+                                    <option value="Ahmedabad">Ahmedabad</option>
+                                    <option value="Jaipur">Jaipur</option>
+                                    <option value="Lucknow">Lucknow</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="severity" class="form-label">
+                                    <span class="label-text">Severity Level</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <select id="severity" name="severity" class="form-select" required>
+                                    <option value="">Select severity</option>
+                                    <option value="low">🟢 Low - Minor issue</option>
+                                    <option value="medium">🟡 Medium - Moderate concern</option>
+                                    <option value="high">🟠 High - Serious issue</option>
+                                    <option value="critical">🔴 Critical - Immediate attention needed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="description" class="form-label">
+                                    <span class="label-text">Detailed Description</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <textarea id="description" name="description" class="form-textarea" required 
+                                          placeholder="Provide detailed information about the environmental issue, including when you noticed it, its impact, and any other relevant details..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location_details" class="form-label">
+                                    <span class="label-text">Specific Location</span>
+                                </label>
+                                <input type="text" id="location_details" name="location_details" class="form-input" 
+                                       placeholder="Street address, landmark, or specific area">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="evidence" class="form-label">
+                                    <span class="label-text">Upload Evidence</span>
+                                </label>
+                                <div class="file-upload-area" id="fileUploadArea">
+                                    <input type="file" id="evidence" name="evidence" class="file-input" 
+                                           accept="image/*,video/*" multiple>
+                                    <div class="upload-content">
+                                        <div class="upload-icon">📷</div>
+                                        <div class="upload-text">
+                                            <strong>Click to upload photos or videos</strong>
+                                            <span>or drag and drop files here</span>
+                                        </div>
+                                        <div class="upload-info">
+                                            Supported: JPG, PNG, MP4, MOV (Max 10MB each)
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="filePreview" class="file-preview"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Options -->
+                    <div class="form-section">
+                        <h3>Additional Information</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="anonymous" value="1">
+                                <span class="checkmark"></span>
+                                Submit this report anonymously
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="urgent" value="1">
+                                <span class="checkmark"></span>
+                                This is an urgent environmental emergency
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="follow_up" value="1" checked>
+                                <span class="checkmark"></span>
+                                Send me updates on this report
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="form-section" id="contactSection">
+                        <h3>Contact Information (Optional)</h3>
+                        <div class="contact-grid">
+                            <div class="form-group">
+                                <label for="reporter_name" class="form-label">Your Name</label>
+                                <input type="text" id="reporter_name" name="reporter_name" class="form-input" 
+                                       placeholder="Your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="reporter_phone" class="form-label">Phone Number</label>
+                                <input type="tel" id="reporter_phone" name="reporter_phone" class="form-input" 
+                                       placeholder="Your contact number">
+                            </div>
+                            <div class="form-group">
+                                <label for="reporter_email" class="form-label">Email Address</label>
+                                <input type="email" id="reporter_email" name="reporter_email" class="form-input" 
+                                       placeholder="Your email address">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="resetForm()">
+                            🔄 Reset Form
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-large" id="submitBtn">
+                            📤 Submit Report
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Guidelines Sidebar -->
+            <div class="guidelines-sidebar">
+                <div class="guideline-card">
+                    <h3>📋 Reporting Guidelines</h3>
+                    <ul>
+                        <li>Provide accurate and truthful information</li>
+                        <li>Include photos or videos as evidence when possible</li>
+                        <li>Be specific about location and timing</li>
+                        <li>Describe the environmental impact clearly</li>
+                        <li>Report only genuine environmental concerns</li>
+                    </ul>
+                </div>
+
+                <div class="guideline-card">
+                    <h3>⚡ What Happens Next?</h3>
+                    <div class="process-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Report reviewed within 24 hours</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Forwarded to relevant authorities</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Investigation and action taken</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-text">You receive status updates</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guideline-card">
+                    <h3>🏆 Earn Rewards</h3>
+                    <div class="reward-info">
+                        <div class="reward-item">
+                            <span class="reward-icon">🥉</span>
+                            <span class="reward-text">+50 points for verified reports</span>
+                        </div>
+                        <div class="reward-item">
+                            <span class="reward-icon">🥈</span>
+                            <span class="reward-text">+100 points for critical issues</span>
+                        </div>
+                        <div class="reward-item">
+                            <span class="reward-icon">🥇</span>
+                            <span class="reward-text">+200 points for resolved cases</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guideline-card emergency">
+                    <h3>🚨 Emergency Contacts</h3>
+                    <div class="emergency-contacts">
+                        <div class="contact-item">
+                            <strong>Environmental Emergency:</strong>
+                            <a href="tel:112">112</a>
+                        </div>
+                        <div class="contact-item">
+                            <strong>Pollution Helpline:</strong>
+                            <a href="tel:18001110031">1800-11-0031</a>
+                        </div>
+                        <div class="contact-item">
+                            <strong>Water Quality Issues:</strong>
+                            <a href="tel:1916">1916</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Reports Section -->
+    <section class="recent-reports">
+        <div class="container">
+            <h2 class="section-title">Recent Community Reports</h2>
+            <div class="reports-grid">
+                <div class="report-card">
+                    <div class="report-header">
+                        <div class="report-category air">🌬️ Air Pollution</div>
+                        <div class="report-status resolved">Resolved</div>
+                    </div>
+                    <h4>Industrial smoke in Sector 15</h4>
+                    <p>Heavy smoke emission from factory causing breathing issues...</p>
+                    <div class="report-meta">
+                        <span class="location">📍 Gurgaon</span>
+                        <span class="date">2 days ago</span>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-header">
+                        <div class="report-category water">💧 Water Contamination</div>
+                        <div class="report-status investigating">Investigating</div>
+                    </div>
+                    <h4>Chemical discharge in river</h4>
+                    <p>Unknown chemicals being discharged into local river...</p>
+                    <div class="report-meta">
+                        <span class="location">📍 Kanpur</span>
+                        <span class="date">5 days ago</span>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-header">
+                        <div class="report-category waste">🗑️ Waste Dumping</div>
+                        <div class="report-status pending">Pending</div>
+                    </div>
+                    <h4>Illegal waste dumping site</h4>
+                    <p>Large amounts of plastic waste dumped near residential area...</p>
+                    <div class="report-meta">
+                        <span class="location">📍 Mumbai</span>
+                        <span class="date">1 week ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/public_input.js') }}"></script>
+{% endblock %}

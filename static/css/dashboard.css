@@ -1,0 +1,1032 @@
+/* INNOVENGERS - Dashboard CSS */
+
+/* Dashboard Container */
+.dashboard-container {
+    min-height: 100vh;
+    padding-top: var(--header-height);
+}
+
+/* Hero Section */
+.dashboard-hero {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    position: relative;
+    overflow: hidden;
+}
+
+/* Water theme dashboard hero - use blue colors */
+body.water-theme .dashboard-hero {
+    background: linear-gradient(135deg, var(--light-blue), var(--sky-blue));
+}
+
+.dashboard-hero.air-theme {
+    background: linear-gradient(135deg, #4caf50, #81c784);
+}
+
+.dashboard-hero.water-theme {
+    background: linear-gradient(135deg, #2196f3, #64b5f6);
+}
+
+.dashboard-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+.dashboard-hero .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--white);
+}
+
+.dashboard-hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Current Status Section */
+.current-status {
+    padding: 4rem 0;
+    background: var(--dark-bg);
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.status-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    color: var(--white);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.card-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.update-time {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* AQI/WQI Display */
+.aqi-display, .wqi-display {
+    text-align: center;
+}
+
+.aqi-number, .wqi-number {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Water theme AQI/WQI number - use blue colors */
+body.water-theme .aqi-number,
+body.water-theme .wqi-number {
+    background: linear-gradient(45deg, var(--light-blue), var(--sky-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.aqi-status, .wqi-status {
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-good, .status-excellent {
+    background: var(--excellent);
+    color: var(--white);
+}
+
+.status-moderate, .status-fair {
+    background: var(--moderate);
+    color: var(--white);
+}
+
+.status-unhealthy-for-sensitive-groups {
+    background: var(--unhealthy-sensitive);
+    color: var(--white);
+}
+
+.status-unhealthy, .status-poor {
+    background: var(--unhealthy);
+    color: var(--white);
+}
+
+.status-very-unhealthy {
+    background: var(--very-unhealthy);
+    color: var(--white);
+}
+
+.status-hazardous, .status-very-poor {
+    background: var(--hazardous);
+    color: var(--white);
+}
+
+.aqi-emoji {
+    font-size: 1.5rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.aqi-description, .wqi-description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+}
+
+/* Current Level Indicator */
+.current-level-indicator {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.level-emoji-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.level-emoji {
+    font-size: 3rem;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+    animation: pulseEmoji 2s ease-in-out infinite;
+}
+
+@keyframes pulseEmoji {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.level-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Level-specific emoji styling */
+.excellent-level {
+    color: #00e676;
+    text-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+}
+
+/* Water theme excellent level - use blue instead of green */
+body.water-theme .excellent-level {
+    color: #2196f3;
+    text-shadow: 0 0 10px rgba(33, 150, 243, 0.5);
+}
+
+.moderate-level {
+    color: #ffeb3b;
+    text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+}
+
+.unhealthy-sensitive-level {
+    color: #ff9800;
+    text-shadow: 0 0 10px rgba(255, 152, 0, 0.5);
+}
+
+.unhealthy-level {
+    color: #f44336;
+    text-shadow: 0 0 10px rgba(244, 67, 54, 0.5);
+}
+
+.very-unhealthy-level {
+    color: #9c27b0;
+    text-shadow: 0 0 10px rgba(156, 39, 176, 0.5);
+}
+
+.hazardous-level {
+    color: #8d1e1e;
+    text-shadow: 0 0 15px rgba(141, 30, 30, 0.8);
+    animation: dangerPulse 1s ease-in-out infinite;
+}
+
+@keyframes dangerPulse {
+    0%, 100% { 
+        transform: scale(1);
+        filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+    }
+    50% { 
+        transform: scale(1.15);
+        filter: drop-shadow(0 5px 15px rgba(141, 30, 30, 0.8));
+    }
+}
+
+/* Enhanced AQI Scale Display */
+.aqi-scale, .wqi-scale {
+    display: flex;
+    flex-direction: column;
+}
+
+.aqi-scale h3, .wqi-scale h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.scale-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+}
+
+.scale-item {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.scale-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.scale-item:hover::before {
+    transform: translateX(100%);
+}
+
+.scale-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.scale-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.scale-emoji {
+    font-size: 1.8rem;
+    min-width: 2.5rem;
+    text-align: center;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.scale-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.scale-details .range {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+    opacity: 1;
+}
+
+.scale-details .label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.1rem;
+    opacity: 1;
+}
+
+.scale-details .health-impact {
+    font-size: 0.75rem;
+    opacity: 1;
+    font-style: italic;
+    font-weight: 500;
+}
+
+.scale-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+.scale-fill {
+    height: 100%;
+    border-radius: 3px;
+    position: relative;
+    animation: fillScale 2s ease-out;
+}
+
+@keyframes fillScale {
+    from { width: 0% !important; }
+    to { width: 100% !important; }
+}
+
+/* Enhanced AQI Color Scheme with Better Visibility */
+.scale-item.excellent {
+    background: linear-gradient(135deg, rgba(0, 230, 118, 0.7) 0%, rgba(76, 175, 80, 0.7) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 230, 118, 0.3);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Water theme excellent scale - use blue instead of green */
+body.water-theme .scale-item.excellent {
+    background: linear-gradient(135deg, rgba(33, 150, 243, 0.7) 0%, rgba(100, 181, 246, 0.7) 100%);
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+}
+
+.excellent-fill {
+    background: linear-gradient(90deg, rgba(0, 230, 118, 0.8), rgba(76, 175, 80, 0.8));
+}
+
+/* Water theme excellent fill - use blue instead of green */
+body.water-theme .excellent-fill {
+    background: linear-gradient(90deg, rgba(33, 150, 243, 0.8), rgba(100, 181, 246, 0.8));
+}
+
+.scale-item.moderate {
+    background: linear-gradient(135deg, rgba(255, 235, 59, 0.7) 0%, rgba(255, 193, 7, 0.7) 100%);
+    color: #000000;
+    box-shadow: 0 4px 15px rgba(255, 235, 59, 0.3);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.moderate-fill {
+    background: linear-gradient(90deg, rgba(255, 235, 59, 0.8), rgba(255, 193, 7, 0.8));
+}
+
+.scale-item.unhealthy-sensitive {
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.7) 0%, rgba(245, 124, 0, 0.7) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.unhealthy-sensitive-fill {
+    background: linear-gradient(90deg, rgba(255, 152, 0, 0.8), rgba(245, 124, 0, 0.8));
+}
+
+.scale-item.unhealthy {
+    background: linear-gradient(135deg, rgba(244, 67, 54, 0.7) 0%, rgba(211, 47, 47, 0.7) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.unhealthy-fill {
+    background: linear-gradient(90deg, rgba(244, 67, 54, 0.8), rgba(211, 47, 47, 0.8));
+}
+
+.scale-item.very-unhealthy {
+    background: linear-gradient(135deg, rgba(156, 39, 176, 0.7) 0%, rgba(123, 31, 162, 0.7) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(156, 39, 176, 0.3);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.very-unhealthy-fill {
+    background: linear-gradient(90deg, rgba(156, 39, 176, 0.8), rgba(123, 31, 162, 0.8));
+}
+
+.scale-item.hazardous {
+    background: linear-gradient(135deg, rgba(141, 30, 30, 0.7) 0%, rgba(93, 19, 19, 0.7) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(141, 30, 30, 0.4);
+    border: 2px solid rgba(255, 23, 68, 0.8);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.hazardous-fill {
+    background: linear-gradient(90deg, rgba(141, 30, 30, 0.8), rgba(93, 19, 19, 0.8));
+}
+
+/* Interactive AQI Indicator */
+.aqi-indicator {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+}
+
+.indicator-title {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    opacity: 1;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.indicator-scale {
+    position: relative;
+    margin-bottom: 0.5rem;
+}
+
+.indicator-track {
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.indicator-segments {
+    display: flex;
+    height: 100%;
+}
+
+.indicator-segments .segment {
+    flex: 1;
+    transition: all 0.3s ease;
+}
+
+.indicator-segments .segment.excellent {
+    background: linear-gradient(90deg, rgba(0, 230, 118, 0.8), rgba(76, 175, 80, 0.8));
+}
+
+/* Water theme indicator segment - use blue instead of green */
+body.water-theme .indicator-segments .segment.excellent {
+    background: linear-gradient(90deg, rgba(33, 150, 243, 0.8), rgba(100, 181, 246, 0.8));
+}
+
+.indicator-segments .segment.moderate {
+    background: linear-gradient(90deg, rgba(255, 235, 59, 0.8), rgba(255, 193, 7, 0.8));
+}
+
+.indicator-segments .segment.unhealthy-sensitive {
+    background: linear-gradient(90deg, rgba(255, 152, 0, 0.8), rgba(245, 124, 0, 0.8));
+}
+
+.indicator-segments .segment.unhealthy {
+    background: linear-gradient(90deg, rgba(244, 67, 54, 0.8), rgba(211, 47, 47, 0.8));
+}
+
+.indicator-segments .segment.very-unhealthy {
+    background: linear-gradient(90deg, rgba(156, 39, 176, 0.8), rgba(123, 31, 162, 0.8));
+}
+
+.indicator-segments .segment.hazardous {
+    background: linear-gradient(90deg, rgba(141, 30, 30, 0.8), rgba(93, 19, 19, 0.8));
+}
+
+.indicator-pointer {
+    position: absolute;
+    top: -5px;
+    transform: translateX(-50%);
+    transition: left 0.5s ease;
+}
+
+.indicator-pointer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 12px solid #ffffff;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.pointer-value {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    color: #333333;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    white-space: nowrap;
+}
+
+.indicator-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    opacity: 1;
+    margin-top: 0.5rem;
+    color: #ffffff;
+}
+
+.indicator-labels span {
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+}
+
+.scale-item.very-unhealthy {
+    background: var(--very-unhealthy);
+}
+
+.scale-item.hazardous {
+    background: var(--hazardous);
+}
+
+.scale-item .range {
+    font-weight: 600;
+}
+
+.scale-item .label {
+    font-weight: 500;
+}
+
+/* City/Water Body Comparison */
+.city-comparison, .water-body-comparison {
+    padding: 4rem 0;
+    background: var(--darker-bg);
+}
+
+.cities-grid, .water-bodies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.city-card, .water-body-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    color: var(--white);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.city-card:hover, .water-body-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.city-header, .water-body-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.city-header h3, .water-body-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.city-aqi, .water-body-wqi {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Water theme city/water body indicators - use blue colors */
+body.water-theme .city-aqi,
+body.water-theme .water-body-wqi {
+    background: linear-gradient(45deg, var(--light-blue), var(--sky-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.city-status, .water-body-status {
+    margin-bottom: 1rem;
+}
+
+.status-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.status-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--excellent), var(--hazardous));
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.status-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+}
+
+.water-body-info {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.city-actions, .water-body-actions {
+    text-align: center;
+}
+
+/* Historical Trends */
+.historical-trends {
+    padding: 4rem 0;
+    background: var(--dark-bg);
+}
+
+.chart-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin: 2rem 0;
+    height: 400px;
+}
+
+.trend-insights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.insight-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    color: var(--white);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.insight-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.insight-content h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.insight-content p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* Causes and Solutions */
+.causes-solutions {
+    padding: 4rem 0;
+    background: var(--darker-bg);
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.causes-section h2, .solutions-section h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: var(--white);
+}
+
+.causes-list, .solutions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.cause-item, .solution-item {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    color: var(--white);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+}
+
+.cause-icon, .solution-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.cause-content, .solution-content {
+    flex: 1;
+}
+
+.cause-content h4, .solution-content h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.cause-content p, .solution-content p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.cause-percentage {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Water theme cause percentage - use blue color */
+body.water-theme .cause-percentage {
+    background: var(--light-blue);
+}
+
+.solution-impact {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--excellent);
+    color: var(--white);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Water theme solution impact - use blue color */
+body.water-theme .solution-impact {
+    background: var(--light-blue);
+}
+
+/* WHO Guidelines */
+.who-guidelines {
+    padding: 4rem 0;
+    background: var(--dark-bg);
+}
+
+.guidelines-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.guideline-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    color: var(--white);
+}
+
+.guideline-header {
+    margin-bottom: 1rem;
+}
+
+.guideline-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.guideline-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.guideline-content li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+}
+
+.guideline-content li:last-child {
+    border-bottom: none;
+}
+
+.guideline-content strong {
+    color: var(--primary-color);
+}
+
+/* Water theme guideline content - use blue color */
+body.water-theme .guideline-content strong {
+    color: var(--light-blue);
+}
+
+/* Action CTA */
+.action-cta {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    position: relative;
+    overflow: hidden;
+}
+
+/* Water theme action CTA - use blue colors */
+body.water-theme .action-cta {
+    background: linear-gradient(135deg, var(--light-blue), var(--sky-blue));
+}
+
+.action-cta.air-theme {
+    background: linear-gradient(135deg, #4caf50, #81c784);
+}
+
+.action-cta.water-theme {
+    background: linear-gradient(135deg, #2196f3, #64b5f6);
+}
+
+.action-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+.cta-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--white);
+}
+
+.cta-content h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cta-content p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .dashboard-hero p {
+        font-size: 1rem;
+    }
+    
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .cities-grid, .water-bodies-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .trend-insights {
+        grid-template-columns: 1fr;
+    }
+    
+    .guidelines-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .cta-content h2 {
+        font-size: 2rem;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .chart-container {
+        height: 300px;
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-hero {
+        padding: 2rem 0;
+    }
+    
+    .current-status, .city-comparison, .water-body-comparison, 
+    .historical-trends, .causes-solutions, .who-guidelines, .action-cta {
+        padding: 2rem 0;
+    }
+    
+    .status-card, .city-card, .water-body-card, .insight-card, 
+    .cause-item, .solution-item, .guideline-card {
+        padding: 1rem;
+    }
+    
+    .aqi-number, .wqi-number {
+        font-size: 3rem;
+    }
+    
+    .chart-container {
+        height: 250px;
+    }
+}

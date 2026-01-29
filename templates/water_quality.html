@@ -1,0 +1,369 @@
+{% extends "base.html" %}
+
+{% block title %}Water Quality Dashboard | INNOVENGERS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Hero Section -->
+    <section class="dashboard-hero water-theme">
+        <div class="container">
+            <div class="hero-content">
+                <h1>💧 Water Quality Dashboard</h1>
+                <p>Real-time water quality monitoring and conservation initiatives across India</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current WQI Section -->
+    <section class="current-status">
+        <div class="container">
+            <div class="status-grid">
+                <div class="status-card main-wqi">
+                    <div class="card-header">
+                        <h2>Current Water Quality Index</h2>
+                        <span class="update-time">Last updated: 1 hour ago</span>
+                    </div>
+                    <div class="wqi-display">
+                        <div class="wqi-number">{{ data.current_wqi }}</div>
+                        <div class="wqi-status status-{{ data.status.lower().replace(' ', '-') }}">
+                            {{ data.status }}
+                        </div>
+                        <div class="wqi-description">
+                            {% if data.current_wqi >= 90 %}
+                                Excellent water quality - safe for all uses including drinking.
+                            {% elif data.current_wqi >= 70 %}
+                                Good water quality - suitable for most uses with minimal treatment.
+                            {% elif data.current_wqi >= 50 %}
+                                Fair water quality - requires treatment for drinking purposes.
+                            {% elif data.current_wqi >= 25 %}
+                                Poor water quality - significant treatment required for any use.
+                            {% else %}
+                                Very poor water quality - unsuitable for most uses without extensive treatment.
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-card wqi-scale">
+                    <h3>WQI Scale</h3>
+                    <div class="scale-items">
+                        <div class="scale-item excellent">
+                            <span class="range">90-100</span>
+                            <span class="label">Excellent</span>
+                        </div>
+                        <div class="scale-item good">
+                            <span class="range">70-89</span>
+                            <span class="label">Good</span>
+                        </div>
+                        <div class="scale-item moderate">
+                            <span class="range">50-69</span>
+                            <span class="label">Fair</span>
+                        </div>
+                        <div class="scale-item unhealthy">
+                            <span class="range">25-49</span>
+                            <span class="label">Poor</span>
+                        </div>
+                        <div class="scale-item hazardous">
+                            <span class="range">0-24</span>
+                            <span class="label">Very Poor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- River/Water Body Comparison -->
+    <section class="water-body-comparison">
+        <div class="container">
+            <h2 class="section-title">Major Water Bodies Quality Status</h2>
+            <div class="water-bodies-grid">
+                {% for water_body in data.water_bodies %}
+                <div class="water-body-card">
+                    <div class="water-body-header">
+                        <h3>{{ water_body.name }}</h3>
+                        <span class="water-body-wqi">{{ water_body.wqi }}</span>
+                    </div>
+                    <div class="water-body-status">
+                        <div class="status-bar">
+                            <div class="status-fill" data-width="{{ water_body.wqi }}"></div>
+                        </div>
+                        <span class="status-label status-{{ water_body.status.lower().replace(' ', '-') }}">
+                            {{ water_body.status }}
+                        </span>
+                    </div>
+                    <div class="water-body-info">
+                        <span class="location">📍 {{ water_body.location }}</span>
+                        <span class="type">🌊 {{ water_body.type }}</span>
+                    </div>
+                    <div class="water-body-actions">
+                        <button class="btn btn-outline btn-sm" onclick="viewWaterBodyDetails('{{ water_body.name }}')">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Historical Water Quality Trends -->
+    <section class="historical-trends">
+        <div class="container">
+            <h2 class="section-title">Historical Water Quality Trends</h2>
+            <div class="chart-container">
+                <canvas id="wqiTrendChart"></canvas>
+            </div>
+            <div class="trend-insights">
+                <div class="insight-card">
+                    <div class="insight-icon">📈</div>
+                    <div class="insight-content">
+                        <h4>Improvement Trend</h4>
+                        <p>Water quality has improved by 18% over the last 3 years due to conservation efforts.</p>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">🏭</div>
+                    <div class="insight-content">
+                        <h4>Pollution Sources</h4>
+                        <p>Industrial discharge (45%), sewage (35%), and agricultural runoff (20%) are main pollutants.</p>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">🌊</div>
+                    <div class="insight-content">
+                        <h4>Conservation Success</h4>
+                        <p>Community-led initiatives have restored 15 water bodies and saved 50 million liters.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Water Pollution Causes and Solutions -->
+    <section class="causes-solutions">
+        <div class="container">
+            <div class="content-grid">
+                <div class="causes-section">
+                    <h2>🏭 Major Causes of Water Pollution</h2>
+                    <div class="causes-list">
+                        <div class="cause-item">
+                            <div class="cause-icon">🏭</div>
+                            <div class="cause-content">
+                                <h4>Industrial Discharge</h4>
+                                <p>Factories release untreated chemicals, heavy metals, and toxic substances into water bodies.</p>
+                                <div class="cause-percentage">45%</div>
+                            </div>
+                        </div>
+                        <div class="cause-item">
+                            <div class="cause-icon">🚽</div>
+                            <div class="cause-content">
+                                <h4>Sewage & Waste</h4>
+                                <p>Untreated domestic sewage and human waste contaminate rivers and groundwater.</p>
+                                <div class="cause-percentage">35%</div>
+                            </div>
+                        </div>
+                        <div class="cause-item">
+                            <div class="cause-icon">🌾</div>
+                            <div class="cause-content">
+                                <h4>Agricultural Runoff</h4>
+                                <p>Pesticides, fertilizers, and animal waste from farms pollute nearby water sources.</p>
+                                <div class="cause-percentage">20%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="solutions-section">
+                    <h2>💧 Water Conservation Solutions</h2>
+                    <div class="solutions-list">
+                        <div class="solution-item">
+                            <div class="solution-icon">🌧️</div>
+                            <div class="solution-content">
+                                <h4>Rainwater Harvesting</h4>
+                                <p>Collect and store rainwater for future use, reducing groundwater depletion.</p>
+                                <div class="solution-impact">High Impact</div>
+                            </div>
+                        </div>
+                        <div class="solution-item">
+                            <div class="solution-icon">♻️</div>
+                            <div class="solution-content">
+                                <h4>Water Recycling</h4>
+                                <p>Treat and reuse wastewater for irrigation, industrial processes, and other non-potable uses.</p>
+                                <div class="solution-impact">High Impact</div>
+                            </div>
+                        </div>
+                        <div class="solution-item">
+                            <div class="solution-icon">🚿</div>
+                            <div class="solution-content">
+                                <h4>Water-Efficient Fixtures</h4>
+                                <p>Install low-flow taps, showerheads, and toilets to reduce water consumption.</p>
+                                <div class="solution-impact">Medium Impact</div>
+                            </div>
+                        </div>
+                        <div class="solution-item">
+                            <div class="solution-icon">🌱</div>
+                            <div class="solution-content">
+                                <h4>Wetland Restoration</h4>
+                                <p>Restore natural wetlands that filter pollutants and provide clean water habitat.</p>
+                                <div class="solution-impact">High Impact</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHO Water Quality Guidelines -->
+    <section class="who-guidelines">
+        <div class="container">
+            <h2 class="section-title">🏥 WHO Water Quality Standards</h2>
+            <div class="guidelines-grid">
+                <div class="guideline-card">
+                    <div class="guideline-header">
+                        <h3>🦠 Microbiological Quality</h3>
+                    </div>
+                    <div class="guideline-content">
+                        <ul>
+                            <li><strong>E. coli:</strong> 0 CFU/100ml (drinking water)</li>
+                            <li><strong>Total Coliforms:</strong> 0 CFU/100ml (treated water)</li>
+                            <li><strong>Enterococci:</strong> &lt;40 CFU/100ml (recreational water)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="guideline-card">
+                    <div class="guideline-header">
+                        <h3>⚗️ Chemical Parameters</h3>
+                    </div>
+                    <div class="guideline-content">
+                        <ul>
+                            <li><strong>pH:</strong> 6.5-8.5 (optimal range)</li>
+                            <li><strong>Chlorine:</strong> 0.2-0.5 mg/L (residual)</li>
+                            <li><strong>Fluoride:</strong> 0.5-1.5 mg/L (safe range)</li>
+                            <li><strong>Nitrates:</strong> &lt;50 mg/L (maximum)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="guideline-card">
+                    <div class="guideline-header">
+                        <h3>🏭 Heavy Metals</h3>
+                    </div>
+                    <div class="guideline-content">
+                        <ul>
+                            <li><strong>Lead:</strong> &lt;0.01 mg/L</li>
+                            <li><strong>Mercury:</strong> &lt;0.006 mg/L</li>
+                            <li><strong>Arsenic:</strong> &lt;0.01 mg/L</li>
+                            <li><strong>Cadmium:</strong> &lt;0.003 mg/L</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action Call-to-Action -->
+    <section class="action-cta water-theme">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Protect Our Water Resources</h2>
+                <p>Join the movement to conserve and protect water for future generations.</p>
+                <div class="cta-buttons">
+                    <a href="{{ url_for('public_input') }}" class="btn btn-primary btn-large">
+                        Report Water Issues 💧
+                    </a>
+                    <a href="{{ url_for('news', theme='water') }}" class="btn btn-outline btn-large">
+                        Water Conservation News 📰
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Data Script - Separate from main JavaScript -->
+<script type="application/json" id="chart-data">
+{
+    "labels": [{% for item in data.historical %}"{{ item.year }}"{% if not loop.last %}, {% endif %}{% endfor %}],
+    "values": [{% for item in data.historical %}{{ item.wqi }}{% if not loop.last %}, {% endif %}{% endfor %}]
+}
+</script>
+
+<script>
+// WQI Trend Chart
+document.addEventListener('DOMContentLoaded', function() {
+    // Set status bar widths from data attributes
+    const statusFills = document.querySelectorAll('.status-fill[data-width]');
+    statusFills.forEach(function(fill) {
+        const width = fill.getAttribute('data-width');
+        fill.style.width = width + '%';
+    });
+    
+    // Get data from JSON script tag
+    const chartDataElement = document.getElementById('chart-data');
+    const chartData = JSON.parse(chartDataElement.textContent);
+    
+    const ctx = document.getElementById('wqiTrendChart');
+    if (ctx) {
+        const wqiChart = new Chart(ctx.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: chartData.labels,
+                datasets: [{
+                    label: 'Average WQI',
+                    data: chartData.values,
+                    borderColor: '#0288d1',
+                    backgroundColor: 'rgba(2, 136, 209, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#ffffff'
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#ffffff'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#ffffff'
+                        }
+                    }
+                }
+            }
+        });
+    }
+});
+
+function viewWaterBodyDetails(waterBodyName) {
+    alert('Detailed information for ' + waterBodyName + ' will be available in the full version.');
+}
+</script>
+{% endblock %}

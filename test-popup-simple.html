@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Popup Test</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f5e8, #e3f2fd);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .test-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        .test-btn:hover {
+            background: #45a049;
+        }
+        .status {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+        .log {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🌱 Eco Popup Simple Test</h1>
+        
+        <div class="status info" id="status">
+            Ready to test popup functionality
+        </div>
+        
+        <div>
+            <button class="test-btn" onclick="clearStorage()">
+                <i class="fas fa-trash"></i> Clear localStorage
+            </button>
+            <button class="test-btn" onclick="showPopup()">
+                <i class="fas fa-eye"></i> Show Popup
+            </button>
+            <button class="test-btn" onclick="checkStorage()">
+                <i class="fas fa-search"></i> Check Storage
+            </button>
+            <button class="test-btn" onclick="testManual()">
+                <i class="fas fa-cog"></i> Manual Test
+            </button>
+        </div>
+        
+        <div class="log" id="log">
+            Click buttons above to test the popup system...
+        </div>
+    </div>
+
+    <script>
+        const statusEl = document.getElementById('status');
+        const logEl = document.getElementById('log');
+        
+        function log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            logEl.innerHTML += `[${timestamp}] ${message}<br>`;
+            logEl.scrollTop = logEl.scrollHeight;
+            console.log(message);
+        }
+        
+        function updateStatus(message, type = 'info') {
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+        }
+        
+        function clearStorage() {
+            localStorage.removeItem('innovengers-eco-popup-seen');
+            localStorage.removeItem('innovengers-eco-popup-date');
+            log('✅ localStorage cleared');
+            updateStatus('localStorage cleared - popup will show on next load', 'success');
+        }
+        
+        function checkStorage() {
+            const hasSeenPopup = localStorage.getItem('innovengers-eco-popup-seen');
+            const lastShown = localStorage.getItem('innovengers-eco-popup-date');
+            const today = new Date().toDateString();
+            
+            log(`📊 Storage Check:`);
+            log(`   Has seen popup: ${hasSeenPopup}`);
+            log(`   Last shown: ${lastShown}`);
+            log(`   Today: ${today}`);
+            log(`   Should show: ${!hasSeenPopup || lastShown !== today}`);
+            
+            if (hasSeenPopup) {
+                updateStatus('Popup has been shown before', 'info');
+            } else {
+                updateStatus('Popup has not been shown', 'success');
+            }
+        }
+        
+        function showPopup() {
+            log('🚀 Attempting to show popup...');
+            
+            // Clear storage first
+            localStorage.removeItem('innovengers-eco-popup-seen');
+            localStorage.removeItem('innovengers-eco-popup-date');
+            
+            // Create popup manually
+            createTestPopup();
+            updateStatus('Popup displayed manually', 'success');
+        }
+        
+        function createTestPopup() {
+            // Remove existing popup if any
+            const existing = document.getElementById('testPopupOverlay');
+            if (existing) {
+                existing.remove();
+            }
+            
+            const sponsors = [
+                { name: 'EcoTech Solutions', tagline: 'Clean Technology for Tomorrow', logo: 'sponsor-1.png' },
+                { name: 'GreenWave Energy', tagline: 'Renewable Energy Solutions', logo: 'sponsor-2.png' },
+                { name: 'CleanAir Industries', tagline: 'Pure Air for Everyone', logo: 'sponsor-3.png' }
+            ];
+            
+            const sponsor = sponsors[Math.floor(Math.random() * sponsors.length)];
+            
+            const popupHTML = `
+                <div class="eco-popup-overlay show" id="testPopupOverlay">
+                    <div class="eco-popup" role="dialog">
+                        <div class="eco-popup-header">
+                            <button class="eco-popup-close" onclick="closeTestPopup()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <h2 class="eco-popup-title">
+                                <i class="fas fa-leaf"></i>
+                                Environmental Awareness
+                            </h2>
+                            <p class="eco-popup-subtitle">Making a difference, one step at a time</p>
+                        </div>
+                        
+                        <div class="eco-popup-content">
+                            <div class="eco-message">
+                                <h3>Breathe Clean, Live Green</h3>
+                                <p>Every breath matters. Join millions in the fight for cleaner air and a healthier planet.</p>
+                            </div>
+                            
+                            <div class="eco-stats">
+                                <div class="eco-stat">
+                                    <span class="eco-stat-icon">🌱</span>
+                                    <div class="eco-stat-number">2.5M+</div>
+                                    <div class="eco-stat-label">Trees Planted</div>
+                                </div>
+                                <div class="eco-stat">
+                                    <span class="eco-stat-icon">💨</span>
+                                    <div class="eco-stat-number">40%</div>
+                                    <div class="eco-stat-label">Air Quality Improved</div>
+                                </div>
+                            </div>
+                            
+                            <div class="sponsor-section">
+                                <div class="sponsor-label">Proudly Supported By</div>
+                                <div class="sponsor-content">
+                                    <img src="static/images/${sponsor.logo}" alt="${sponsor.name}" class="sponsor-logo">
+                                    <div class="sponsor-info">
+                                        <h4>${sponsor.name}</h4>
+                                        <p>${sponsor.tagline}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="countdown-section">
+                                <div class="countdown-text">This is a test popup</div>
+                                <div class="countdown-timer">
+                                    <div class="countdown-circle">
+                                        <span>✓</span>
+                                    </div>
+                                    <span>Working!</span>
+                                </div>
+                            </div>
+                            
+                            <div class="eco-actions">
+                                <button class="eco-btn eco-btn-primary" onclick="closeTestPopup()">
+                                    <i class="fas fa-check"></i>
+                                    Looks Great!
+                                </button>
+                                <button class="eco-btn eco-btn-secondary" onclick="closeTestPopup()">
+                                    <i class="fas fa-times"></i>
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', popupHTML);
+            log('✅ Test popup created and displayed');
+        }
+        
+        function closeTestPopup() {
+            const popup = document.getElementById('testPopupOverlay');
+            if (popup) {
+                popup.classList.add('closing');
+                setTimeout(() => {
+                    popup.remove();
+                    log('✅ Test popup closed');
+                }, 300);
+            }
+        }
+        
+        function testManual() {
+            log('🔧 Testing manual popup creation...');
+            
+            // Test if CSS is loaded
+            const testEl = document.createElement('div');
+            testEl.className = 'eco-popup-overlay';
+            document.body.appendChild(testEl);
+            const styles = window.getComputedStyle(testEl);
+            const hasStyles = styles.position === 'fixed';
+            document.body.removeChild(testEl);
+            
+            log(`   CSS loaded: ${hasStyles}`);
+            log(`   Font Awesome loaded: ${!!window.FontAwesome || document.querySelector('link[href*="font-awesome"]')}`);
+            log(`   Images available: Testing...`);
+            
+            // Test image loading
+            const img = new Image();
+            img.onload = () => log('   ✅ Sponsor images loading correctly');
+            img.onerror = () => log('   ❌ Sponsor images not loading');
+            img.src = 'static/images/sponsor-1.png';
+            
+            if (hasStyles) {
+                updateStatus('All components loaded successfully', 'success');
+                createTestPopup();
+            } else {
+                updateStatus('CSS not loaded properly', 'error');
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            log('🌱 Simple popup test initialized');
+            checkStorage();
+        });
+        
+        // Listen for errors
+        window.addEventListener('error', function(e) {
+            log(`❌ JavaScript Error: ${e.message}`);
+            updateStatus(`Error: ${e.message}`, 'error');
+        });
+    </script>
+</body>
+</html>

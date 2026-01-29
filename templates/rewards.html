@@ -1,0 +1,445 @@
+{% extends "base.html" %}
+
+{% block title %}Rewards & Tasks | INNOVENGERS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rewards.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="rewards-container">
+    <!-- Hero Section -->
+    <section class="rewards-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>🏆 Environmental Rewards & Tasks</h1>
+                <p>Complete eco-friendly tasks, earn points, and make a real environmental impact</p>
+                {% if session.user_id %}
+                <div class="user-progress">
+                    <div class="progress-item">
+                        <span class="progress-label">Your Points</span>
+                        <span class="progress-value">{{ user_stats.points or 0 }}</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="progress-label">Current Rank</span>
+                        <span class="progress-value">#{{ user_stats.rank or 'N/A' }}</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="progress-label">Tasks Completed</span>
+                        <span class="progress-value">{{ user_stats.tasks_completed or 0 }}</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Available Tasks Section -->
+    <section class="tasks-section" id="tasks">
+        <div class="container">
+            <h2 class="section-title">Available Environmental Tasks</h2>
+            <div class="tasks-filter">
+                <button class="filter-btn active" data-category="all">All Tasks</button>
+                <button class="filter-btn air-theme-filter" data-category="air">🌬️ Air Quality</button>
+                <button class="filter-btn water-theme-filter" data-category="water">💧 Water Conservation</button>
+                <button class="filter-btn" data-category="waste">♻️ Waste Management</button>
+                <button class="filter-btn" data-category="community">👥 Community Action</button>
+            </div>
+
+            <div class="tasks-grid">
+                {% for task in data.available_tasks %}
+                <div class="task-card" data-category="{{ task.category }}" data-task-id="{{ task.id }}">
+                    <div class="task-header">
+                        <div class="task-icon">{{ task.icon }}</div>
+                        <div class="task-points">+{{ task.points }} pts</div>
+                    </div>
+                    <div class="task-content">
+                        <h3>{{ task.title }}</h3>
+                        <p>{{ task.description }}</p>
+                        <div class="task-meta">
+                            <span class="task-difficulty difficulty-{{ task.difficulty }}">
+                                {% if task.difficulty == 'easy' %}🟢 Easy
+                                {% elif task.difficulty == 'medium' %}🟡 Medium
+                                {% elif task.difficulty == 'hard' %}🔴 Hard
+                                {% endif %}
+                            </span>
+                            <span class="task-duration">⏱️ {{ task.duration or '1-2 hours' }}</span>
+                        </div>
+                        {% if task.requirements %}
+                        <div class="task-requirements">
+                            <strong>Requirements:</strong>
+                            <ul>
+                                {% for req in task.requirements %}
+                                <li>{{ req }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="task-actions">
+                        {% if session.user_id %}
+                            {% if task.id in user_active_tasks %}
+                            <button class="btn btn-outline" data-action="complete" data-task-id="{{ task.id }}" data-task-title="{{ task.title }}">
+                                📸 Complete Task
+                            </button>
+                            {% elif task.id in user_completed_tasks %}
+                            <button class="btn btn-success" disabled>
+                                ✅ Completed
+                            </button>
+                            {% else %}
+                            <button class="btn btn-primary" data-action="start" data-task-id="{{ task.id }}" data-task-title="{{ task.title }}">
+                                🚀 Start Task
+                            </button>
+                            {% endif %}
+                        {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-primary">
+                            🔐 Login to Start
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+
+                <!-- Special Water Conservation Task -->
+                <div class="task-card featured" data-category="water" data-task-id="water-conservation">
+                    <div class="task-header">
+                        <div class="task-icon">💧</div>
+                        <div class="task-points">+100 pts</div>
+                        <div class="featured-badge">Featured</div>
+                    </div>
+                    <div class="task-content">
+                        <h3>Water Conservation Drive</h3>
+                        <p>Organize or participate in a community water conservation initiative. Help save water and educate others about water preservation.</p>
+                        <div class="task-meta">
+                            <span class="task-difficulty difficulty-medium">🟡 Medium</span>
+                            <span class="task-duration">⏱️ 2-4 hours</span>
+                        </div>
+                        <div class="task-requirements">
+                            <strong>What you'll do:</strong>
+                            <ul>
+                                <li>Organize a water conservation awareness event</li>
+                                <li>Install water-saving devices in your community</li>
+                                <li>Document your efforts with photos/videos</li>
+                                <li>Submit a report of your impact</li>
+                            </ul>
+                        </div>
+                        <div class="task-impact">
+                            <strong>Expected Impact:</strong> Save 500+ liters of water monthly
+                        </div>
+                    </div>
+                    <div class="task-actions">
+                        {% if session.user_id %}
+                        <button class="btn btn-primary btn-large" data-action="join-water-conservation">
+                            💧 Join Action
+                        </button>
+                        {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-primary btn-large">
+                            🔐 Login to Join
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Success Story Task -->
+                <div class="task-card success-story" data-category="community" data-task-id="success-story">
+                    <div class="task-header">
+                        <div class="task-icon">🌟</div>
+                        <div class="task-points">+75 pts</div>
+                        <div class="success-badge">Success Story</div>
+                    </div>
+                    <div class="task-content">
+                        <h3>Share Your Environmental Success</h3>
+                        <p>Inspire others by sharing your environmental success story. Show how small actions can make a big difference!</p>
+                        <div class="task-meta">
+                            <span class="task-difficulty difficulty-easy">🟢 Easy</span>
+                            <span class="task-duration">⏱️ 30 minutes</span>
+                        </div>
+                        <div class="task-requirements">
+                            <strong>Share your story about:</strong>
+                            <ul>
+                                <li>A successful environmental project you completed</li>
+                                <li>How you reduced your carbon footprint</li>
+                                <li>Community environmental initiatives you led</li>
+                                <li>Positive changes you made in your area</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="task-actions">
+                        {% if session.user_id %}
+                        <button class="btn btn-primary btn-large" data-action="start-success-story">
+                            🌟 Start Task
+                        </button>
+                        {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-primary btn-large">
+                            🔐 Login to Start
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section class="leaderboard-section" id="leaderboard">
+        <div class="container">
+            <h2 class="section-title">🥇 Environmental Champions</h2>
+            <div class="leaderboard-container">
+                <div class="leaderboard-header">
+                    <h3>Top Contributors This Month</h3>
+                    <div class="leaderboard-filters">
+                        <button class="filter-btn active" data-period="month">This Month</button>
+                        <button class="filter-btn" data-period="week">This Week</button>
+                        <button class="filter-btn" data-period="all">All Time</button>
+                    </div>
+                </div>
+
+                <div class="leaderboard-list">
+                    {% for user in data.leaderboard %}
+                    <div class="leaderboard-item {% if loop.index <= 3 %}top-{{ loop.index }}{% endif %}">
+                        <div class="rank">
+                            {% if loop.index == 1 %}🥇
+                            {% elif loop.index == 2 %}🥈
+                            {% elif loop.index == 3 %}🥉
+                            {% else %}#{{ loop.index }}
+                            {% endif %}
+                        </div>
+                        <div class="user-info">
+                            <div class="user-avatar">{{ user.name[0].upper() }}</div>
+                            <div class="user-details">
+                                <div class="user-name">{{ user.name }}</div>
+                                <div class="user-location">📍 {{ user.city or 'Unknown' }}</div>
+                            </div>
+                        </div>
+                        <div class="user-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">{{ user.points }}</span>
+                                <span class="stat-label">Points</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">{{ user.tasks_completed or 0 }}</span>
+                                <span class="stat-label">Tasks</span>
+                            </div>
+                        </div>
+                        <div class="user-badges">
+                            {% if user.points >= 1000 %}
+                            <span class="badge gold">🏆 Gold</span>
+                            {% elif user.points >= 500 %}
+                            <span class="badge silver">🥈 Silver</span>
+                            {% elif user.points >= 100 %}
+                            <span class="badge bronze">🥉 Bronze</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rewards Store Section -->
+    <section class="rewards-store">
+        <div class="container">
+            <h2 class="section-title">🎁 Rewards Store</h2>
+            <div class="rewards-grid">
+                {% for reward in data.rewards %}
+                <div class="reward-card">
+                    <div class="reward-header">
+                        <div class="reward-icon">{{ reward.icon or '🎁' }}</div>
+                        <div class="reward-cost">{{ reward.points_cost }} pts</div>
+                    </div>
+                    <div class="reward-content">
+                        <h3>{{ reward.name }}</h3>
+                        <p>{{ reward.description }}</p>
+                        {% if reward.rank_requirement %}
+                        <div class="reward-requirement">
+                            Requires Rank #{{ reward.rank_requirement }} or higher
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="reward-actions">
+                        {% if session.user_id %}
+                            {% if (user_stats.points or 0) >= reward.points_cost %}
+                                {% if not reward.rank_requirement or (user_stats.rank or 999) <= reward.rank_requirement %}
+                                <button class="btn btn-primary" data-action="claim-reward" data-reward-id="{{ reward.id }}" data-reward-name="{{ reward.name }}" data-points-cost="{{ reward.points_cost }}">
+                                    🎁 Claim Reward
+                                </button>
+                                {% else %}
+                                <button class="btn btn-outline" disabled>
+                                    🔒 Rank Required
+                                </button>
+                                {% endif %}
+                            {% else %}
+                            <button class="btn btn-outline" disabled>
+                                💎 Need {{ reward.points_cost - (user_stats.points or 0) }} more points
+                            </button>
+                            {% endif %}
+                        {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-primary">
+                            🔐 Login to Claim
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Task Start Modal -->
+<div id="taskModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Start Environmental Task</h3>
+            <span class="modal-close">&times;</span>
+        </div>
+        <div class="modal-body" id="taskModalBody">
+            <!-- Task details will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<!-- Water Conservation Modal -->
+<div id="waterConservationModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>💧 Join Water Conservation Drive</h3>
+            <span class="modal-close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="conservation-info">
+                <h4>🌊 Make a Real Impact</h4>
+                <p>Join our community water conservation initiative and help save precious water resources while earning rewards!</p>
+                
+                <div class="conservation-steps">
+                    <h4>📋 Your Mission:</h4>
+                    <div class="step-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <span class="step-text">Choose your conservation activity</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <span class="step-text">Document your efforts with photos</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <span class="step-text">Submit your impact report</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">4</span>
+                            <span class="step-text">Earn 100 points + bonus rewards</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conservation-options">
+                    <h4>🎯 Choose Your Activity:</h4>
+                    <div class="option-list">
+                        <label class="option-item">
+                            <input type="radio" name="conservation_type" value="awareness_event">
+                            <span class="option-content">
+                                <strong>🎤 Awareness Event</strong>
+                                <span>Organize a water conservation awareness session</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="conservation_type" value="water_saving_devices">
+                            <span class="option-content">
+                                <strong>🔧 Install Water-Saving Devices</strong>
+                                <span>Help install water-efficient fixtures in your community</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="conservation_type" value="rainwater_harvesting">
+                            <span class="option-content">
+                                <strong>🌧️ Rainwater Harvesting</strong>
+                                <span>Set up rainwater collection systems</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="conservation_type" value="water_audit">
+                            <span class="option-content">
+                                <strong>📊 Community Water Audit</strong>
+                                <span>Conduct water usage assessment in your area</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" data-action="close-modal" data-modal="waterConservationModal">Cancel</button>
+                <button class="btn btn-primary" data-action="confirm-water-conservation">💧 Join Conservation Drive</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Story Modal -->
+<div id="successStoryModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>🌟 Share Your Success Story</h3>
+            <span class="modal-close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="successStoryForm">
+                <div class="form-group">
+                    <label class="form-label">Story Title</label>
+                    <input type="text" class="form-input" name="story_title" required 
+                           placeholder="Give your success story a catchy title">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Story Category</label>
+                    <select class="form-select" name="story_category" required>
+                        <option value="">Choose category</option>
+                        <option value="personal_action">🏠 Personal Environmental Action</option>
+                        <option value="community_project">👥 Community Project</option>
+                        <option value="waste_reduction">♻️ Waste Reduction</option>
+                        <option value="energy_saving">⚡ Energy Conservation</option>
+                        <option value="water_conservation">💧 Water Conservation</option>
+                        <option value="air_quality">🌬️ Air Quality Improvement</option>
+                        <option value="other">🌟 Other Achievement</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Your Success Story</label>
+                    <textarea class="form-textarea" name="story_content" required 
+                              placeholder="Tell us about your environmental success! What did you do? What was the impact? How did it make you feel? Inspire others with your story..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Impact Achieved</label>
+                    <input type="text" class="form-input" name="story_impact" 
+                           placeholder="e.g., Saved 200L water daily, Reduced waste by 50%, Planted 25 trees">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Upload Photos (Optional)</label>
+                    <input type="file" class="form-input" name="story_photos" multiple accept="image/*">
+                    <small class="form-help">Share photos of your environmental achievement</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="allow_sharing" checked>
+                        <span class="checkmark"></span>
+                        Allow INNOVENGERS to share my story to inspire others
+                    </label>
+                </div>
+            </form>
+            <div class="modal-actions">
+                <button class="btn btn-outline" data-action="close-modal" data-modal="successStoryModal">Cancel</button>
+                <button class="btn btn-primary" data-action="submit-success-story">🌟 Share My Story</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/rewards.js') }}"></script>
+{% endblock %}

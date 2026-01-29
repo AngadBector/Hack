@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+
+{% block title %}My Reports | INNOVENGERS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/reports.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="reports-container">
+    <!-- Header Section -->
+    <section class="reports-header">
+        <div class="container">
+            <div class="header-content">
+                <h1>📋 My Environmental Reports</h1>
+                <p>Track the status of your submitted environmental reports and their impact</p>
+                <div class="header-actions">
+                    <a href="{{ url_for('public_input') }}" class="btn btn-primary">
+                        📸 Submit New Report
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="reports-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <div class="stat-number">{{ stats.total_reports }}</div>
+                        <div class="stat-label">Total Reports</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <div class="stat-number">{{ stats.resolved_reports }}</div>
+                        <div class="stat-label">Resolved</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔍</div>
+                    <div class="stat-content">
+                        <div class="stat-number">{{ stats.investigating_reports }}</div>
+                        <div class="stat-label">Under Investigation</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-content">
+                        <div class="stat-number">{{ stats.pending_reports }}</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reports List -->
+    <section class="reports-list">
+        <div class="container">
+            <div class="list-header">
+                <h2>Your Reports</h2>
+                <div class="list-filters">
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="investigating">Investigating</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="air_pollution">Air Pollution</option>
+                        <option value="water_contamination">Water Contamination</option>
+                        <option value="waste_dumping">Waste Dumping</option>
+                        <option value="noise_pollution">Noise Pollution</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="reports-grid" id="reportsGrid">
+                {% for report in reports %}
+                <div class="report-item" data-status="{{ report.status }}" data-category="{{ report.category }}">
+                    <div class="report-header">
+                        <div class="report-id">#{{ report.id }}</div>
+                        <div class="report-status status-{{ report.status }}">
+                            {% if report.status == 'pending' %}⏳ Pending
+                            {% elif report.status == 'investigating' %}🔍 Investigating
+                            {% elif report.status == 'resolved' %}✅ Resolved
+                            {% elif report.status == 'rejected' %}❌ Rejected
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="report-content">
+                        <h3>{{ report.title }}</h3>
+                        <div class="report-meta">
+                            <span class="category category-{{ report.category }}">
+                                {% if report.category == 'air_pollution' %}🌬️ Air Pollution
+                                {% elif report.category == 'water_contamination' %}💧 Water Contamination
+                                {% elif report.category == 'waste_dumping' %}🗑️ Waste Dumping
+                                {% elif report.category == 'noise_pollution' %}🔊 Noise Pollution
+                                {% elif report.category == 'deforestation' %}🌳 Deforestation
+                                {% elif report.category == 'industrial_pollution' %}🏭 Industrial Pollution
+                                {% else %}❓ Other
+                                {% endif %}
+                            </span>
+                            <span class="location">📍 {{ report.city }}</span>
+                            <span class="severity severity-{{ report.severity }}">
+                                {% if report.severity == 'low' %}🟢 Low
+                                {% elif report.severity == 'medium' %}🟡 Medium
+                                {% elif report.severity == 'high' %}🟠 High
+                                {% elif report.severity == 'critical' %}🔴 Critical
+                                {% endif %}
+                            </span>
+                        </div>
+                        <p class="report-description">{{ report.description[:150] }}{% if report.description|length > 150 %}...{% endif %}</p>
+                        
+                        {% if report.evidence_files %}
+                        <div class="report-evidence">
+                            <span class="evidence-count">📎 {{ report.evidence_files.split(',')|length }} file(s) attached</span>
+                        </div>
+                        {% endif %}
+
+                        <div class="report-timeline">
+                            <div class="timeline-item">
+                                <span class="timeline-date">{{ report.created_at.strftime('%b %d, %Y at %I:%M %p') }}</span>
+                                <span class="timeline-event">Report submitted</span>
+                            </div>
+                            {% if report.status != 'pending' %}
+                            <div class="timeline-item">
+                                <span class="timeline-date">{{ report.updated_at.strftime('%b %d, %Y at %I:%M %p') }}</span>
+                                <span class="timeline-event">Status updated to {{ report.status }}</span>
+                            </div>
+                            {% endif %}
+                            {% if report.resolved_at %}
+                            <div class="timeline-item">
+                                <span class="timeline-date">{{ report.resolved_at.strftime('%b %d, %Y at %I:%M %p') }}</span>
+                                <span class="timeline-event">Issue resolved</span>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        {% if report.admin_notes %}
+                        <div class="admin-notes">
+                            <h4>Official Response:</h4>
+                            <p>{{ report.admin_notes }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="report-actions">
+                        <button class="btn btn-outline btn-sm" onclick="viewReportDetails('{{ report.id }}')">
+                            👁️ View Details
+                        </button>
+                        {% if report.status == 'pending' %}
+                        <button class="btn btn-outline btn-sm" onclick="editReport('{{ report.id }}')">
+                            ✏️ Edit
+                        </button>
+                        {% endif %}
+                        <button class="btn btn-outline btn-sm" onclick="shareReport('{{ report.id }}')">
+                            📤 Share
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+
+                {% if not reports %}
+                <div class="no-reports">
+                    <div class="no-reports-icon">📋</div>
+                    <h3>No Reports Yet</h3>
+                    <p>You haven't submitted any environmental reports yet. Start making a difference by reporting issues in your area!</p>
+                    <a href="{{ url_for('public_input') }}" class="btn btn-primary">
+                        📸 Submit Your First Report
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Summary -->
+    {% if reports %}
+    <section class="impact-summary">
+        <div class="container">
+            <h2 class="section-title">Your Environmental Impact</h2>
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-icon">🌍</div>
+                    <div class="impact-content">
+                        <h3>Community Awareness</h3>
+                        <p>Your reports have helped raise awareness about environmental issues in your community.</p>
+                        <div class="impact-stat">{{ stats.total_reports }} issues reported</div>
+                    </div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">🏆</div>
+                    <div class="impact-content">
+                        <h3>Points Earned</h3>
+                        <p>You've earned points for your environmental reporting contributions.</p>
+                        <div class="impact-stat">{{ stats.points_earned }} points total</div>
+                    </div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">✅</div>
+                    <div class="impact-content">
+                        <h3>Issues Resolved</h3>
+                        <p>Your reports have contributed to resolving environmental problems.</p>
+                        <div class="impact-stat">{{ stats.resolved_reports }} issues resolved</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+</div>
+
+<!-- Report Details Modal -->
+<div id="reportModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Report Details</h3>
+            <span class="modal-close">&times;</span>
+        </div>
+        <div class="modal-body" id="reportModalBody">
+            <!-- Report details will be loaded here -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Filter functionality
+document.getElementById('statusFilter').addEventListener('change', filterReports);
+document.getElementById('categoryFilter').addEventListener('change', filterReports);
+
+function filterReports() {
+    const statusFilter = document.getElementById('statusFilter').value;
+    const categoryFilter = document.getElementById('categoryFilter').value;
+    const reports = document.querySelectorAll('.report-item');
+
+    reports.forEach(report => {
+        const reportStatus = report.dataset.status;
+        const reportCategory = report.dataset.category;
+        
+        const statusMatch = !statusFilter || reportStatus === statusFilter;
+        const categoryMatch = !categoryFilter || reportCategory === categoryFilter;
+        
+        if (statusMatch && categoryMatch) {
+            report.style.display = 'block';
+        } else {
+            report.style.display = 'none';
+        }
+    });
+}
+
+function viewReportDetails(reportId) {
+    // This would fetch detailed report information
+    alert(`Viewing details for report #${reportId}`);
+}
+
+function editReport(reportId) {
+    // This would allow editing pending reports
+    alert(`Editing report #${reportId}`);
+}
+
+function shareReport(reportId) {
+    if (navigator.share) {
+        navigator.share({
+            title: `Environmental Report #${reportId}`,
+            text: 'Check out this environmental report on INNOVENGERS',
+            url: window.location.href
+        });
+    } else {
+        // Fallback - copy to clipboard
+        navigator.clipboard.writeText(window.location.href);
+        alert('Report link copied to clipboard!');
+    }
+}
+
+// Modal functionality
+const modal = document.getElementById('reportModal');
+const closeBtn = document.querySelector('.modal-close');
+
+closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+});
+
+window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+        modal.style.display = 'none';
+    }
+});
+</script>
+{% endblock %}

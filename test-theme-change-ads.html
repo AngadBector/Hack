@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOVENGERS | Environmental Awareness Platform</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    <link rel="stylesheet" href="static/css/fixed-ad.css">
+    <link rel="stylesheet" href="static/css/home.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f5e8, #f0f8ff);
+            min-height: 100vh;
+            transition: background 0.5s ease;
+        }
+        
+        body.water-theme {
+            background: linear-gradient(135deg, #e3f2fd, #f0f8ff);
+        }
+        
+        .test-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .test-header h1 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+        
+        body.water-theme .test-header h1 {
+            color: #1976D2;
+        }
+        
+        .theme-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            border: 2px solid #4CAF50;
+            transition: border-color 0.3s ease;
+        }
+        
+        body.water-theme .theme-switcher {
+            border-color: #2196F3;
+        }
+        
+        .theme-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .theme-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .theme-btn:hover::before {
+            left: 100%;
+        }
+        
+        .theme-btn.air {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .theme-btn.air.active {
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .theme-btn.water {
+            background: linear-gradient(135deg, #2196F3, #42A5F5);
+            color: white;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+        }
+        
+        .theme-btn.water.active {
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .theme-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .current-theme {
+            background: rgba(76, 175, 80, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+            margin: 20px 0;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        body.water-theme .current-theme {
+            background: rgba(33, 150, 243, 0.1);
+            border-left-color: #2196F3;
+        }
+        
+        .instructions {
+            background: rgba(33, 150, 243, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #2196F3;
+            margin: 20px 0;
+        }
+        
+        .instructions h3 {
+            color: #1976D2;
+            margin-top: 0;
+        }
+        
+        .test-log {
+            background: rgba(0, 0, 0, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .log-entry {
+            margin: 2px 0;
+            padding: 2px 0;
+        }
+        
+        .log-entry.theme-change {
+            color: #2196F3;
+            font-weight: bold;
+        }
+        
+        .log-entry.ad-show {
+            color: #4CAF50;
+        }
+        
+        .log-entry.ad-remove {
+            color: #ff9800;
+        }
+        
+        .demo-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #4CAF50;
+            transition: all 0.3s ease;
+        }
+        
+        body.water-theme .stat-card {
+            border-color: #2196F3;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4CAF50;
+            transition: color 0.3s ease;
+        }
+        
+        body.water-theme .stat-number {
+            color: #2196F3;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body data-page="home" class="home-page air-theme">
+    <!-- Home Page Identifier for JavaScript -->
+    <script>
+        // Mark this as home page for advertisement detection
+        document.body.dataset.page = 'home';
+        document.body.classList.add('home-page');
+        document.body.classList.add('air-theme'); // Start with air theme
+    </script>
+
+    <div class="test-container">
+        <div class="test-header">
+            <h1><i class="fas fa-sync-alt"></i> Theme Change Advertisement Test</h1>
+            <p>Testing that advertisements reappear when switching between air and water themes</p>
+        </div>
+        
+        <div class="current-theme">
+            <strong>Current Theme:</strong> <span id="currentTheme">Air Theme (Green)</span>
+        </div>
+        
+        <div class="theme-switcher">
+            <button class="theme-btn air active" id="airBtn" onclick="switchToAir()">
+                <i class="fas fa-seedling"></i>
+                Air Theme
+            </button>
+            
+            <button class="theme-btn water" id="waterBtn" onclick="switchToWater()">
+                <i class="fas fa-tint"></i>
+                Water Theme
+            </button>
+        </div>
+        
+        <div class="demo-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="themeChanges">0</div>
+                <div class="stat-label">Theme Changes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="adsShown">0</div>
+                <div class="stat-label">Ads Shown</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="adsClosed">0</div>
+                <div class="stat-label">Ads Closed</div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Test Instructions</h3>
+            <ol>
+                <li><strong>Initial Load:</strong> Advertisements should appear immediately</li>
+                <li><strong>Close Ads:</strong> Click the X button to close both advertisements</li>
+                <li><strong>Switch Theme:</strong> Click the theme buttons above</li>
+                <li><strong>Ads Reappear:</strong> Advertisements should show again with new theme colors</li>
+                <li><strong>Repeat:</strong> Test multiple theme switches to verify consistent behavior</li>
+            </ol>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-cogs"></i> Expected Behavior</h3>
+            <ul>
+                <li>✅ <strong>Theme Switch:</strong> Advertisements reappear even if previously closed</li>
+                <li>✅ <strong>Color Change:</strong> Advertisement colors match the new theme</li>
+                <li>✅ <strong>Timing:</strong> Small delay to ensure smooth theme transition</li>
+                <li>✅ <strong>Home Page Only:</strong> Only works on home page</li>
+                <li>✅ <strong>Event Driven:</strong> Uses theme change events for reliability</li>
+            </ul>
+        </div>
+        
+        <div class="test-log" id="testLog">
+            <div class="log-entry">🧪 Test page loaded - monitoring theme changes and advertisements...</div>
+        </div>
+        
+        <div style="margin-top: 40px; text-align: center;">
+            <p><strong>Test Result:</strong> Advertisements should reappear every time you switch themes! 🎉</p>
+            <p><em>This ensures users see relevant environmental messages when exploring different themes</em></p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="static/js/base.js"></script>
+    <script src="static/js/eco-popup.js"></script>
+    <script src="static/js/fixed-ad.js"></script>
+    
+    <script>
+        // Test statistics
+        let stats = {
+            themeChanges: 0,
+            adsShown: 0,
+            adsClosed: 0
+        };
+        
+        function updateStats() {
+            document.getElementById('themeChanges').textContent = stats.themeChanges;
+            document.getElementById('adsShown').textContent = stats.adsShown;
+            document.getElementById('adsClosed').textContent = stats.adsClosed;
+        }
+        
+        function addLogEntry(message, type = '') {
+            const log = document.getElementById('testLog');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `${new Date().toLocaleTimeString()} - ${message}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        function switchToAir() {
+            console.log('🌿 Test: Switching to Air theme');
+            const body = document.body;
+            const airBtn = document.getElementById('airBtn');
+            const waterBtn = document.getElementById('waterBtn');
+            
+            body.classList.remove('water-theme');
+            body.classList.add('air-theme');
+            airBtn.classList.add('active');
+            waterBtn.classList.remove('active');
+            
+            document.getElementById('currentTheme').textContent = 'Air Theme (Green)';
+            
+            // Dispatch theme change event
+            document.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme: 'air' } }));
+            
+            stats.themeChanges++;
+            updateStats();
+            addLogEntry('Switched to Air Theme', 'theme-change');
+        }
+        
+        function switchToWater() {
+            console.log('💧 Test: Switching to Water theme');
+            const body = document.body;
+            const airBtn = document.getElementById('airBtn');
+            const waterBtn = document.getElementById('waterBtn');
+            
+            body.classList.remove('air-theme');
+            body.classList.add('water-theme');
+            waterBtn.classList.add('active');
+            airBtn.classList.remove('active');
+            
+            document.getElementById('currentTheme').textContent = 'Water Theme (Blue)';
+            
+            // Dispatch theme change event
+            document.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme: 'water' } }));
+            
+            stats.themeChanges++;
+            updateStats();
+            addLogEntry('Switched to Water Theme', 'theme-change');
+        }
+        
+        // Monitor for advertisement creation and removal
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                mutation.addedNodes.forEach(function(node) {
+                    if (node.nodeType === 1) { // Element node
+                        if (node.id === 'ecoPopupOverlay') {
+                            stats.adsShown++;
+                            updateStats();
+                            addLogEntry('Eco popup appeared', 'ad-show');
+                        }
+                        if (node.id === 'fixedAdContainer') {
+                            stats.adsShown++;
+                            updateStats();
+                            addLogEntry('Fixed advertisement appeared', 'ad-show');
+                        }
+                    }
+                });
+                
+                mutation.removedNodes.forEach(function(node) {
+                    if (node.nodeType === 1) { // Element node
+                        if (node.id === 'ecoPopupOverlay') {
+                            stats.adsClosed++;
+                            updateStats();
+                            addLogEntry('Eco popup removed', 'ad-remove');
+                        }
+                        if (node.id === 'fixedAdContainer') {
+                            stats.adsClosed++;
+                            updateStats();
+                            addLogEntry('Fixed advertisement removed', 'ad-remove');
+                        }
+                    }
+                });
+            });
+        });
+        
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+        
+        // Listen for theme change events
+        document.addEventListener('themeChanged', function(event) {
+            addLogEntry(`Theme changed to: ${event.detail.theme}`, 'theme-change');
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            addLogEntry('Test page initialized');
+            updateStats();
+            
+            // Log initial advertisements after a delay
+            setTimeout(() => {
+                const ecoPopup = document.getElementById('ecoPopupOverlay');
+                const fixedAd = document.getElementById('fixedAdContainer');
+                
+                if (ecoPopup) {
+                    addLogEntry('Initial eco popup detected', 'ad-show');
+                    stats.adsShown++;
+                }
+                if (fixedAd) {
+                    addLogEntry('Initial fixed advertisement detected', 'ad-show');
+                    stats.adsShown++;
+                }
+                updateStats();
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

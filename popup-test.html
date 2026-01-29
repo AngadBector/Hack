@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOVENGERS | Popup Test</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #e8f5e8, #e3f2fd);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+        }
+        .test-btn {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+        }
+        .status {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+        h1 {
+            color: #2E7D32;
+            margin-bottom: 20px;
+        }
+        .instructions {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1><i class="fas fa-leaf"></i> Eco Popup Test Page</h1>
+        
+        <div class="status info" id="status">
+            This page will automatically show the eco-friendly popup
+        </div>
+        
+        <div class="instructions">
+            <h3>Test Instructions:</h3>
+            <ol>
+                <li>The popup should appear automatically within 2 seconds</li>
+                <li>If it doesn't appear, click "Force Show Popup"</li>
+                <li>Check browser console for debug messages</li>
+                <li>Use "Clear Storage" to reset popup state</li>
+            </ol>
+        </div>
+        
+        <div>
+            <button class="test-btn" onclick="forceShowPopup()">
+                <i class="fas fa-eye"></i> Force Show Popup
+            </button>
+            <button class="test-btn" onclick="clearStorage()">
+                <i class="fas fa-trash"></i> Clear Storage
+            </button>
+            <button class="test-btn" onclick="checkStatus()">
+                <i class="fas fa-info"></i> Check Status
+            </button>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <a href="/" class="test-btn" style="text-decoration: none;">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+    <script src="static/js/eco-popup.js"></script>
+    <script>
+        const statusEl = document.getElementById('status');
+        
+        function updateStatus(message, type = 'info') {
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+        }
+        
+        function forceShowPopup() {
+            console.log('🚀 Force showing popup...');
+            localStorage.removeItem('innovengers-eco-popup-seen');
+            localStorage.removeItem('innovengers-eco-popup-date');
+            
+            if (typeof EcoPopup !== 'undefined') {
+                EcoPopup.showTestPopup();
+                updateStatus('Popup forced to show', 'success');
+            } else {
+                updateStatus('EcoPopup class not found', 'error');
+                console.error('EcoPopup class not available');
+            }
+        }
+        
+        function clearStorage() {
+            localStorage.removeItem('innovengers-eco-popup-seen');
+            localStorage.removeItem('innovengers-eco-popup-date');
+            updateStatus('Storage cleared - popup will show on next load', 'success');
+            console.log('✅ Storage cleared');
+        }
+        
+        function checkStatus() {
+            const hasSeenPopup = localStorage.getItem('innovengers-eco-popup-seen');
+            const lastShown = localStorage.getItem('innovengers-eco-popup-date');
+            
+            console.log('Storage status:', { hasSeenPopup, lastShown });
+            console.log('EcoPopup available:', typeof EcoPopup !== 'undefined');
+            
+            if (hasSeenPopup) {
+                updateStatus('Popup has been shown before', 'info');
+            } else {
+                updateStatus('Popup has not been shown - should appear automatically', 'success');
+            }
+        }
+        
+        // Auto-check status on load
+        setTimeout(checkStatus, 1000);
+        
+        // Listen for popup events
+        window.addEventListener('load', () => {
+            console.log('🌱 Test page loaded, popup should appear soon...');
+            updateStatus('Page loaded - waiting for popup...', 'info');
+        });
+    </script>
+</body>
+</html>

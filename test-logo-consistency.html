@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Consistency Test - INNOVENGERS</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f5e8, #f0f8ff);
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .test-header h1 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        
+        .logo-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .logo-demo {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .logo-demo.air {
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+        
+        .logo-demo.water {
+            border-color: #2196F3;
+            background: rgba(33, 150, 243, 0.1);
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .logo-air {
+            color: #4CAF50;
+            text-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+        }
+        
+        .logo-water {
+            color: #2196F3;
+            text-shadow: 0 0 10px rgba(33, 150, 243, 0.3);
+        }
+        
+        .logo i {
+            font-size: 2.2rem;
+        }
+        
+        .logo-description {
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .comparison-table {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-table th {
+            background: rgba(76, 175, 80, 0.1);
+            font-weight: 600;
+            color: #2E7D32;
+        }
+        
+        .check-mark {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .instructions {
+            background: rgba(33, 150, 243, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #2196F3;
+            margin: 20px 0;
+        }
+        
+        .instructions h3 {
+            color: #1976D2;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1><i class="fas fa-balance-scale"></i> Logo Consistency Test</h1>
+            <p>Comparing Air and Water theme logos for visual consistency</p>
+        </div>
+        
+        <div class="logo-comparison">
+            <div class="logo-demo air">
+                <h3><i class="fas fa-wind"></i> Air Theme Logo</h3>
+                <div class="logo logo-air">
+                    <i class="fas fa-seedling"></i> INNOVENGERS
+                </div>
+                <div class="logo-description">
+                    Uses seedling icon (🌱) representing growth and clean air
+                </div>
+            </div>
+            
+            <div class="logo-demo water">
+                <h3><i class="fas fa-tint"></i> Water Theme Logo</h3>
+                <div class="logo logo-water">
+                    <i class="fas fa-tint"></i> INNOVENGERS
+                </div>
+                <div class="logo-description">
+                    Uses water drop icon (💧) representing clean water conservation
+                </div>
+            </div>
+        </div>
+        
+        <div class="comparison-table">
+            <h3><i class="fas fa-check-double"></i> Consistency Check</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Air Logo</th>
+                        <th>Water Logo</th>
+                        <th>Consistent</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Format</strong></td>
+                        <td>Icon + Text</td>
+                        <td>Icon + Text</td>
+                        <td class="check-mark">✅ Yes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Font Size</strong></td>
+                        <td>2rem (text), 2.2rem (icon)</td>
+                        <td>2rem (text), 2.2rem (icon)</td>
+                        <td class="check-mark">✅ Yes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Font Weight</strong></td>
+                        <td>700 (Bold)</td>
+                        <td>700 (Bold)</td>
+                        <td class="check-mark">✅ Yes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Layout</strong></td>
+                        <td>Horizontal (Icon + Text)</td>
+                        <td>Horizontal (Icon + Text)</td>
+                        <td class="check-mark">✅ Yes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Spacing</strong></td>
+                        <td>12px gap between icon and text</td>
+                        <td>12px gap between icon and text</td>
+                        <td class="check-mark">✅ Yes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Text Shadow</strong></td>
+                        <td>Green glow effect</td>
+                        <td>Blue glow effect</td>
+                        <td class="check-mark">✅ Yes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Icon Source</strong></td>
+                        <td>Font Awesome</td>
+                        <td>Font Awesome</td>
+                        <td class="check-mark">✅ Yes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Changes Made</h3>
+            <ul>
+                <li><strong>Replaced Image:</strong> Water logo now uses Font Awesome icon instead of PNG image</li>
+                <li><strong>Consistent Format:</strong> Both logos use icon + text format</li>
+                <li><strong>Matching Sizes:</strong> Both logos have identical font sizes and spacing</li>
+                <li><strong>Theme Colors:</strong> Air uses green (#4CAF50), Water uses blue (#2196F3)</li>
+                <li><strong>Visual Effects:</strong> Both have matching glow effects in their theme colors</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 40px; text-align: center;">
+            <p><strong>Result:</strong> Both logos now have consistent shape, size, and styling! 🎉</p>
+            <p><em>The water logo matches the green one's format perfectly</em></p>
+        </div>
+    </div>
+</body>
+</html>

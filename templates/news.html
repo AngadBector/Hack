@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+
+{% block title %}News & Awareness | INNOVENGERS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/news.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="news-container">
+    <!-- Hero Section -->
+    <section class="news-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>🌍 Environmental News & Awareness</h1>
+                <p>Stay informed about environmental issues, success stories, and government initiatives</p>
+                <div class="news-filters">
+                    <button class="filter-btn active" data-category="all">All News</button>
+                    <button class="filter-btn" data-category="trending">📈 Trending</button>
+                    <button class="filter-btn" data-category="positive">✨ Success Stories</button>
+                    <button class="filter-btn" data-category="government">🏛️ Government</button>
+                    <button class="filter-btn" data-category="alerts">⚠️ Alerts</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breaking News Banner -->
+    {% if data.breaking_news %}
+    <section class="breaking-news">
+        <div class="container">
+            <div class="breaking-banner">
+                <span class="breaking-label">🚨 BREAKING</span>
+                <div class="breaking-content">
+                    <h3>{{ data.breaking_news.title }}</h3>
+                    <p>{{ data.breaking_news.summary }}</p>
+                </div>
+                <a href="#breaking-{{ data.breaking_news.id }}" class="breaking-link">Read More</a>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Trending News Section -->
+    <section class="trending-section" id="trending">
+        <div class="container">
+            <h2 class="section-title">📈 Trending Environmental News</h2>
+            <div class="news-grid">
+                {% for article in data.trending %}
+                <article class="news-card trending-card" data-category="trending">
+                    <div class="news-image">
+                        <img src="{{ article.image or '/static/images/default-news.jpg' }}" alt="{{ article.title }}">
+                        <div class="news-category category-{{ article.category }}">
+                            {% if article.category == 'air' %}🌬️ Air Quality
+                            {% elif article.category == 'water' %}💧 Water
+                            {% elif article.category == 'climate' %}🌡️ Climate
+                            {% elif article.category == 'wildlife' %}🦋 Wildlife
+                            {% else %}🌍 Environment
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">{{ article.date }}</span>
+                            <span class="news-source">{{ article.source }}</span>
+                            <span class="news-views">👁️ {{ article.views or '1.2K' }}</span>
+                        </div>
+                        <h3>{{ article.title }}</h3>
+                        <p>{{ article.summary }}</p>
+                        <div class="news-tags">
+                            {% for tag in article.tags %}
+                            <span class="tag">#{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                        <div class="news-actions">
+                            <button class="btn btn-outline btn-sm" onclick="readArticle('{{ article.id }}')">
+                                📖 Read Full Article
+                            </button>
+                            <button class="btn btn-outline btn-sm" onclick="shareArticle('{{ article.id }}', '{{ article.title }}')">
+                                📤 Share
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories Section -->
+    <section class="success-section" id="positive">
+        <div class="container">
+            <h2 class="section-title">✨ Environmental Success Stories</h2>
+            <div class="success-grid">
+                {% for story in data.success_stories %}
+                <article class="success-card" data-category="positive">
+                    <div class="success-header">
+                        <div class="success-icon">🌟</div>
+                        <div class="success-impact">{{ story.impact }}</div>
+                    </div>
+                    <div class="success-content">
+                        <h3>{{ story.title }}</h3>
+                        <p>{{ story.description }}</p>
+                        <div class="success-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">{{ story.participants or 'N/A' }}</span>
+                                <span class="stat-label">Participants</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">{{ story.duration or 'N/A' }}</span>
+                                <span class="stat-label">Duration</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">{{ story.location or 'India' }}</span>
+                                <span class="stat-label">Location</span>
+                            </div>
+                        </div>
+                        <div class="success-actions">
+                            <button class="btn btn-primary btn-sm" onclick="getInspired('{{ story.id }}')">
+                                💡 Get Inspired
+                            </button>
+                            <button class="btn btn-outline btn-sm" onclick="replicateProject('{{ story.id }}')">
+                                🔄 Replicate Project
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Government Initiatives Section -->
+    <section class="government-section" id="government">
+        <div class="container">
+            <h2 class="section-title">🏛️ Government Environmental Initiatives</h2>
+            <div class="government-grid">
+                {% for initiative in data.government_initiatives %}
+                <article class="government-card" data-category="government">
+                    <div class="government-header">
+                        <div class="government-logo">🏛️</div>
+                        <div class="government-status status-{{ initiative.status }}">
+                            {% if initiative.status == 'active' %}🟢 Active
+                            {% elif initiative.status == 'planned' %}🟡 Planned
+                            {% elif initiative.status == 'completed' %}✅ Completed
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="government-content">
+                        <h3>{{ initiative.title }}</h3>
+                        <p>{{ initiative.description }}</p>
+                        <div class="government-details">
+                            <div class="detail-item">
+                                <strong>Budget:</strong> {{ initiative.budget or 'Not disclosed' }}
+                            </div>
+                            <div class="detail-item">
+                                <strong>Timeline:</strong> {{ initiative.timeline or 'Ongoing' }}
+                            </div>
+                            <div class="detail-item">
+                                <strong>Ministry:</strong> {{ initiative.ministry or 'Environment & Forests' }}
+                            </div>
+                        </div>
+                        <div class="government-actions">
+                            <button class="btn btn-primary btn-sm" onclick="learnMore('{{ initiative.id }}')">
+                                📚 Learn More
+                            </button>
+                            <button class="btn btn-outline btn-sm" onclick="trackProgress('{{ initiative.id }}')">
+                                📊 Track Progress
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Environmental Alerts Section -->
+    <section class="alerts-section" id="alerts">
+        <div class="container">
+            <h2 class="section-title">⚠️ Environmental Alerts & Warnings</h2>
+            <div class="alerts-grid">
+                {% for alert in data.alerts %}
+                <article class="alert-card severity-{{ alert.severity }}" data-category="alerts">
+                    <div class="alert-header">
+                        <div class="alert-icon">
+                            {% if alert.severity == 'high' %}🔴
+                            {% elif alert.severity == 'medium' %}🟡
+                            {% else %}🟢
+                            {% endif %}
+                        </div>
+                        <div class="alert-severity">{{ alert.severity.upper() }} ALERT</div>
+                        <div class="alert-time">{{ alert.time_ago }}</div>
+                    </div>
+                    <div class="alert-content">
+                        <h3>{{ alert.title }}</h3>
+                        <p>{{ alert.description }}</p>
+                        <div class="alert-location">
+                            <strong>📍 Affected Areas:</strong> {{ alert.location }}
+                        </div>
+                        {% if alert.recommendations %}
+                        <div class="alert-recommendations">
+                            <strong>💡 Recommendations:</strong>
+                            <ul>
+                                {% for rec in alert.recommendations %}
+                                <li>{{ rec }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                        <div class="alert-actions">
+                            <button class="btn btn-primary btn-sm" onclick="viewAlertDetails('{{ alert.id }}')">
+                                🔍 View Details
+                            </button>
+                            <button class="btn btn-outline btn-sm" onclick="reportSimilar('{{ alert.id }}')">
+                                📝 Report Similar Issue
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- User Reports Section -->
+    <section class="user-reports-section">
+        <div class="container">
+            <h2 class="section-title">📝 Verified User Reports</h2>
+            <div class="user-reports-grid">
+                {% for report in data.user_reports %}
+                <article class="user-report-card">
+                    <div class="report-header">
+                        <div class="reporter-info">
+                            <div class="reporter-avatar">{{ report.reporter_name[0].upper() if report.reporter_name else 'A' }}</div>
+                            <div class="reporter-details">
+                                <div class="reporter-name">{{ report.reporter_name or 'Anonymous' }}</div>
+                                <div class="reporter-location">📍 {{ report.location }}</div>
+                            </div>
+                        </div>
+                        <div class="report-status status-verified">✅ Verified</div>
+                    </div>
+                    <div class="report-content">
+                        <h4>{{ report.title }}</h4>
+                        <p>{{ report.description }}</p>
+                        {% if report.evidence_count %}
+                        <div class="report-evidence">
+                            📎 {{ report.evidence_count }} evidence file(s) attached
+                        </div>
+                        {% endif %}
+                        <div class="report-meta">
+                            <span class="report-date">{{ report.date }}</span>
+                            <span class="report-category">{{ report.category }}</span>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-card">
+                <div class="newsletter-content">
+                    <h3>📧 Stay Updated with Environmental News</h3>
+                    <p>Get weekly updates on environmental news, success stories, and government initiatives delivered to your inbox.</p>
+                </div>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Article Modal -->
+<div id="articleModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Article Details</h3>
+            <span class="modal-close">&times;</span>
+        </div>
+        <div class="modal-body" id="articleModalBody">
+            <!-- Article content will be loaded here -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/news.js') }}"></script>
+{% endblock %}

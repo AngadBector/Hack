@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Quality Dashboard | INNOVENGERS</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/dashboard.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .theme-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .theme-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-btn.air {
+            background: #4CAF50;
+        }
+        
+        .theme-btn.water {
+            background: #2196F3;
+        }
+        
+        .theme-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .color-test-section {
+            padding: 2rem;
+            margin: 2rem 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .color-demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .color-demo-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="water-theme">
+    <div class="theme-switcher">
+        <button class="theme-btn air" onclick="switchToAir()">Air Theme</button>
+        <button class="theme-btn water" onclick="switchToWater()">Water Theme</button>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Hero Section -->
+        <section class="dashboard-hero water-theme">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>💧 Water Quality Dashboard</h1>
+                    <p>Testing blue theme colors - all green should be changed to blue</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Current WQI Section -->
+        <section class="current-status">
+            <div class="container">
+                <div class="status-grid">
+                    <div class="status-card main-wqi">
+                        <div class="card-header">
+                            <h2>Current Water Quality Index</h2>
+                            <span class="update-time">Testing color changes</span>
+                        </div>
+                        <div class="wqi-display">
+                            <div class="wqi-number">85</div>
+                            <div class="wqi-status status-excellent">
+                                Excellent
+                            </div>
+                            <div class="wqi-description">
+                                Testing that all colors are blue instead of green
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="status-card wqi-scale">
+                        <h3>WQI Scale</h3>
+                        <div class="scale-items">
+                            <div class="scale-item excellent">
+                                <span class="range">90-100</span>
+                                <span class="label">Excellent (Should be Blue)</span>
+                            </div>
+                            <div class="scale-item good">
+                                <span class="range">70-89</span>
+                                <span class="label">Good</span>
+                            </div>
+                            <div class="scale-item moderate">
+                                <span class="range">50-69</span>
+                                <span class="label">Fair</span>
+                            </div>
+                            <div class="scale-item unhealthy">
+                                <span class="range">25-49</span>
+                                <span class="label">Poor</span>
+                            </div>
+                            <div class="scale-item hazardous">
+                                <span class="range">0-24</span>
+                                <span class="label">Very Poor</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Color Test Section -->
+        <section class="color-test-section">
+            <div class="container">
+                <h2 class="section-title">Color Test Elements</h2>
+                <div class="color-demo-grid">
+                    <div class="color-demo-item">
+                        <h3>WQI Number</h3>
+                        <div class="wqi-number">92</div>
+                        <p>Should be blue gradient</p>
+                    </div>
+                    
+                    <div class="color-demo-item">
+                        <h3>City/Water Body Header</h3>
+                        <div class="water-body-wqi">78</div>
+                        <p>Should be blue gradient</p>
+                    </div>
+                    
+                    <div class="color-demo-item">
+                        <h3>Excellent Level</h3>
+                        <div class="excellent-level">🌊</div>
+                        <p>Should have blue glow</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Water Pollution Causes and Solutions -->
+        <section class="causes-solutions">
+            <div class="container">
+                <div class="content-grid">
+                    <div class="causes-section">
+                        <h2>🏭 Major Causes of Water Pollution</h2>
+                        <div class="causes-list">
+                            <div class="cause-item">
+                                <div class="cause-icon">🏭</div>
+                                <div class="cause-content">
+                                    <h4>Industrial Discharge</h4>
+                                    <p>Testing cause percentage color</p>
+                                    <div class="cause-percentage">45%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="solutions-section">
+                        <h2>💧 Water Conservation Solutions</h2>
+                        <div class="solutions-list">
+                            <div class="solution-item">
+                                <div class="solution-icon">🌧️</div>
+                                <div class="solution-content">
+                                    <h4>Rainwater Harvesting</h4>
+                                    <p>Testing solution impact color</p>
+                                    <div class="solution-impact">High Impact</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHO Water Quality Guidelines -->
+        <section class="who-guidelines">
+            <div class="container">
+                <h2 class="section-title">🏥 WHO Water Quality Standards</h2>
+                <div class="guidelines-grid">
+                    <div class="guideline-card">
+                        <div class="guideline-header">
+                            <h3>⚗️ Chemical Parameters</h3>
+                        </div>
+                        <div class="guideline-content">
+                            <ul>
+                                <li><strong>pH:</strong> 6.5-8.5 (should be blue)</li>
+                                <li><strong>Chlorine:</strong> 0.2-0.5 mg/L</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Call-to-Action -->
+        <section class="action-cta water-theme">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Protect Our Water Resources</h2>
+                    <p>Background should be blue gradient</p>
+                    <div class="cta-buttons">
+                        <a href="#" class="btn btn-primary btn-large">
+                            Report Water Issues 💧
+                        </a>
+                        <a href="#" class="btn btn-outline btn-large">
+                            Water Conservation News 📰
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function switchToAir() {
+            document.body.classList.remove('water-theme');
+            document.body.classList.add('air-theme');
+            console.log('🌿 Switched to Air Theme - colors should be green');
+        }
+        
+        function switchToWater() {
+            document.body.classList.remove('air-theme');
+            document.body.classList.add('water-theme');
+            console.log('💧 Switched to Water Theme - colors should be blue');
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🧪 Water Dashboard Color Test loaded');
+            console.log('💧 Current theme: Water (all colors should be blue)');
+        });
+    </script>
+</body>
+</html>

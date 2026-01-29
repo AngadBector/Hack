@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Environmental Advertisement</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e8f5e8, #e3f2fd);
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .demo-container {
+            max-width: 600px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .demo-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        .demo-btn:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1>🌱 Sample Environmental Advertisement</h1>
+        <p>Click the button below to see a realistic environmental awareness advertisement</p>
+        <button class="demo-btn" onclick="showSampleAd()">
+            <i class="fas fa-eye"></i> Show Sample Advertisement
+        </button>
+        <button class="demo-btn" onclick="closeSampleAd()">
+            <i class="fas fa-times"></i> Close Advertisement
+        </button>
+    </div>
+
+    <script>
+        function showSampleAd() {
+            // Remove existing popup if any
+            const existing = document.getElementById('sampleAdOverlay');
+            if (existing) existing.remove();
+            
+            const sampleAdHTML = `
+                <div class="eco-popup-overlay show" id="sampleAdOverlay">
+                    <div class="eco-popup" role="dialog">
+                        <div class="eco-popup-header">
+                            <button class="eco-popup-close" onclick="closeSampleAd()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <h2 class="eco-popup-title">
+                                <i class="fas fa-leaf"></i>
+                                Clean Air Initiative 2024
+                            </h2>
+                            <p class="eco-popup-subtitle">Join the movement for cleaner cities</p>
+                        </div>
+                        
+                        <div class="eco-popup-content">
+                            <div class="eco-message">
+                                <h3>Breathe Easy, Live Better</h3>
+                                <p>Air pollution affects 9 out of 10 people worldwide. Together, we can create cleaner, healthier communities for everyone.</p>
+                            </div>
+                            
+                            <div class="eco-stats">
+                                <div class="eco-stat">
+                                    <span class="eco-stat-icon">🌱</span>
+                                    <div class="eco-stat-number">5M+</div>
+                                    <div class="eco-stat-label">Trees Planted</div>
+                                </div>
+                                <div class="eco-stat">
+                                    <span class="eco-stat-icon">🏭</span>
+                                    <div class="eco-stat-number">60%</div>
+                                    <div class="eco-stat-label">Emissions Reduced</div>
+                                </div>
+                            </div>
+                            
+                            <div class="sponsor-section">
+                                <div class="sponsor-label">Proudly Supported By</div>
+                                <div class="sponsor-content">
+                                    <img src="static/images/sponsor-1.png" alt="GreenTech Solutions" class="sponsor-logo">
+                                    <div class="sponsor-info">
+                                        <h4>GreenTech Solutions</h4>
+                                        <p>Leading the renewable energy revolution</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="countdown-section">
+                                <div class="countdown-text">Making a difference every day</div>
+                                <div class="countdown-timer">
+                                    <div class="countdown-circle">
+                                        <span>💚</span>
+                                    </div>
+                                    <span>Together</span>
+                                </div>
+                            </div>
+                            
+                            <div class="eco-actions">
+                                <button class="eco-btn eco-btn-primary" onclick="learnMore()">
+                                    <i class="fas fa-info-circle"></i>
+                                    Learn More
+                                </button>
+                                <button class="eco-btn eco-btn-secondary" onclick="closeSampleAd()">
+                                    <i class="fas fa-times"></i>
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', sampleAdHTML);
+        }
+        
+        function closeSampleAd() {
+            const popup = document.getElementById('sampleAdOverlay');
+            if (popup) {
+                popup.classList.add('closing');
+                setTimeout(() => {
+                    popup.remove();
+                }, 300);
+            }
+        }
+        
+        function learnMore() {
+            alert('In a real implementation, this would redirect to environmental initiatives or scroll to relevant content.');
+            closeSampleAd();
+        }
+    </script>
+</body>
+</html>

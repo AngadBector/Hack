@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Advertisement Test - INNOVENGERS</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    <link rel="stylesheet" href="static/css/fixed-ad.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f5e8, #f0f8ff);
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .test-header h1 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        
+        .test-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .test-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .test-btn-primary {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: white;
+        }
+        
+        .test-btn-secondary {
+            background: linear-gradient(135deg, #2196F3, #42A5F5);
+            color: white;
+        }
+        
+        .test-btn-danger {
+            background: linear-gradient(135deg, #f44336, #ef5350);
+            color: white;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .status-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .status-item {
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        
+        .instructions {
+            background: rgba(33, 150, 243, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #2196F3;
+            margin: 20px 0;
+        }
+        
+        .instructions h3 {
+            color: #1976D2;
+            margin-top: 0;
+        }
+        
+        .instructions ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1><i class="fas fa-flask"></i> Final Advertisement System Test</h1>
+            <p>Testing immediate popup appearance and functional close buttons</p>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Test Instructions</h3>
+            <ul>
+                <li><strong>Eco Popup:</strong> Should appear immediately when page loads (first-time visitors)</li>
+                <li><strong>Fixed Advertisement:</strong> Should appear immediately in top-right corner</li>
+                <li><strong>Close Buttons:</strong> Should work instantly when clicked</li>
+                <li><strong>No Delays:</strong> All popups should appear without any delays</li>
+                <li><strong>Multiple Methods:</strong> Close buttons use multiple event handlers for reliability</li>
+            </ul>
+        </div>
+        
+        <div class="test-buttons">
+            <button class="test-btn test-btn-primary" onclick="forceShowEcoPopup()">
+                <i class="fas fa-globe-americas"></i>
+                Force Show Eco Popup
+            </button>
+            
+            <button class="test-btn test-btn-secondary" onclick="forceShowFixedAd()">
+                <i class="fas fa-ad"></i>
+                Force Show Fixed Ad
+            </button>
+            
+            <button class="test-btn test-btn-danger" onclick="resetAllPopups()">
+                <i class="fas fa-redo"></i>
+                Reset All Popups
+            </button>
+        </div>
+        
+        <div class="status-section">
+            <h3><i class="fas fa-chart-line"></i> System Status</h3>
+            <div class="status-item">
+                <strong>Eco Popup Status:</strong> <span id="ecoStatus">Checking...</span>
+            </div>
+            <div class="status-item">
+                <strong>Fixed Ad Status:</strong> <span id="fixedAdStatus">Checking...</span>
+            </div>
+            <div class="status-item">
+                <strong>Page Load Time:</strong> <span id="loadTime">Calculating...</span>
+            </div>
+            <div class="status-item">
+                <strong>LocalStorage:</strong> <span id="storageStatus">Checking...</span>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-check-circle"></i> Expected Behavior</h3>
+            <ul>
+                <li>✅ Eco popup appears immediately on first visit (no 2-second delay)</li>
+                <li>✅ Fixed advertisement appears immediately in top-right corner</li>
+                <li>✅ Close buttons respond instantly to clicks</li>
+                <li>✅ Multiple event handlers ensure cross-browser compatibility</li>
+                <li>✅ Popups remember dismissal state in localStorage</li>
+                <li>✅ Escape key closes advertisements</li>
+                <li>✅ Mobile-friendly touch events supported</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="static/js/eco-popup.js"></script>
+    <script src="static/js/fixed-ad.js"></script>
+    
+    <script>
+        // Test functions
+        function forceShowEcoPopup() {
+            console.log('🧪 Test: Forcing eco popup...');
+            if (window.forceShowEcoPopup) {
+                window.forceShowEcoPopup();
+            } else {
+                // Fallback method
+                localStorage.removeItem('innovengers-eco-popup-seen');
+                localStorage.removeItem('innovengers-eco-popup-date');
+                new EcoPopup();
+            }
+            updateStatus();
+        }
+        
+        function forceShowFixedAd() {
+            console.log('🧪 Test: Forcing fixed ad...');
+            localStorage.removeItem('innovengers-fixed-ad-dismissed');
+            new FixedAdvertisement();
+            updateStatus();
+        }
+        
+        function resetAllPopups() {
+            console.log('🧪 Test: Resetting all popups...');
+            
+            // Clear localStorage
+            localStorage.removeItem('innovengers-eco-popup-seen');
+            localStorage.removeItem('innovengers-eco-popup-date');
+            localStorage.removeItem('innovengers-fixed-ad-dismissed');
+            
+            // Remove existing popups
+            const ecoPopup = document.getElementById('ecoPopupOverlay');
+            const fixedAd = document.getElementById('fixedAdContainer');
+            
+            if (ecoPopup) ecoPopup.remove();
+            if (fixedAd) fixedAd.remove();
+            
+            console.log('🧪 Test: All popups reset. Reload page to see them again.');
+            updateStatus();
+            
+            // Show success message
+            alert('✅ All popups reset! Reload the page to see them appear immediately.');
+        }
+        
+        function updateStatus() {
+            // Check eco popup status
+            const hasEcoPopup = document.getElementById('ecoPopupOverlay');
+            const ecoSeen = localStorage.getItem('innovengers-eco-popup-seen');
+            document.getElementById('ecoStatus').textContent = hasEcoPopup ? 
+                '🟢 Visible' : (ecoSeen ? '🔴 Dismissed' : '🟡 Ready to show');
+            
+            // Check fixed ad status
+            const hasFixedAd = document.getElementById('fixedAdContainer');
+            const adDismissed = localStorage.getItem('innovengers-fixed-ad-dismissed');
+            document.getElementById('fixedAdStatus').textContent = hasFixedAd ? 
+                '🟢 Visible' : (adDismissed ? '🔴 Dismissed' : '🟡 Ready to show');
+            
+            // Check localStorage
+            const storageItems = [
+                localStorage.getItem('innovengers-eco-popup-seen'),
+                localStorage.getItem('innovengers-eco-popup-date'),
+                localStorage.getItem('innovengers-fixed-ad-dismissed')
+            ].filter(item => item !== null).length;
+            
+            document.getElementById('storageStatus').textContent = 
+                `${storageItems} items stored`;
+        }
+        
+        // Initialize status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const startTime = performance.now();
+            
+            setTimeout(() => {
+                const loadTime = Math.round(performance.now() - startTime);
+                document.getElementById('loadTime').textContent = `${loadTime}ms`;
+                updateStatus();
+            }, 100);
+            
+            // Update status every 2 seconds
+            setInterval(updateStatus, 2000);
+        });
+        
+        // Log all popup events for debugging
+        console.log('🧪 Test page loaded - monitoring popup events...');
+        
+        // Monitor for popup creation
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                mutation.addedNodes.forEach(function(node) {
+                    if (node.nodeType === 1) { // Element node
+                        if (node.id === 'ecoPopupOverlay') {
+                            console.log('✅ Eco popup detected in DOM');
+                        }
+                        if (node.id === 'fixedAdContainer') {
+                            console.log('✅ Fixed ad detected in DOM');
+                        }
+                    }
+                });
+            });
+        });
+        
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+/* Eco-Friendly Popup Advertisement Styles */
+
+.eco-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+.eco-popup-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.eco-popup {
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(248, 255, 248, 0.98) 50%,
+        rgba(240, 248, 255, 0.95) 100%);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 0;
+    max-width: 480px;
+    width: 90%;
+    max-height: 90vh;
+    box-shadow: 
+        0 25px 50px rgba(76, 175, 80, 0.2),
+        0 15px 35px rgba(33, 150, 243, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(76, 175, 80, 0.2);
+    position: relative;
+    overflow: hidden;
+    transform: scale(0.8) translateY(50px);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Water theme eco-popup */
+body.water-theme .eco-popup {
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(240, 248, 255, 0.98) 50%,
+        rgba(227, 242, 253, 0.95) 100%);
+    box-shadow: 
+        0 25px 50px rgba(33, 150, 243, 0.2),
+        0 15px 35px rgba(76, 175, 80, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+.eco-popup-overlay.show .eco-popup {
+    transform: scale(1) translateY(0);
+}
+
+/* Environmental background pattern */
+.eco-popup::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(76, 175, 80, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(33, 150, 243, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 60%, rgba(129, 199, 132, 0.03) 0%, transparent 50%);
+    z-index: -1;
+}
+
+.eco-popup-header {
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+    color: white;
+    padding: 20px 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Water theme eco-popup header */
+body.water-theme .eco-popup-header {
+    background: linear-gradient(135deg, #2196F3, #42A5F5);
+}
+
+.eco-popup-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px, 40px 40px;
+    animation: floatingPattern 20s linear infinite;
+    z-index: 0;
+}
+
+@keyframes floatingPattern {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(20px, 20px); }
+}
+
+.eco-popup-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 20px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 1;
+}
+
+.eco-popup-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.eco-popup-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 1;
+    position: relative;
+}
+
+.eco-popup-subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin: 5px 0 0 0;
+    z-index: 1;
+    position: relative;
+}
+
+.eco-popup-content {
+    padding: 25px;
+}
+
+.eco-message {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.eco-message h3 {
+    color: #2E7D32;
+    font-size: 1.2rem;
+    margin: 0 0 10px 0;
+    font-weight: 600;
+}
+
+/* Water theme eco-message title */
+body.water-theme .eco-message h3 {
+    color: #1976D2;
+}
+
+.eco-message p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.eco-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.eco-stat {
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.eco-stat.water {
+    background: rgba(33, 150, 243, 0.1);
+    border-color: rgba(33, 150, 243, 0.2);
+}
+
+.eco-stat-icon {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.eco-stat-number {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #2E7D32;
+    margin: 0;
+}
+
+/* Water theme eco-stat numbers */
+body.water-theme .eco-stat-number {
+    color: #1976D2;
+}
+
+.eco-stat.water .eco-stat-number {
+    color: #1976D2;
+}
+
+.eco-stat-label {
+    font-size: 0.8rem;
+    color: #666;
+    margin: 2px 0 0 0;
+}
+
+.sponsor-section {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.sponsor-label {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sponsor-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.sponsor-logo {
+    width: 60px;
+    height: 30px;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sponsor-info h4 {
+    margin: 0;
+    font-size: 1rem;
+    color: #2E7D32;
+    font-weight: 600;
+}
+
+/* Water theme sponsor name */
+body.water-theme .sponsor-info h4 {
+    color: #1976D2;
+}
+
+.sponsor-info p {
+    margin: 2px 0 0 0;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.countdown-section {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(33, 150, 243, 0.1));
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+    text-align: center;
+    border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.countdown-text {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.countdown-timer {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2E7D32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Water theme countdown timer */
+body.water-theme .countdown-timer {
+    color: #1976D2;
+}
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.countdown-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Water theme countdown circle */
+body.water-theme .countdown-circle {
+    background: linear-gradient(135deg, #2196F3, #42A5F5);
+}
+
+.countdown-circle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 255, 255, 0.3) 360deg);
+    animation: countdownSpin 1s linear infinite;
+}
+
+@keyframes countdownSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.eco-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.eco-btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.eco-btn-primary {
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+    color: white;
+}
+
+/* Water theme primary button */
+body.water-theme .eco-btn-primary {
+    background: linear-gradient(135deg, #2196F3, #42A5F5);
+}
+
+.eco-btn-primary:hover {
+    background: linear-gradient(135deg, #45a049, #5cb85c);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+/* Water theme primary button hover */
+body.water-theme .eco-btn-primary:hover {
+    background: linear-gradient(135deg, #1976D2, #1E88E5);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+.eco-btn-secondary {
+    background: rgba(76, 175, 80, 0.1);
+    color: #2E7D32;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+/* Water theme secondary button */
+body.water-theme .eco-btn-secondary {
+    background: rgba(33, 150, 243, 0.1);
+    color: #1976D2;
+    border: 1px solid rgba(33, 150, 243, 0.3);
+}
+
+.eco-btn-secondary:hover {
+    background: rgba(76, 175, 80, 0.2);
+    transform: translateY(-1px);
+}
+
+/* Water theme secondary button hover */
+body.water-theme .eco-btn-secondary:hover {
+    background: rgba(33, 150, 243, 0.2);
+}
+    transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .eco-popup {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .eco-popup-header,
+    .eco-popup-content {
+        padding: 20px;
+    }
+    
+    .eco-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .sponsor-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .eco-actions {
+        flex-direction: column;
+    }
+}
+
+/* Animation for popup entrance */
+@keyframes popupSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Animation for popup exit */
+@keyframes popupSlideOut {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.8) translateY(-50px);
+    }
+}
+
+.eco-popup-overlay.closing {
+    animation: popupSlideOut 0.3s ease forwards;
+}
+
+/* Accessibility */
+.eco-popup:focus {
+    outline: 2px solid #4CAF50;
+    outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .eco-popup-overlay,
+    .eco-popup,
+    .eco-btn,
+    .countdown-circle::before {
+        animation: none;
+        transition: none;
+    }
+}
