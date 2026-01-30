@@ -1,18 +1,50 @@
 // INNOVENGERS - Rewards & Tasks JavaScript
 
 document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Rewards page DOM loaded');
+    console.log('📊 Initializing task system...');
+    
     initTaskFilters();
     initModals();
     initLeaderboardFilters();
     initThemeAwareTasks();
     initTaskActions();
+    
+    // Debug: Check if modal exists
+    const taskModal = document.getElementById('taskModal');
+    if (taskModal) {
+        console.log('✅ Task modal found');
+    } else {
+        console.error('❌ Task modal not found');
+    }
+    
+    // Debug: Check for start task buttons
+    const startButtons = document.querySelectorAll('[data-action="start"]');
+    console.log(`🔍 Found ${startButtons.length} start task buttons`);
+    
+    // Debug: Add click listeners to all buttons for testing
+    startButtons.forEach((button, index) => {
+        console.log(`🔧 Button ${index + 1}:`, {
+            taskId: button.getAttribute('data-task-id'),
+            taskTitle: button.getAttribute('data-task-title'),
+            action: button.getAttribute('data-action')
+        });
+    });
+    
+    console.log('✅ Task system initialization complete');
 });
 
 // Initialize task action buttons
 function initTaskActions() {
+    console.log('🔧 Initializing task actions...');
+    
+    // Use event delegation on document for better reliability
     document.addEventListener('click', function(e) {
         const button = e.target.closest('[data-action]');
         if (!button) return;
+        
+        e.preventDefault();
+        e.stopPropagation();
         
         const action = button.getAttribute('data-action');
         const taskId = button.getAttribute('data-task-id');
@@ -21,6 +53,8 @@ function initTaskActions() {
         const rewardName = button.getAttribute('data-reward-name');
         const pointsCost = button.getAttribute('data-points-cost');
         const modal = button.getAttribute('data-modal');
+        
+        console.log(`🎯 Action triggered: ${action}`, { taskId, taskTitle });
         
         switch(action) {
             case 'start':
@@ -47,7 +81,23 @@ function initTaskActions() {
             case 'submit-success-story':
                 submitSuccessStory();
                 break;
+            default:
+                console.warn(`⚠️ Unknown action: ${action}`);
         }
+    });
+    
+    // Also add direct event listeners to existing buttons for backup
+    const startButtons = document.querySelectorAll('[data-action="start"]');
+    console.log(`🔍 Found ${startButtons.length} start task buttons`);
+    
+    startButtons.forEach((button, index) => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            const taskId = this.getAttribute('data-task-id');
+            const taskTitle = this.getAttribute('data-task-title');
+            console.log(`🚀 Direct click on button ${index + 1}: ${taskTitle}`);
+            startTask(taskId, taskTitle);
+        });
     });
 }
 
@@ -391,34 +441,84 @@ function submitTaskCompletion() {
         submitBtn.disabled = false;
     });
 }
+
 function startTask(taskId, taskTitle) {
-    if (!taskId || !taskTitle) {
-        showNotification('Invalid task information', 'error');
+    console.log(`🚀 startTask called with ID: ${taskId}, Title: ${taskTitle}`);
+    
+    // Check if user is logged in by making a quick API call
+    fetch('/api/check-session', {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (!data.logged_in) {
+            showNotification('Please login to start tasks', 'error');
+            setTimeout(() => {
+                window.location.href = '/login';
+            }, 2000);
+            return;
+        }
+        
+        // User is logged in, proceed with task assignment
+        showTaskConfirmationModal();
+    })
+    .catch(error => {
+        console.error('Session check error:', error);
+        // Proceed anyway, let the backend handle the session check
+        showTaskConfirmationModal();
+    });
+}
+
+function showTaskConfirmationModal() {
+    console.log('📋 Showing task confirmation modal');
+    
+    // Show confirmation modal for random task assignment
+    const modalBody = document.getElementById('taskModalBody');
+    if (!modalBody) {
+        console.error('❌ Modal body not found');
+        showNotification('Modal system error. Please refresh the page.', 'error');
         return;
     }
-
-    // Show confirmation modal
-    const modalBody = document.getElementById('taskModalBody');
+    
     modalBody.innerHTML = `
         <div class="task-confirmation">
-            <div class="confirmation-icon">🚀</div>
-            <h4>Start Task: ${taskTitle}</h4>
-            <p>Are you ready to begin this environmental task? Once started, you'll have guidelines to complete it and earn points.</p>
+            <div class="confirmation-icon">🎲</div>
+            <h4>Get Random Environmental Task</h4>
+            <p>Ready to make a difference? We'll assign you a random environmental task based on your interests and current environmental needs.</p>
             
             <div class="task-guidelines">
-                <h5>📋 What happens next:</h5>
+                <h5>🌍 What happens next:</h5>
                 <ul>
-                    <li>You'll receive detailed task instructions</li>
+                    <li>You'll receive a randomly selected environmental task</li>
+                    <li>Get detailed instructions and requirements</li>
                     <li>Complete the task within the given timeframe</li>
                     <li>Submit evidence of your completion</li>
                     <li>Earn points and badges upon verification</li>
                 </ul>
             </div>
             
+            <div class="random-task-info">
+                <div class="info-item">
+                    <span class="info-icon">🎯</span>
+                    <span>Tasks are selected based on difficulty and category variety</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">⭐</span>
+                    <span>Points range from 85 to 250 based on task complexity</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🏆</span>
+                    <span>Complete tasks to unlock achievements and rewards</span>
+                </div>
+            </div>
+            
             <div class="modal-actions">
                 <button class="btn btn-outline" onclick="closeModal('taskModal')">Cancel</button>
-                <button class="btn btn-primary" onclick="confirmStartTask(${taskId}, '${taskTitle}')">
-                    🚀 Start Task
+                <button class="btn btn-primary" onclick="confirmStartRandomTask()">
+                    🎲 Get My Task
                 </button>
             </div>
         </div>
@@ -427,42 +527,145 @@ function startTask(taskId, taskTitle) {
     openModal('taskModal');
 }
 
-function confirmStartTask(taskId, taskTitle) {
-    // Send request to start task
+function confirmStartRandomTask() {
+    console.log('🎯 confirmStartRandomTask called');
+    
+    // Show loading state
+    const modalBody = document.getElementById('taskModalBody');
+    modalBody.innerHTML = `
+        <div class="task-loading">
+            <div class="loading-spinner">🔄</div>
+            <h4>Assigning Your Task...</h4>
+            <p>Finding the perfect environmental task for you...</p>
+        </div>
+    `;
+    
+    // Send request to get random task
     fetch('/start-task', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-            task_id: taskId,
-            task_title: taskTitle
-        })
+        body: JSON.stringify({})
     })
-    .then(response => response.json())
+    .then(response => {
+        console.log('📡 Response received:', response.status);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
     .then(data => {
+        console.log('📊 Task assignment response:', data);
         if (data.success) {
-            showNotification(`Task "${taskTitle}" started successfully! Check your profile for progress.`, 'success');
-            
-            // Update UI
-            const taskCard = document.querySelector(`[data-task-id="${taskId}"]`);
-            if (taskCard) {
-                const actionBtn = taskCard.querySelector('.task-actions button');
-                actionBtn.innerHTML = '⏳ In Progress';
-                actionBtn.disabled = true;
-                actionBtn.classList.remove('btn-primary');
-                actionBtn.classList.add('btn-outline');
-            }
-            
-            closeModal('taskModal');
+            // Display the assigned task details
+            displayAssignedTask(data.task);
+            showNotification(`New task assigned: "${data.task.title}" (+${data.task.points} points potential)`, 'success');
         } else {
-            showNotification(data.message || 'Failed to start task', 'error');
+            console.error('❌ Task assignment failed:', data.message);
+            showNotification(data.message || 'Failed to assign task', 'error');
+            closeModal('taskModal');
         }
     })
     .catch(error => {
-        console.error('Error:', error);
-        showNotification('Failed to start task. Please try again.', 'error');
+        console.error('💥 Task assignment error:', error);
+        showNotification('Failed to assign task. Please try again.', 'error');
+        closeModal('taskModal');
+        
+        // Show detailed error in modal for debugging
+        modalBody.innerHTML = `
+            <div class="task-error">
+                <div class="error-icon">❌</div>
+                <h4>Task Assignment Failed</h4>
+                <p>There was an error assigning your task. Please try again.</p>
+                <div class="error-details">
+                    <strong>Error:</strong> ${error.message}
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-outline" onclick="closeModal('taskModal')">Close</button>
+                    <button class="btn btn-primary" onclick="confirmStartRandomTask()">
+                        🔄 Try Again
+                    </button>
+                </div>
+            </div>
+        `;
     });
+}
+
+function displayAssignedTask(task) {
+    const modalBody = document.getElementById('taskModalBody');
+    
+    // Get difficulty color
+    const difficultyColors = {
+        'easy': '#4CAF50',
+        'medium': '#FF9800', 
+        'hard': '#F44336'
+    };
+    
+    const difficultyColor = difficultyColors[task.difficulty] || '#2196F3';
+    
+    modalBody.innerHTML = `
+        <div class="assigned-task">
+            <div class="task-success-header">
+                <div class="success-icon">🎉</div>
+                <h3>Task Assigned Successfully!</h3>
+            </div>
+            
+            <div class="assigned-task-card">
+                <div class="task-header">
+                    <div class="task-icon">${task.icon}</div>
+                    <div class="task-meta">
+                        <h4>${task.title}</h4>
+                        <div class="task-badges">
+                            <span class="badge badge-category">${task.category}</span>
+                            <span class="badge badge-difficulty" style="background-color: ${difficultyColor}">
+                                ${task.difficulty}
+                            </span>
+                            <span class="badge badge-points">+${task.points} points</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-details">
+                    <p class="task-description">${task.description}</p>
+                    
+                    <div class="task-info">
+                        <div class="info-row">
+                            <span class="info-label">⏱️ Duration:</span>
+                            <span class="info-value">${task.duration}</span>
+                        </div>
+                        <span class="info-label">📋 Requirements:</span>
+                        <ul class="requirements-list">
+                            ${task.requirements.map(req => `<li>${req}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="task-actions">
+                <p class="action-note">
+                    <strong>Next Steps:</strong> Your task has been added to your profile. 
+                    Visit your dashboard to track progress and submit completion evidence.
+                </p>
+                
+                <div class="modal-actions">
+                    <button class="btn btn-outline" onclick="closeModal('taskModal')">Close</button>
+                    <button class="btn btn-primary" onclick="goToProfile()">
+                        📊 View My Tasks
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Show success notification
+    showNotification(`New task assigned: "${task.title}" (+${task.points} points potential)`, 'success');
+}
+
+function goToProfile() {
+    closeModal('taskModal');
+    // Redirect to profile page or tasks section
+    window.location.href = '/profile#tasks';
 }
 
 // Water Conservation Functions
@@ -735,6 +938,29 @@ style.textContent = `
         border-radius: 50%;
         border-top-color: var(--white);
         animation: spin 1s ease-in-out infinite;
+    }
+    
+    .task-error {
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .error-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        color: var(--hazardous);
+    }
+    
+    .error-details {
+        background: rgba(244, 67, 54, 0.1);
+        border: 1px solid rgba(244, 67, 54, 0.3);
+        border-radius: 8px;
+        padding: 15px;
+        margin: 15px 0;
+        font-family: monospace;
+        font-size: 0.9rem;
+        text-align: left;
+        color: var(--hazardous);
     }
     
     @keyframes spin {

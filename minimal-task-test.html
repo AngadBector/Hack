@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Task Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .btn { background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        .log { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Minimal Task Button Test</h1>
+    
+    <div id="log" class="log">Ready to test...</div>
+    
+    <h2>Test Buttons</h2>
+    
+    <!-- Simple onclick test -->
+    <button class="btn" onclick="simpleTest()">Simple Click Test</button>
+    
+    <!-- Data attribute test -->
+    <button class="btn" data-action="start" data-task-id="1" data-task-title="Test Task">
+        Data Attribute Test
+    </button>
+    
+    <!-- Event listener test -->
+    <button class="btn" id="eventTest">Event Listener Test</button>
+    
+    <h2>API Tests</h2>
+    <button class="btn" onclick="testSession()">Test Session API</button>
+    <button class="btn" onclick="testTaskAPI()">Test Task API</button>
+    
+    <script>
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `<br>[${timestamp}] ${message}`;
+            console.log(message);
+        }
+        
+        function simpleTest() {
+            log('✅ Simple click test works!');
+        }
+        
+        function testSession() {
+            log('🔍 Testing session API...');
+            fetch('/api/check-session')
+                .then(response => response.json())
+                .then(data => {
+                    log(`📊 Session: logged_in=${data.logged_in}, user_id=${data.user_id}`);
+                })
+                .catch(error => {
+                    log(`❌ Session API error: ${error.message}`);
+                });
+        }
+        
+        function testTaskAPI() {
+            log('🎯 Testing task API...');
+            fetch('/start-task', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    log(`✅ Task API works: "${data.task.title}"`);
+                } else {
+                    log(`⚠️ Task API response: ${data.message}`);
+                }
+            })
+            .catch(error => {
+                log(`❌ Task API error: ${error.message}`);
+            });
+        }
+        
+        // Test event delegation
+        document.addEventListener('click', function(e) {
+            const button = e.target.closest('[data-action="start"]');
+            if (button) {
+                const taskId = button.getAttribute('data-task-id');
+                const taskTitle = button.getAttribute('data-task-title');
+                log(`🎯 Event delegation caught: ID=${taskId}, Title="${taskTitle}"`);
+            }
+        });
+        
+        // Test direct event listener
+        document.getElementById('eventTest').addEventListener('click', function() {
+            log('✅ Direct event listener works!');
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            log('🚀 Page loaded and ready');
+        });
+    </script>
+</body>
+</html>

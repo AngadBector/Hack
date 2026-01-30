@@ -284,15 +284,26 @@ function initThemeSwitcher() {
         // Dispatch theme change event
         document.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme: 'air' } }));
         
-        // Handle videos
+        // Handle videos with full opacity
         if (airVideo && waterVideo) {
-            console.log('Playing air video, pausing water video');
+            console.log('🎬 Playing air video, pausing water video');
+            
+            // Show air video at full opacity
             airVideo.classList.add('active');
+            airVideo.style.opacity = '1'; // Full opacity
+            airVideo.style.display = 'block';
+            
+            // Hide water video
             waterVideo.classList.remove('active');
+            waterVideo.style.opacity = '0';
             waterVideo.pause();
+            
+            // Play air video
             airVideo.currentTime = 0;
-            airVideo.play().catch((error) => {
-                console.log('Air video play failed:', error);
+            airVideo.play().then(() => {
+                console.log('✅ Air video playing successfully');
+            }).catch((error) => {
+                console.log('⚠️ Air video play failed:', error);
             });
         }
 
@@ -325,15 +336,26 @@ function initThemeSwitcher() {
         // Dispatch theme change event
         document.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme: 'water' } }));
         
-        // Handle videos
+        // Handle videos with full opacity
         if (airVideo && waterVideo) {
-            console.log('Playing water video, pausing air video');
+            console.log('🎬 Playing water video, pausing air video');
+            
+            // Show water video at full opacity
             waterVideo.classList.add('active');
+            waterVideo.style.opacity = '1'; // Full opacity
+            waterVideo.style.display = 'block';
+            
+            // Hide air video
             airVideo.classList.remove('active');
+            airVideo.style.opacity = '0';
             airVideo.pause();
+            
+            // Play water video
             waterVideo.currentTime = 0;
-            waterVideo.play().catch((error) => {
-                console.log('Water video play failed:', error);
+            waterVideo.play().then(() => {
+                console.log('✅ Water video playing successfully');
+            }).catch((error) => {
+                console.log('⚠️ Water video play failed:', error);
             });
         }
 
@@ -496,19 +518,30 @@ function initVideoBackgrounds() {
     const waterVideo = document.getElementById('waterVideo');
     const body = document.body;
 
-    console.log('Initializing video backgrounds...');
+    console.log('🎬 Initializing video backgrounds...');
     console.log('Air video element:', airVideo);
     console.log('Water video element:', waterVideo);
 
     if (airVideo) {
         console.log('Air video source:', airVideo.querySelector('source')?.src);
         
+        // Force video to be visible for debugging - full opacity
+        airVideo.style.opacity = '1';
+        airVideo.style.zIndex = '-2';
+        
         airVideo.addEventListener('loadeddata', () => {
             console.log('✅ Air video loaded successfully');
+            body.classList.remove('video-fallback');
         });
 
         airVideo.addEventListener('canplay', () => {
             console.log('✅ Air video can play');
+            // Try to play the video
+            airVideo.play().then(() => {
+                console.log('✅ Air video playing');
+            }).catch((error) => {
+                console.log('⚠️ Air video autoplay prevented:', error);
+            });
         });
 
         airVideo.addEventListener('error', (e) => {
@@ -521,12 +554,8 @@ function initVideoBackgrounds() {
             console.log('🔄 Air video loading started...');
         });
 
-        // Try to load and play the video
+        // Force load the video
         airVideo.load();
-        airVideo.play().catch((error) => {
-            console.log('Air video autoplay prevented:', error);
-            // This is normal for autoplay restrictions
-        });
     }
 
     if (waterVideo) {
@@ -534,6 +563,7 @@ function initVideoBackgrounds() {
         
         waterVideo.addEventListener('loadeddata', () => {
             console.log('✅ Water video loaded successfully');
+            body.classList.remove('video-fallback');
         });
 
         waterVideo.addEventListener('canplay', () => {
@@ -556,15 +586,34 @@ function initVideoBackgrounds() {
 
     // Check video loading status after timeout
     setTimeout(() => {
-        console.log('Video status check:');
+        console.log('🔍 Video status check:');
         console.log('Air video ready state:', airVideo?.readyState);
         console.log('Water video ready state:', waterVideo?.readyState);
+        
+        if (airVideo?.readyState >= 2) {
+            console.log('✅ Air video is ready to play');
+            airVideo.classList.add('active');
+        }
+        
+        if (waterVideo?.readyState >= 2) {
+            console.log('✅ Water video is ready to play');
+        }
         
         if (airVideo?.readyState < 2 && waterVideo?.readyState < 2) {
             console.log('⚠️ Videos not loading, enabling fallback gradients');
             body.classList.add('video-fallback');
         }
-    }, 5000);
+    }, 3000);
+
+    // Force video visibility for debugging - full opacity
+    setTimeout(() => {
+        if (airVideo) {
+            console.log('🔧 Force showing air video for debugging');
+            airVideo.style.opacity = '1'; // Full opacity
+            airVideo.style.display = 'block';
+            airVideo.classList.add('active');
+        }
+    }, 1000);
 }
 
 // Scroll Effects

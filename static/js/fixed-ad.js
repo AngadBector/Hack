@@ -3,6 +3,15 @@
 
 class FixedAdvertisement {
     constructor() {
+        // Check if advertisement already exists on current page
+        if (document.getElementById('fixedAdContainer')) {
+            console.log('🌱 Fixed Advertisement: Already exists on page, skipping');
+            return;
+        }
+        
+        // Set instance reference
+        window.fixedAdInstance = this;
+        
         this.sponsors = [
             {
                 name: 'Tesla Energy',
@@ -71,16 +80,21 @@ class FixedAdvertisement {
             return;
         }
         
-        // Always show advertisement on home page load (don't check localStorage)
+        // Check if advertisement already exists
+        if (document.getElementById('fixedAdContainer')) {
+            console.log('🌱 Fixed Advertisement: Already exists, skipping');
+            return;
+        }
+        
         console.log('🌱 Fixed Advertisement: On home page, will show advertisement');
         
         // Show immediately - no delay
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', () => {
-                this.create(); // No delay
+                this.create();
             });
         } else {
-            this.create(); // Show immediately
+            this.create();
         }
     }
     
@@ -145,8 +159,7 @@ class FixedAdvertisement {
         const adHTML = `
             <div class="fixed-ad-container" id="fixedAdContainer">
                 <div class="fixed-ad-header">
-                    <button class="fixed-ad-close" id="fixedAdClose" aria-label="Close advertisement" 
-                            onclick="event.preventDefault(); event.stopPropagation(); console.log('Inline close clicked'); document.getElementById('fixedAdContainer').remove();">
+                    <button class="fixed-ad-close" id="fixedAdClose" aria-label="Close advertisement">
                         <i class="fas fa-times"></i>
                     </button>
                     <h3 class="fixed-ad-title">
@@ -202,17 +215,6 @@ class FixedAdvertisement {
         // Add event listeners
         this.addEventListeners();
         
-        // Additional global click handler for close button as ultimate fallback
-        document.addEventListener('click', (e) => {
-            if (e.target && (e.target.id === 'fixedAdClose' || e.target.closest('#fixedAdClose'))) {
-                e.preventDefault();
-                e.stopPropagation();
-                console.log('🌱 Fixed Advertisement: Global click handler triggered');
-                this.closeImmediately();
-                return false;
-            }
-        }, true); // Use capture phase
-        
         // Start rotation timer (change sponsor every 30 seconds)
         this.startRotation();
         
@@ -222,55 +224,22 @@ class FixedAdvertisement {
     addEventListeners() {
         console.log('🌱 Fixed Advertisement: Adding event listeners...');
         
-        // Close button - Multiple approaches for maximum compatibility
+        // Close button - Single, reliable approach
         const closeBtn = document.getElementById('fixedAdClose');
         if (closeBtn) {
-            // Method 1: Direct onclick property
-            closeBtn.onclick = (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                console.log('🌱 Fixed Advertisement: Close button clicked (onclick property)');
-                this.closeImmediately();
-                return false;
-            };
+            // Remove any existing listeners first
+            closeBtn.onclick = null;
             
-            // Method 2: addEventListener for click
+            // Single click handler
             closeBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                console.log('🌱 Fixed Advertisement: Close button clicked (addEventListener click)');
+                console.log('🌱 Fixed Advertisement: Close button clicked');
                 this.closeImmediately();
                 return false;
-            }, { passive: false });
+            }, { once: true }); // Use once: true to prevent multiple listeners
             
-            // Method 3: addEventListener for mousedown (immediate response)
-            closeBtn.addEventListener('mousedown', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                console.log('🌱 Fixed Advertisement: Close button mousedown');
-                this.closeImmediately();
-                return false;
-            }, { passive: false });
-            
-            // Method 4: addEventListener for touchstart (mobile)
-            closeBtn.addEventListener('touchstart', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                console.log('🌱 Fixed Advertisement: Close button touchstart');
-                this.closeImmediately();
-                return false;
-            }, { passive: false });
-            
-            // Method 5: Direct event handler assignment
-            closeBtn.onmousedown = (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                console.log('🌱 Fixed Advertisement: Close button onmousedown property');
-                this.closeImmediately();
-                return false;
-            };
-            
-            console.log('🌱 Fixed Advertisement: All close button listeners added');
+            console.log('🌱 Fixed Advertisement: Close button listener added');
         } else {
             console.error('🌱 Fixed Advertisement: Close button not found');
         }
@@ -301,7 +270,7 @@ class FixedAdvertisement {
         console.log('🌱 Fixed Advertisement: All event listeners added');
     }
     
-    // Immediate close method - no animation, just remove (no localStorage)
+    // Immediate close method - no animation, just remove (always shows again on reload)
     closeImmediately() {
         console.log('🌱 Fixed Advertisement: Closing immediately...');
         
@@ -327,24 +296,24 @@ class FixedAdvertisement {
         // Get and remove the ad container immediately
         const adContainer = document.getElementById('fixedAdContainer');
         if (adContainer) {
-            // Remove immediately without animation
-            adContainer.style.display = 'none';
+            // Add smooth closing animation
+            adContainer.style.transition = 'all 0.3s ease';
+            adContainer.style.transform = 'translateX(100%)';
             adContainer.style.opacity = '0';
-            adContainer.style.visibility = 'hidden';
-            adContainer.style.pointerEvents = 'none';
             
-            // Force immediate removal
+            // Remove after animation
             setTimeout(() => {
                 if (adContainer && adContainer.parentNode) {
                     adContainer.parentNode.removeChild(adContainer);
+                    console.log('🌱 Fixed Advertisement: Container removed after animation');
                 }
-            }, 0);
-            
-            console.log('🌱 Fixed Advertisement: Container removed immediately');
+            }, 300);
         }
         
-        // Don't save dismissal to localStorage - let it show again on refresh
-        console.log('🌱 Fixed Advertisement: Successfully closed (will show again on refresh)');
+        // Reset instance tracker so it can show again on theme change
+        window.fixedAdInstance = null;
+        
+        console.log('🌱 Fixed Advertisement: Successfully closed (will show again on page reload)');
     }
     
     handleCTA() {
@@ -519,14 +488,14 @@ class FixedAdvertisement {
     }
 }
 
-// Initialize fixed advertisement when DOM is ready
+// Initialize fixed advertisement when DOM is ready - Always show on home page
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('🌱 Fixed Advertisement: DOM ready, initializing immediately...');
+    console.log('🌱 Fixed Advertisement: DOM ready, checking if should show...');
     
-    // Initialize immediately - no delay
+    // Always show on home page load - don't check if already initialized
     try {
         new FixedAdvertisement();
-        console.log('🌱 Fixed Advertisement: Instance created immediately');
+        console.log('🌱 Fixed Advertisement: Instance created');
     } catch (error) {
         console.error('🌱 Fixed Advertisement: Error creating instance:', error);
     }
@@ -549,6 +518,9 @@ document.addEventListener('themeChanged', (event) => {
         existingAd.remove();
         console.log('🌱 Fixed Advertisement: Removed existing ad for theme change');
     }
+    
+    // Reset instance tracker
+    window.fixedAdInstance = null;
     
     // Show new advertisement with new theme colors
     setTimeout(() => {

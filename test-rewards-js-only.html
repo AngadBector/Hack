@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Rewards.js Only</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        .btn { background: #4CAF50; color: white; border: none; padding: 12px 24px; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .btn:hover { background: #45a049; }
+        .log { background: #f8f8f8; border: 1px solid #ddd; padding: 15px; margin: 15px 0; border-radius: 5px; font-family: monospace; max-height: 300px; overflow-y: auto; }
+        .task-card { border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin: 15px 0; background: #fafafa; }
+        .task-header { display: flex; align-items: center; margin-bottom: 15px; }
+        .task-icon { font-size: 2rem; margin-right: 15px; }
+        .task-actions { margin-top: 15px; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+        .modal-content { background-color: white; margin: 15% auto; padding: 20px; border-radius: 10px; width: 80%; max-width: 500px; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-close { color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .modal-close:hover { color: black; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Rewards.js Only</h1>
+        <p>This page loads ONLY the rewards.js file to test for conflicts</p>
+        
+        <div id="log" class="log">
+            <div>[INIT] Page loaded, testing rewards.js...</div>
+        </div>
+        
+        <h2>🔧 Test Controls</h2>
+        <button class="btn" onclick="testFunctions()">Test Function Availability</button>
+        <button class="btn" onclick="testInitialization()">Test Initialization</button>
+        <button class="btn" onclick="clearLog()">Clear Log</button>
+        
+        <h2>🎯 Task Card Test</h2>
+        <div class="task-card" data-category="air" data-task-id="1">
+            <div class="task-header">
+                <div class="task-icon">🪴</div>
+                <div>
+                    <h3>Install Air Purifying Plants</h3>
+                    <p>Test task for debugging</p>
+                </div>
+            </div>
+            <div class="task-actions">
+                <button class="btn" data-action="start" data-task-id="1" data-task-title="Install Air Purifying Plants">
+                    🚀 Start Task
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Task Assignment</h3>
+                <span class="modal-close" onclick="closeModal('taskModal')">&times;</span>
+            </div>
+            <div class="modal-body" id="taskModalBody">
+                <!-- Task details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load ONLY rewards.js -->
+    <script src="static/js/rewards.js"></script>
+    
+    <script>
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            const colors = { success: '#4CAF50', error: '#f44336', info: '#2196F3', warning: '#ff9800' };
+            logDiv.innerHTML += `<div style="color: ${colors[type] || '#333'};">[${timestamp}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+        
+        function clearLog() {
+            document.getElementById('log').innerHTML = '<div>[INIT] Log cleared</div>';
+        }
+        
+        function testFunctions() {
+            log('Testing function availability...', 'info');
+            
+            const functions = [
+                'startTask',
+                'openModal', 
+                'closeModal',
+                'showNotification',
+                'initTaskActions',
+                'confirmStartRandomTask',
+                'displayAssignedTask'
+            ];
+            
+            functions.forEach(funcName => {
+                if (typeof window[funcName] === 'function') {
+                    log(`✅ ${funcName} is available`, 'success');
+                } else {
+                    log(`❌ ${funcName} is NOT available`, 'error');
+                }
+            });
+        }
+        
+        function testInitialization() {
+            log('Testing initialization...', 'info');
+            
+            // Check if DOMContentLoaded has fired
+            if (document.readyState === 'complete') {
+                log('✅ DOM is ready', 'success');
+            } else {
+                log('⚠️ DOM not ready yet', 'warning');
+            }
+            
+            // Check for task buttons
+            const buttons = document.querySelectorAll('[data-action="start"]');
+            log(`Found ${buttons.length} start task buttons`, 'info');
+            
+            // Check modal
+            const modal = document.getElementById('taskModal');
+            if (modal) {
+                log('✅ Task modal found', 'success');
+            } else {
+                log('❌ Task modal not found', 'error');
+            }
+        }
+        
+        // Monitor clicks
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('[data-action="start"]')) {
+                const button = e.target.closest('[data-action="start"]');
+                const taskId = button.getAttribute('data-task-id');
+                const taskTitle = button.getAttribute('data-task-title');
+                log(`🖱️ Click detected: ID=${taskId}, Title="${taskTitle}"`, 'info');
+            }
+        });
+        
+        // Error handling
+        window.addEventListener('error', function(e) {
+            log(`💥 JavaScript Error: ${e.message} at ${e.filename}:${e.lineno}`, 'error');
+        });
+        
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            log('🚀 DOM loaded, running tests...', 'success');
+            setTimeout(() => {
+                testFunctions();
+                testInitialization();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

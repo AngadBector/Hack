@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Syntax Fix</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .btn { background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .log { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; font-family: monospace; }
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+        .task-card { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+        .modal-content { background: white; margin: 15% auto; padding: 20px; border-radius: 10px; width: 80%; max-width: 500px; }
+        .modal-close { float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Test Syntax Fix</h1>
+    
+    <div id="log" class="log">Testing rewards.js after syntax fix...</div>
+    
+    <button class="btn" onclick="testFunctions()">Test Functions</button>
+    <button class="btn" onclick="testStartTask()">Test Start Task</button>
+    
+    <div class="task-card">
+        <h3>🪴 Test Task</h3>
+        <button class="btn" data-action="start" data-task-id="1" data-task-title="Test Task">
+            🚀 Start Task
+        </button>
+    </div>
+
+    <!-- Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('taskModal')">&times;</span>
+            <div id="taskModalBody">Modal content here</div>
+        </div>
+    </div>
+
+    <!-- Load the fixed rewards.js -->
+    <script src="static/js/rewards.js"></script>
+    
+    <script>
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const colors = { success: '#4CAF50', error: '#f44336' };
+            logDiv.innerHTML += `<br><span style="color: ${colors[type] || '#333'}">${message}</span>`;
+            console.log(message);
+        }
+        
+        function testFunctions() {
+            log('Testing function availability after syntax fix...', 'info');
+            
+            const functions = ['startTask', 'openModal', 'closeModal', 'showNotification'];
+            
+            functions.forEach(funcName => {
+                if (typeof window[funcName] === 'function') {
+                    log(`✅ ${funcName} is available`, 'success');
+                } else {
+                    log(`❌ ${funcName} is NOT available`, 'error');
+                }
+            });
+        }
+        
+        function testStartTask() {
+            log('Testing startTask function call...', 'info');
+            
+            if (typeof startTask === 'function') {
+                try {
+                    startTask(999, 'Test Task');
+                    log('✅ startTask called successfully', 'success');
+                } catch (error) {
+                    log(`❌ startTask error: ${error.message}`, 'error');
+                }
+            } else {
+                log('❌ startTask function not available', 'error');
+            }
+        }
+        
+        // Test event delegation
+        document.addEventListener('click', function(e) {
+            const button = e.target.closest('[data-action="start"]');
+            if (button) {
+                log('🎯 Event delegation working!', 'success');
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            log('🚀 DOM loaded, testing...', 'success');
+            setTimeout(testFunctions, 500);
+        });
+        
+        // Error handling
+        window.addEventListener('error', function(e) {
+            log(`💥 JavaScript Error: ${e.message}`, 'error');
+        });
+    </script>
+</body>
+</html>

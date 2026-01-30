@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direct Click Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f0f0f0;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            background: #45a049;
+        }
+        
+        .log-area {
+            background: #f8f8f8;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-family: monospace;
+            max-height: 400px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+        
+        .log-entry {
+            margin: 3px 0;
+            padding: 2px 0;
+        }
+        
+        .log-success { color: #4CAF50; font-weight: bold; }
+        .log-error { color: #f44336; font-weight: bold; }
+        .log-info { color: #2196F3; }
+        .log-warning { color: #ff9800; font-weight: bold; }
+        
+        .task-card {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            background: #fafafa;
+        }
+        
+        .task-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .task-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+        
+        .status {
+            background: #e3f2fd;
+            border: 1px solid #2196F3;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Direct Click Test</h1>
+        <p>This will capture and analyze exactly what happens when you click the Start Task button.</p>
+        
+        <div class="status" id="status">
+            Status: Ready to test
+        </div>
+        
+        <div class="log-area" id="log">
+            <div class="log-info">[INIT] Direct click test ready</div>
+        </div>
+        
+        <h2>🧪 Test Controls</h2>
+        <button class="btn" onclick="runDiagnostics()">Run Diagnostics</button>
+        <button class="btn" onclick="testAPIs()">Test APIs</button>
+        <button class="btn" onclick="clearLog()">Clear Log</button>
+        
+        <h2>🎯 Test Task Card</h2>
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-icon">🪴</div>
+                <div>
+                    <h3>Test Environmental Task</h3>
+                    <p>Click the Start Task button below to test functionality</p>
+                </div>
+            </div>
+            <div class="task-actions">
+                <button class="btn" data-action="start" data-task-id="999" data-task-title="Test Environmental Task" id="testTaskButton">
+                    🚀 Start Task
+                </button>
+            </div>
+        </div>
+        
+        <h2>🔧 Manual Tests</h2>
+        <button class="btn" onclick="manualStartTask()">Manual startTask() Call</button>
+        <button class="btn" onclick="testEventCapture()">Test Event Capture</button>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        
+        function log(message, type = 'info') {
+            const logArea = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            entry.textContent = `[${timestamp}] ${message}`;
+            logArea.appendChild(entry);
+            logArea.scrollTop = logArea.scrollHeight;
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+        
+        function updateStatus(message) {
+            document.getElementById('status').textContent = `Status: ${message}`;
+        }
+        
+        function clearLog() {
+            document.getElementById('log').innerHTML = '<div class="log-info">[INIT] Log cleared</div>';
+        }
+        
+        function runDiagnostics() {
+            log('🔍 Running comprehensive diagnostics...', 'info');
+            updateStatus('Running diagnostics...');
+            
+            // Test 1: Check if rewards.js is loaded
+            log('Testing rewards.js loading...', 'info');
+            const script = document.querySelector('script[src*="rewards.js"]');
+            if (script) {
+                log('✅ rewards.js script tag found', 'success');
+            } else {
+                log('❌ rewards.js script tag NOT found', 'error');
+            }
+            
+            // Test 2: Check function availability
+            log('Testing function availability...', 'info');
+            const functions = ['startTask', 'openModal', 'closeModal', 'showNotification', 'initTaskActions'];
+            functions.forEach(funcName => {
+                if (typeof window[funcName] === 'function') {
+                    log(`✅ ${funcName} is available`, 'success');
+                } else {
+                    log(`❌ ${funcName} is NOT available`, 'error');
+                }
+            });
+            
+            // Test 3: Check DOM elements
+            log('Testing DOM elements...', 'info');
+            const button = document.getElementById('testTaskButton');
+            const taskId = button ? button.getAttribute('data-task-id') : null;
+            const taskTitle = button ? button.getAttribute('data-task-title') : null;
+            const action = button ? button.getAttribute('data-action') : null;
+            
+            log(`Button found: ${button ? '✅' : '❌'}`, button ? 'success' : 'error');
+            log(`Task ID: ${taskId}`, taskId ? 'success' : 'error');
+            log(`Task Title: ${taskTitle}`, taskTitle ? 'success' : 'error');
+            log(`Action: ${action}`, action ? 'success' : 'error');
+            
+            // Test 4: Check event listeners
+            log('Testing event listeners...', 'info');
+            const listeners = getEventListeners ? getEventListeners(button) : 'Not available in this browser';
+            log(`Event listeners: ${JSON.stringify(listeners)}`, 'info');
+            
+            updateStatus('Diagnostics complete');
+        }
+        
+        function testAPIs() {
+            log('🌐 Testing API endpoints...', 'info');
+            updateStatus('Testing APIs...');
+            
+            // Test session API
+            fetch('/api/check-session')
+                .then(response => {
+                    log(`Session API status: ${response.status}`, response.ok ? 'success' : 'error');
+                    return response.json();
+                })
+                .then(data => {
+                    log(`Session data: logged_in=${data.logged_in}, user_id=${data.user_id}`, 'info');
+                    
+                    // Test task API
+                    return fetch('/start-task', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({})
+                    });
+                })
+                .then(response => {
+                    log(`Task API status: ${response.status}`, response.ok ? 'success' : 'error');
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        log(`✅ Task API works: "${data.task.title}"`, 'success');
+                    } else {
+                        log(`⚠️ Task API message: ${data.message}`, 'warning');
+                    }
+                    updateStatus('API tests complete');
+                })
+                .catch(error => {
+                    log(`❌ API error: ${error.message}`, 'error');
+                    updateStatus('API tests failed');
+                });
+        }
+        
+        function manualStartTask() {
+            log('🔧 Testing manual startTask call...', 'info');
+            
+            if (typeof startTask === 'function') {
+                log('startTask function found, calling it...', 'success');
+                try {
+                    startTask(999, 'Manual Test Task');
+                    log('✅ startTask called successfully', 'success');
+                } catch (error) {
+                    log(`❌ startTask error: ${error.message}`, 'error');
+                }
+            } else {
+                log('❌ startTask function NOT found', 'error');
+                log('This means rewards.js is not loaded or has syntax errors', 'warning');
+            }
+        }
+        
+        function testEventCapture() {
+            log('🎯 Testing event capture system...', 'info');
+            
+            const button = document.getElementById('testTaskButton');
+            if (button) {
+                log('Adding test event listener...', 'info');
+                
+                button.addEventListener('click', function(e) {
+                    log('🖱️ Direct event listener triggered!', 'success');
+                    log(`Event target: ${e.target.tagName}`, 'info');
+                    log(`Data attributes: action=${e.target.getAttribute('data-action')}, id=${e.target.getAttribute('data-task-id')}`, 'info');
+                });
+                
+                log('✅ Test event listener added', 'success');
+            } else {
+                log('❌ Button not found for event testing', 'error');
+            }
+        }
+        
+        // Capture ALL clicks on the page
+        document.addEventListener('click', function(e) {
+            clickCount++;
+            log(`🖱️ CLICK #${clickCount}: ${e.target.tagName} clicked`, 'info');
+            
+            if (e.target.hasAttribute('data-action')) {
+                log(`📋 Data attributes found: action=${e.target.getAttribute('data-action')}, id=${e.target.getAttribute('data-task-id')}`, 'success');
+            }
+            
+            // Check if this is a start task button
+            if (e.target.closest('[data-action="start"]')) {
+                const button = e.target.closest('[data-action="start"]');
+                log(`🎯 START TASK BUTTON CLICKED!`, 'success');
+                log(`Task ID: ${button.getAttribute('data-task-id')}`, 'info');
+                log(`Task Title: ${button.getAttribute('data-task-title')}`, 'info');
+                
+                // Check if startTask function exists and call it
+                if (typeof startTask === 'function') {
+                    log('Calling startTask function...', 'info');
+                    startTask(button.getAttribute('data-task-id'), button.getAttribute('data-task-title'));
+                } else {
+                    log('❌ startTask function not available!', 'error');
+                }
+            }
+        });
+        
+        // Capture errors
+        window.addEventListener('error', function(e) {
+            log(`💥 JavaScript Error: ${e.message} at ${e.filename}:${e.lineno}`, 'error');
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            log('🚀 Direct click test loaded', 'success');
+            updateStatus('Ready - Click Start Task button to test');
+            
+            // Auto-run diagnostics
+            setTimeout(runDiagnostics, 1000);
+        });
+    </script>
+    
+    <!-- Try to load rewards.js -->
+    <script src="static/js/rewards.js"></script>
+</body>
+</html>

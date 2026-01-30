@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Working Rewards</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Load the same CSS as rewards page -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/components.css">
+    <link rel="stylesheet" href="static/css/rewards.css">
+    
+    <style>
+        .test-header {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .test-status {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .test-controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .test-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .test-btn:hover {
+            background: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <div class="rewards-container">
+        <div class="test-header">
+            <h1>🧪 Test Working Rewards System</h1>
+            <p>This page uses the working rewards.js file to test Start Task functionality</p>
+        </div>
+        
+        <div class="test-status" id="testStatus">
+            Status: Loading working rewards system...
+        </div>
+        
+        <div class="test-controls">
+            <button class="test-btn" onclick="testLogin()">🔑 Login First</button>
+            <button class="test-btn" onclick="testFunctions()">🔧 Test Functions</button>
+            <button class="test-btn" onclick="clearStatus()">🗑️ Clear Status</button>
+        </div>
+        
+        <!-- Hero Section -->
+        <section class="rewards-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>🏆 Environmental Rewards & Tasks</h1>
+                    <p>Complete eco-friendly tasks, earn points, and make a real environmental impact</p>
+                    <div class="user-progress">
+                        <div class="progress-item">
+                            <span class="progress-label">Your Points</span>
+                            <span class="progress-value">0</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">Current Rank</span>
+                            <span class="progress-value">#N/A</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">Tasks Completed</span>
+                            <span class="progress-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Available Tasks Section -->
+        <section class="tasks-section" id="tasks">
+            <div class="container">
+                <h2 class="section-title">Available Environmental Tasks</h2>
+                
+                <div class="tasks-grid">
+                    <!-- Task Card 1 -->
+                    <div class="task-card" data-category="air" data-task-id="1">
+                        <div class="task-header">
+                            <div class="task-icon">🪴</div>
+                            <div class="task-points">+120 pts</div>
+                        </div>
+                        <div class="task-content">
+                            <h3>Install Air Purifying Plants Indoors</h3>
+                            <p>Set up 10+ air-purifying plants in your home or office to naturally filter indoor air quality.</p>
+                            <div class="task-meta">
+                                <span class="task-difficulty difficulty-easy">🟢 Easy</span>
+                                <span class="task-duration">⏱️ 2-3 hours</span>
+                            </div>
+                            <div class="task-requirements">
+                                <strong>Requirements:</strong>
+                                <ul>
+                                    <li>Research best air-purifying plants</li>
+                                    <li>Purchase plants and suitable pots</li>
+                                    <li>Install in strategic locations</li>
+                                    <li>Submit before/after photos</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-primary" data-action="start" data-task-id="1" data-task-title="Install Air Purifying Plants Indoors">
+                                🚀 Start Task
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Task Card 2 -->
+                    <div class="task-card" data-category="water" data-task-id="7">
+                        <div class="task-header">
+                            <div class="task-icon">🏖️</div>
+                            <div class="task-points">+120 pts</div>
+                        </div>
+                        <div class="task-content">
+                            <h3>Organize Beach/River Cleanup</h3>
+                            <p>Lead a cleanup drive at a local water body. Collect and properly dispose of waste.</p>
+                            <div class="task-meta">
+                                <span class="task-difficulty difficulty-medium">🟡 Medium</span>
+                                <span class="task-duration">⏱️ 2-3 hours</span>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-primary" data-action="start" data-task-id="7" data-task-title="Organize Beach/River Cleanup">
+                                🚀 Start Task
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Task Card 3 -->
+                    <div class="task-card" data-category="community" data-task-id="11">
+                        <div class="task-header">
+                            <div class="task-icon">🎥</div>
+                            <div class="task-points">+100 pts</div>
+                        </div>
+                        <div class="task-content">
+                            <h3>Create Environmental Awareness Video</h3>
+                            <p>Make a 3-minute video about environmental issues in your area and share on social media.</p>
+                            <div class="task-meta">
+                                <span class="task-difficulty difficulty-easy">🟢 Easy</span>
+                                <span class="task-duration">⏱️ 2-3 hours</span>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-primary" data-action="start" data-task-id="11" data-task-title="Create Environmental Awareness Video">
+                                🚀 Start Task
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Start Environmental Task</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body" id="taskModalBody">
+                <!-- Task details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load the WORKING rewards.js -->
+    <script src="static/js/rewards-working.js"></script>
+    
+    <script>
+        function updateStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('testStatus');
+            const timestamp = new Date().toLocaleTimeString();
+            const colors = {
+                success: '#4CAF50',
+                error: '#f44336',
+                warning: '#ff9800',
+                info: '#2196F3'
+            };
+            
+            statusDiv.innerHTML += `<br><span style="color: ${colors[type] || '#333'}; font-weight: bold;">[${timestamp}] ${message}</span>`;
+            statusDiv.scrollTop = statusDiv.scrollHeight;
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+        
+        function clearStatus() {
+            document.getElementById('testStatus').innerHTML = 'Status: Cleared';
+        }
+        
+        function testLogin() {
+            updateStatus('Testing login...', 'info');
+            fetch('/test-login')
+                .then(response => {
+                    updateStatus(`Login response: ${response.status}`, 'success');
+                    updateStatus('✅ Login successful - now try Start Task buttons!', 'success');
+                })
+                .catch(error => {
+                    updateStatus(`Login error: ${error.message}`, 'error');
+                });
+        }
+        
+        function testFunctions() {
+            updateStatus('Testing function availability...', 'info');
+            
+            const functions = ['startTask', 'openModal', 'closeModal', 'showNotification'];
+            functions.forEach(funcName => {
+                if (typeof window[funcName] === 'function') {
+                    updateStatus(`✅ ${funcName} is available`, 'success');
+                } else {
+                    updateStatus(`❌ ${funcName} is NOT available`, 'error');
+                }
+            });
+            
+            const buttons = document.querySelectorAll('[data-action="start"]');
+            updateStatus(`Found ${buttons.length} start task buttons`, 'info');
+        }
+        
+        // Monitor clicks
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('[data-action="start"]')) {
+                const button = e.target.closest('[data-action="start"]');
+                const taskId = button.getAttribute('data-task-id');
+                const taskTitle = button.getAttribute('data-task-title');
+                updateStatus(`🖱️ Start Task clicked: ${taskTitle}`, 'success');
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatus('✅ Test page loaded with working rewards.js', 'success');
+            
+            setTimeout(() => {
+                testFunctions();
+            }, 1000);
+        });
+        
+        // Error handling
+        window.addEventListener('error', function(e) {
+            updateStatus(`💥 Error: ${e.message}`, 'error');
+        });
+    </script>
+</body>
+</html>

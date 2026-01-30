@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Task System</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/components.css">
+    <link rel="stylesheet" href="static/css/rewards.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .debug-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .debug-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .debug-log {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 15px 0;
+        }
+        
+        .log-entry {
+            margin: 5px 0;
+            padding: 3px 0;
+        }
+        
+        .log-success { color: #4CAF50; }
+        .log-error { color: #F44336; }
+        .log-info { color: #2196F3; }
+        .log-warning { color: #FF9800; }
+        
+        .test-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .test-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .test-btn.secondary {
+            background: #2196F3;
+        }
+        
+        .test-btn.danger {
+            background: #F44336;
+        }
+        
+        .task-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .task-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .task-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+        
+        .task-meta h3 {
+            margin: 0;
+            color: white;
+        }
+        
+        .task-actions {
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+        
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+        }
+        
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            color: #333;
+        }
+        
+        .modal-header {
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            color: #2e7d32;
+        }
+        
+        .modal-close {
+            color: #666;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            color: #2e7d32;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <h1><i class="fas fa-bug"></i> Task System Debug</h1>
+        <p>Debugging the task system to identify and fix issues</p>
+        
+        <!-- Debug Controls -->
+        <div class="debug-section">
+            <h2>Debug Controls</h2>
+            <button class="test-btn" onclick="testJavaScriptLoading()">Test JS Loading</button>
+            <button class="test-btn secondary" onclick="testEventListeners()">Test Event Listeners</button>
+            <button class="test-btn secondary" onclick="testModalFunctions()">Test Modal Functions</button>
+            <button class="test-btn danger" onclick="clearDebugLog()">Clear Log</button>
+        </div>
+        
+        <!-- Debug Log -->
+        <div class="debug-section">
+            <h2>Debug Log</h2>
+            <div class="debug-log" id="debugLog">
+                <div class="log-entry log-info">Debug system initialized</div>
+            </div>
+        </div>
+        
+        <!-- Test Task Cards -->
+        <div class="debug-section">
+            <h2>Test Task Cards</h2>
+            <p>These task cards simulate the actual rewards page structure</p>
+            
+            <!-- Task Card 1 -->
+            <div class="task-card" data-category="air" data-task-id="1">
+                <div class="task-header">
+                    <div class="task-icon">🪴</div>
+                    <div class="task-meta">
+                        <h3>Install Air Purifying Plants</h3>
+                        <p>Test task for debugging the start task functionality</p>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <button class="btn btn-primary" data-action="start" data-task-id="1" data-task-title="Install Air Purifying Plants">
+                        🚀 Start Task
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Task Card 2 -->
+            <div class="task-card" data-category="water" data-task-id="2">
+                <div class="task-header">
+                    <div class="task-icon">🏖️</div>
+                    <div class="task-meta">
+                        <h3>Beach Cleanup Drive</h3>
+                        <p>Another test task for debugging</p>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <button class="btn btn-primary" data-action="start" data-task-id="2" data-task-title="Beach Cleanup Drive">
+                        🚀 Start Task
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Manual Test Button -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-icon">🔧</div>
+                    <div class="task-meta">
+                        <h3>Manual Test</h3>
+                        <p>Direct function call for testing</p>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <button class="btn btn-primary" onclick="manualStartTask()">
+                        🔧 Manual Start Task
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Function Status -->
+        <div class="debug-section">
+            <h2>Function Status</h2>
+            <div id="functionStatus">
+                <div>Checking function availability...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Task Assignment</h3>
+                <span class="modal-close" onclick="closeModal('taskModal')">&times;</span>
+            </div>
+            <div class="modal-body" id="taskModalBody">
+                <!-- Task details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load the actual rewards.js -->
+    <script src="static/js/rewards.js"></script>
+    
+    <script>
+        // Debug logging function
+        function debugLog(message, type = 'info') {
+            const log = document.getElementById('debugLog');
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            entry.innerHTML = `[${timestamp}] ${message}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+            console.log(`[DEBUG] ${message}`);
+        }
+        
+        function clearDebugLog() {
+            document.getElementById('debugLog').innerHTML = '<div class="log-entry log-info">Debug log cleared</div>';
+        }
+        
+        // Test JavaScript loading
+        function testJavaScriptLoading() {
+            debugLog('Testing JavaScript loading...', 'info');
+            
+            // Check if rewards.js functions are available
+            const functions = [
+                'startTask',
+                'openModal', 
+                'closeModal',
+                'showNotification',
+                'initTaskActions',
+                'confirmStartRandomTask',
+                'displayAssignedTask'
+            ];
+            
+            functions.forEach(funcName => {
+                if (typeof window[funcName] === 'function') {
+                    debugLog(`✅ ${funcName} function is available`, 'success');
+                } else {
+                    debugLog(`❌ ${funcName} function is NOT available`, 'error');
+                }
+            });
+        }
+        
+        // Test event listeners
+        function testEventListeners() {
+            debugLog('Testing event listeners...', 'info');
+            
+            // Check if click events are working
+            const startButtons = document.querySelectorAll('[data-action="start"]');
+            debugLog(`Found ${startButtons.length} start task buttons`, 'info');
+            
+            startButtons.forEach((button, index) => {
+                const taskId = button.getAttribute('data-task-id');
+                const taskTitle = button.getAttribute('data-task-title');
+                debugLog(`Button ${index + 1}: ID=${taskId}, Title="${taskTitle}"`, 'info');
+            });
+            
+            // Test if event delegation is working
+            debugLog('Testing event delegation...', 'info');
+            const testEvent = new Event('click', { bubbles: true });
+            const firstButton = startButtons[0];
+            if (firstButton) {
+                debugLog('Simulating click on first button...', 'info');
+                firstButton.dispatchEvent(testEvent);
+            }
+        }
+        
+        // Test modal functions
+        function testModalFunctions() {
+            debugLog('Testing modal functions...', 'info');
+            
+            if (typeof openModal === 'function') {
+                debugLog('Testing openModal function...', 'info');
+                try {
+                    openModal('taskModal');
+                    debugLog('✅ openModal function works', 'success');
+                    
+                    setTimeout(() => {
+                        if (typeof closeModal === 'function') {
+                            closeModal('taskModal');
+                            debugLog('✅ closeModal function works', 'success');
+                        }
+                    }, 2000);
+                } catch (error) {
+                    debugLog(`❌ openModal error: ${error.message}`, 'error');
+                }
+            } else {
+                debugLog('❌ openModal function not available', 'error');
+            }
+        }
+        
+        // Manual start task test
+        function manualStartTask() {
+            debugLog('Manual start task test...', 'info');
+            
+            if (typeof startTask === 'function') {
+                debugLog('Calling startTask function directly...', 'info');
+                try {
+                    startTask(999, 'Manual Test Task');
+                    debugLog('✅ startTask function called successfully', 'success');
+                } catch (error) {
+                    debugLog(`❌ startTask error: ${error.message}`, 'error');
+                }
+            } else {
+                debugLog('❌ startTask function not available', 'error');
+                
+                // Try alternative approach
+                debugLog('Trying alternative approach...', 'warning');
+                if (document.getElementById('taskModal')) {
+                    debugLog('Modal element found, opening manually...', 'info');
+                    document.getElementById('taskModal').style.display = 'block';
+                    document.getElementById('taskModalBody').innerHTML = `
+                        <div style="text-align: center; padding: 20px;">
+                            <h4>Manual Test Successful!</h4>
+                            <p>The modal can be opened manually, which means the issue might be with the event listeners or function calls.</p>
+                            <button onclick="document.getElementById('taskModal').style.display='none'" style="background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">Close</button>
+                        </div>
+                    `;
+                }
+            }
+        }
+        
+        // Check function status
+        function checkFunctionStatus() {
+            const statusDiv = document.getElementById('functionStatus');
+            let statusHTML = '<h3>Function Availability:</h3>';
+            
+            const criticalFunctions = [
+                'startTask',
+                'openModal',
+                'closeModal',
+                'showNotification',
+                'confirmStartRandomTask',
+                'displayAssignedTask'
+            ];
+            
+            criticalFunctions.forEach(funcName => {
+                const available = typeof window[funcName] === 'function';
+                const status = available ? '✅' : '❌';
+                const color = available ? '#4CAF50' : '#F44336';
+                statusHTML += `<div style="color: ${color}; margin: 5px 0;">${status} ${funcName}</div>`;
+            });
+            
+            statusDiv.innerHTML = statusHTML;
+        }
+        
+        // Override confirmStartRandomTask for testing
+        window.confirmStartRandomTask = function() {
+            debugLog('confirmStartRandomTask called!', 'success');
+            
+            const modalBody = document.getElementById('taskModalBody');
+            modalBody.innerHTML = `
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🔄</div>
+                    <h4>Assigning Your Task...</h4>
+                    <p>Finding the perfect environmental task for you...</p>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                const testTask = {
+                    id: 999,
+                    title: 'Debug Test Task',
+                    description: 'This is a test task to verify the system is working correctly.',
+                    category: 'test',
+                    icon: '🔧',
+                    points: 100,
+                    difficulty: 'easy',
+                    duration: '5 minutes',
+                    requirements: [
+                        'Verify the modal opens correctly',
+                        'Check that task details display properly',
+                        'Confirm the close button works',
+                        'Test the random assignment system'
+                    ]
+                };
+                
+                if (typeof displayAssignedTask === 'function') {
+                    displayAssignedTask(testTask);
+                    debugLog('✅ displayAssignedTask called successfully', 'success');
+                } else {
+                    debugLog('❌ displayAssignedTask function not available', 'error');
+                    modalBody.innerHTML = `
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="font-size: 3rem; margin-bottom: 15px;">🎉</div>
+                            <h4>Test Task Assigned!</h4>
+                            <p><strong>${testTask.title}</strong></p>
+                            <p>${testTask.description}</p>
+                            <p>Points: ${testTask.points} | Difficulty: ${testTask.difficulty}</p>
+                            <button onclick="closeModal('taskModal')" style="background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 15px;">Close</button>
+                        </div>
+                    `;
+                }
+            }, 2000);
+        };
+        
+        // Monitor all clicks for debugging
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('[data-action="start"]')) {
+                const button = e.target.closest('[data-action="start"]');
+                const taskId = button.getAttribute('data-task-id');
+                const taskTitle = button.getAttribute('data-task-title');
+                debugLog(`🖱️ Start Task button clicked: ID=${taskId}, Title="${taskTitle}"`, 'info');
+            }
+        });
+        
+        // Initialize debug system
+        document.addEventListener('DOMContentLoaded', function() {
+            debugLog('🚀 Debug system loaded', 'success');
+            debugLog('DOM Content Loaded event fired', 'info');
+            
+            setTimeout(() => {
+                checkFunctionStatus();
+                testJavaScriptLoading();
+            }, 1000);
+        });
+        
+        // Additional debugging
+        window.addEventListener('load', function() {
+            debugLog('🌐 Window load event fired', 'info');
+        });
+        
+        // Catch any errors
+        window.addEventListener('error', function(e) {
+            debugLog(`💥 JavaScript Error: ${e.message} at ${e.filename}:${e.lineno}`, 'error');
+        });
+    </script>
+</body>
+</html>

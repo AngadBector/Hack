@@ -886,6 +886,43 @@ body.water-theme .solution-impact {
     font-size: 0.9rem;
 }
 
+/* Water theme dashboard border overrides */
+body.water-theme .dashboard-container {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme .aqi-indicator {
+    border-color: rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .level-item {
+    border-color: rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .aqi-alert {
+    border-color: rgba(33, 150, 243, 0.8);
+}
+
+body.water-theme .water-quality-container {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme .causes-section {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme .solutions-section {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme .actions-section {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme .guideline-content li {
+    border-bottom-color: rgba(33, 150, 243, 0.2);
+}
+
 .guideline-content li:last-child {
     border-bottom: none;
 }

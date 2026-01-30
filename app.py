@@ -63,6 +63,102 @@ def show_ad():
     """Force show advertisement demo"""
     return send_from_directory('.', 'force-show-ad.html')
 
+@app.route('/test-working-rewards')
+def test_working_rewards():
+    """Test working rewards system"""
+    return send_from_directory('.', 'test-working-rewards.html')
+
+@app.route('/working-task-system')
+def working_task_system():
+    """Working task system implementation"""
+    return send_from_directory('.', 'working-task-system.html')
+
+@app.route('/step-by-step-debug')
+def step_by_step_debug():
+    """Step by step debug"""
+    return send_from_directory('.', 'step-by-step-debug.html')
+
+@app.route('/initialization-test')
+def initialization_test():
+    """Test initialization of rewards.js"""
+    return send_from_directory('.', 'initialization-test.html')
+
+@app.route('/simple-button-test')
+def simple_button_test():
+    """Simple button test"""
+    return send_from_directory('.', 'simple-button-test.html')
+
+@app.route('/direct-click-test')
+def direct_click_test():
+    """Direct click test for debugging"""
+    return send_from_directory('.', 'direct-click-test.html')
+
+@app.route('/test-full-simulation')
+def test_full_simulation():
+    """Test full rewards page simulation"""
+    return send_from_directory('.', 'test-full-rewards-simulation.html')
+
+@app.route('/test-syntax-fix')
+def test_syntax_fix():
+    """Test the syntax fix"""
+    return send_from_directory('.', 'test-syntax-fix.html')
+
+@app.route('/test-rewards-js')
+def test_rewards_js():
+    """Test rewards.js in isolation"""
+    return send_from_directory('.', 'test-rewards-js-only.html')
+
+@app.route('/minimal-test')
+def minimal_test():
+    """Minimal test page for debugging"""
+    return send_from_directory('.', 'minimal-task-test.html')
+
+@app.route('/debug-start-task')
+def debug_start_task():
+    """Debug page for start task button issues"""
+    return send_from_directory('.', 'debug-start-task-button.html')
+
+@app.route('/test-login')
+def test_login():
+    """Quick login for testing purposes"""
+    # Create or get test user
+    conn = get_db_connection()
+    
+    # Check if test user exists
+    test_user = conn.execute('SELECT id FROM users WHERE email = ?', ('test@innovengers.com',)).fetchone()
+    
+    if not test_user:
+        # Create test user
+        conn.execute('''
+            INSERT INTO users (name, email, password_hash, city, points, created_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ''', ('Test User', 'test@innovengers.com', 'test_hash', 'Test City', 0, datetime.now()))
+        conn.commit()
+        
+        test_user = conn.execute('SELECT id FROM users WHERE email = ?', ('test@innovengers.com',)).fetchone()
+    
+    # Log in the test user
+    session['user_id'] = test_user['id']
+    session['user_name'] = 'Test User'
+    session['user_email'] = 'test@innovengers.com'
+    
+    conn.close()
+    
+    flash('Logged in as Test User for testing purposes', 'success')
+    return redirect(url_for('rewards'))
+
+@app.route('/test-logout')
+def test_logout():
+    """Quick logout for testing"""
+    session.clear()
+    flash('Logged out successfully', 'success')
+    return redirect(url_for('home'))
+
+@app.route('/test-task-system')
+def test_task_system():
+    """Test page for task system debugging"""
+    return send_from_directory('.', 'test-task-system-fixed.html')
+
 @app.route('/first-visit')
 def first_visit():
     """Test first visit experience"""
@@ -1317,6 +1413,15 @@ def api_wqi(source):
         'timestamp': datetime.now().isoformat()
     })
 
+# API Routes for session management
+@app.route('/api/check-session', methods=['GET'])
+def check_session():
+    """Check if user is logged in"""
+    return jsonify({
+        'logged_in': 'user_id' in session,
+        'user_id': session.get('user_id')
+    })
+
 # Task Management API Routes
 @app.route('/start-task', methods=['POST'])
 def start_task():
@@ -1324,23 +1429,358 @@ def start_task():
         return jsonify({'success': False, 'message': 'Please login to start tasks'})
     
     try:
+        import random
+        
         data = request.get_json()
-        task_id = data.get('task_id')
-        task_title = data.get('task_title')
         user_id = session['user_id']
         
-        if not task_id:
-            return jsonify({'success': False, 'message': 'Invalid task ID'})
+        # Define all available tasks for random assignment
+        all_tasks = [
+            # Air pollution tasks
+            {
+                'id': 1,
+                'title': 'Install Air Purifying Plants Indoors',
+                'description': 'Set up 10+ air-purifying plants in your home or office to naturally filter indoor air quality.',
+                'category': 'air',
+                'icon': '🪴',
+                'points': 120,
+                'difficulty': 'easy',
+                'duration': '2-3 hours',
+                'requirements': [
+                    'Research best air-purifying plants',
+                    'Purchase plants and suitable pots',
+                    'Install in strategic locations',
+                    'Submit before/after photos'
+                ]
+            },
+            {
+                'id': 2,
+                'title': 'Conduct Vehicle Emission Awareness Campaign',
+                'description': 'Educate 20+ people about vehicle emissions and promote eco-friendly transportation alternatives.',
+                'category': 'air',
+                'icon': '🚗',
+                'points': 180,
+                'difficulty': 'hard',
+                'duration': '1 week',
+                'requirements': [
+                    'Create awareness materials',
+                    'Organize community presentation',
+                    'Distribute eco-transport information',
+                    'Document participant feedback'
+                ]
+            },
+            {
+                'id': 3,
+                'title': 'Monitor Industrial Air Pollution',
+                'description': 'Document and report air pollution from nearby industrial areas using air quality monitoring tools.',
+                'category': 'air',
+                'icon': '🏭',
+                'points': 160,
+                'difficulty': 'medium',
+                'duration': '5 days',
+                'requirements': [
+                    'Identify industrial pollution sources',
+                    'Use air quality monitoring app',
+                    'Record pollution levels daily',
+                    'Submit detailed pollution report'
+                ]
+            },
+            {
+                'id': 4,
+                'title': 'Organize Anti-Smoking Drive',
+                'description': 'Launch a community campaign against smoking to reduce air pollution and promote public health.',
+                'category': 'air',
+                'icon': '🚭',
+                'points': 200,
+                'difficulty': 'hard',
+                'duration': '2 weeks',
+                'requirements': [
+                    'Design anti-smoking posters',
+                    'Organize awareness sessions',
+                    'Distribute health information',
+                    'Create smoke-free zones'
+                ]
+            },
+            {
+                'id': 5,
+                'title': 'Conduct Air Quality Survey',
+                'description': 'Monitor and document air quality in 5 different locations in your city for a week.',
+                'category': 'air',
+                'icon': '📊',
+                'points': 130,
+                'difficulty': 'medium',
+                'duration': '1 week',
+                'requirements': [
+                    'Use AQI monitoring app',
+                    'Visit 5 different locations',
+                    'Record daily readings',
+                    'Submit detailed report'
+                ]
+            },
+            # Water pollution tasks
+            {
+                'id': 6,
+                'title': 'Install Home Water Filtration System',
+                'description': 'Set up a water filtration system at home and educate neighbors about water purification methods.',
+                'category': 'water',
+                'icon': '💧',
+                'points': 150,
+                'difficulty': 'medium',
+                'duration': '4-5 hours',
+                'requirements': [
+                    'Research water filtration options',
+                    'Install filtration system',
+                    'Test water quality before/after',
+                    'Share knowledge with 5+ neighbors'
+                ]
+            },
+            {
+                'id': 7,
+                'title': 'Organize Beach/River Cleanup',
+                'description': 'Lead a cleanup drive at a local water body. Collect and properly dispose of waste.',
+                'category': 'water',
+                'icon': '🏖️',
+                'points': 120,
+                'difficulty': 'medium',
+                'duration': '2-3 hours',
+                'requirements': [
+                    'Gather 5+ volunteers',
+                    'Bring cleanup supplies',
+                    'Document waste collected',
+                    'Submit impact photos'
+                ]
+            },
+            {
+                'id': 8,
+                'title': 'Create Greywater Recycling System',
+                'description': 'Build a system to recycle household greywater for garden irrigation and reduce water waste.',
+                'category': 'water',
+                'icon': '♻️',
+                'points': 220,
+                'difficulty': 'hard',
+                'duration': '2-3 days',
+                'requirements': [
+                    'Design greywater collection system',
+                    'Install pipes and storage tanks',
+                    'Test system functionality',
+                    'Calculate water savings'
+                ]
+            },
+            {
+                'id': 9,
+                'title': 'Install Rainwater Harvesting System',
+                'description': 'Set up a basic rainwater collection system at home or community building.',
+                'category': 'water',
+                'icon': '🌧️',
+                'points': 200,
+                'difficulty': 'hard',
+                'duration': '1-2 days',
+                'requirements': [
+                    'Design collection system',
+                    'Install gutters and storage',
+                    'Test system functionality',
+                    'Submit installation photos'
+                ]
+            },
+            {
+                'id': 10,
+                'title': 'Water Quality Testing Initiative',
+                'description': 'Test and document water quality in 5 different water sources in your area for a week.',
+                'category': 'water',
+                'icon': '🧪',
+                'points': 130,
+                'difficulty': 'medium',
+                'duration': '1 week',
+                'requirements': [
+                    'Use water testing kit or app',
+                    'Visit 5 different water sources',
+                    'Record daily WQI readings',
+                    'Submit detailed water quality report'
+                ]
+            },
+            # Common tasks
+            {
+                'id': 11,
+                'title': 'Create Environmental Awareness Video',
+                'description': 'Make a 3-minute video about environmental issues in your area and share on social media.',
+                'category': 'community',
+                'icon': '🎥',
+                'points': 100,
+                'difficulty': 'easy',
+                'duration': '2-3 hours',
+                'requirements': [
+                    'Create engaging content',
+                    'Include environmental facts',
+                    'Share on 2+ platforms',
+                    'Submit link and analytics'
+                ]
+            },
+            {
+                'id': 12,
+                'title': 'Start Community Composting Initiative',
+                'description': 'Set up a composting system and teach 10 neighbors how to compost organic waste.',
+                'category': 'waste',
+                'icon': '🗂️',
+                'points': 110,
+                'difficulty': 'medium',
+                'duration': '2-3 hours',
+                'requirements': [
+                    'Set up composting bin',
+                    'Create instruction guide',
+                    'Train 10 neighbors',
+                    'Submit training photos'
+                ]
+            },
+            {
+                'id': 13,
+                'title': 'Plastic-Free Week Challenge',
+                'description': 'Live plastic-free for one week and document alternatives used.',
+                'category': 'waste',
+                'icon': '🚫',
+                'points': 90,
+                'difficulty': 'easy',
+                'duration': '1 week',
+                'requirements': [
+                    'Avoid single-use plastics',
+                    'Find eco-friendly alternatives',
+                    'Track daily progress',
+                    'Submit weekly report'
+                ]
+            },
+            {
+                'id': 14,
+                'title': 'Energy Audit & Optimization',
+                'description': 'Conduct energy audit of your home and implement 5 energy-saving measures.',
+                'category': 'community',
+                'icon': '⚡',
+                'points': 160,
+                'difficulty': 'medium',
+                'duration': '3-4 hours',
+                'requirements': [
+                    'Audit current energy usage',
+                    'Identify improvement areas',
+                    'Implement 5 changes',
+                    'Submit before/after data'
+                ]
+            },
+            # Additional random tasks for variety
+            {
+                'id': 15,
+                'title': 'Urban Tree Planting Initiative',
+                'description': 'Plant 5 trees in your neighborhood and organize a community tree care program.',
+                'category': 'air',
+                'icon': '🌳',
+                'points': 140,
+                'difficulty': 'medium',
+                'duration': '1 day',
+                'requirements': [
+                    'Get permission from local authorities',
+                    'Purchase appropriate tree saplings',
+                    'Plant trees with proper spacing',
+                    'Create maintenance schedule'
+                ]
+            },
+            {
+                'id': 16,
+                'title': 'Solar Panel Installation Advocacy',
+                'description': 'Research and promote solar panel installation in your community.',
+                'category': 'community',
+                'icon': '☀️',
+                'points': 180,
+                'difficulty': 'hard',
+                'duration': '1 week',
+                'requirements': [
+                    'Research solar panel benefits',
+                    'Create presentation materials',
+                    'Contact 10+ households',
+                    'Submit advocacy report'
+                ]
+            },
+            {
+                'id': 17,
+                'title': 'Organic Waste Reduction Program',
+                'description': 'Implement a food waste reduction program in your household and neighborhood.',
+                'category': 'waste',
+                'icon': '🥬',
+                'points': 125,
+                'difficulty': 'medium',
+                'duration': '2 weeks',
+                'requirements': [
+                    'Track current food waste',
+                    'Implement reduction strategies',
+                    'Teach neighbors waste reduction',
+                    'Document waste reduction results'
+                ]
+            },
+            {
+                'id': 18,
+                'title': 'Green Transportation Challenge',
+                'description': 'Use only eco-friendly transportation (walking, cycling, public transport) for one week.',
+                'category': 'air',
+                'icon': '🚲',
+                'points': 95,
+                'difficulty': 'easy',
+                'duration': '1 week',
+                'requirements': [
+                    'Plan eco-friendly routes',
+                    'Track daily transportation',
+                    'Calculate carbon savings',
+                    'Submit weekly log'
+                ]
+            },
+            {
+                'id': 19,
+                'title': 'Community Garden Establishment',
+                'description': 'Start a community garden to promote local food production and reduce carbon footprint.',
+                'category': 'community',
+                'icon': '🌱',
+                'points': 250,
+                'difficulty': 'hard',
+                'duration': '1 month',
+                'requirements': [
+                    'Find suitable location',
+                    'Gather community volunteers',
+                    'Set up garden infrastructure',
+                    'Plant initial crops'
+                ]
+            },
+            {
+                'id': 20,
+                'title': 'Eco-Friendly Home Cleaning Products',
+                'description': 'Replace all chemical cleaning products with homemade eco-friendly alternatives.',
+                'category': 'water',
+                'icon': '🧽',
+                'points': 85,
+                'difficulty': 'easy',
+                'duration': '1 day',
+                'requirements': [
+                    'Research eco-friendly recipes',
+                    'Make natural cleaning products',
+                    'Test effectiveness',
+                    'Share recipes with neighbors'
+                ]
+            }
+        ]
         
         conn = get_db_connection()
         
-        # Check if user already has this task
-        existing_task = conn.execute('''
-            SELECT id FROM user_tasks WHERE user_id = ? AND task_id = ?
-        ''', (user_id, task_id)).fetchone()
+        # Get user's already assigned tasks to avoid duplicates
+        user_tasks = conn.execute('''
+            SELECT task_id FROM user_tasks WHERE user_id = ?
+        ''', (user_id,)).fetchall()
         
-        if existing_task:
-            return jsonify({'success': False, 'message': 'Task already started'})
+        assigned_task_ids = [task['task_id'] for task in user_tasks]
+        
+        # Filter out already assigned tasks
+        available_tasks = [task for task in all_tasks if task['id'] not in assigned_task_ids]
+        
+        if not available_tasks:
+            return jsonify({'success': False, 'message': 'No more tasks available. You have completed all tasks!'})
+        
+        # Randomly select a task
+        selected_task = random.choice(available_tasks)
+        task_id = selected_task['id']
+        task_title = selected_task['title']
         
         # Add task to user_tasks
         conn.execute('''
@@ -1350,11 +1790,15 @@ def start_task():
         conn.commit()
         conn.close()
         
-        return jsonify({'success': True, 'message': f'Task "{task_title}" started successfully'})
+        return jsonify({
+            'success': True, 
+            'message': f'Task "{task_title}" assigned successfully!',
+            'task': selected_task
+        })
         
     except Exception as e:
         print(f"Start task error: {e}")
-        return jsonify({'success': False, 'message': 'Failed to start task'})
+        return jsonify({'success': False, 'message': 'Failed to assign task'})
 
 @app.route('/join-water-conservation', methods=['POST'])
 def join_water_conservation():

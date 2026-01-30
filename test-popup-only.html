@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOVENGERS | Environmental Awareness</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .demo-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .demo-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .status-box {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            font-family: monospace;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .success { color: #4caf50; }
+        .error { color: #f44336; }
+        .info { color: #2196f3; }
+        
+        body.water-theme {
+            background: linear-gradient(135deg, #006064, #0097a7);
+        }
+    </style>
+</head>
+<body class="air-theme" data-page="home">
+    <div class="demo-container">
+        <h1><i class="fas fa-leaf"></i> Eco Popup Demo</h1>
+        <p>Testing the initial advertisement popup functionality</p>
+        
+        <div>
+            <button class="demo-btn" onclick="showPopup()">
+                <i class="fas fa-play"></i> Show Eco Popup
+            </button>
+            <button class="demo-btn" onclick="reloadPage()">
+                <i class="fas fa-sync"></i> Reload Page
+            </button>
+            <button class="demo-btn" onclick="switchTheme()">
+                <i class="fas fa-palette"></i> Switch Theme
+            </button>
+        </div>
+        
+        <div class="status-box" id="statusBox">
+            <div class="success">✅ Eco Popup Demo Ready</div>
+            <div>- Click "Show Eco Popup" to display the popup</div>
+            <div>- Test the close button (X) in the top-right corner</div>
+            <div>- Try the countdown timer (5 seconds)</div>
+            <div>- Test "Close" and "Learn More" buttons</div>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin-top: 20px;">
+            <h3>Expected Behavior:</h3>
+            <ul style="text-align: left;">
+                <li>✅ Popup appears with smooth animation</li>
+                <li>✅ Close button (X) works immediately</li>
+                <li>✅ Countdown timer counts down from 5</li>
+                <li>✅ Auto-closes after 5 seconds</li>
+                <li>✅ "Close" button works</li>
+                <li>✅ "Learn More" button works</li>
+                <li>✅ Click outside popup to close</li>
+                <li>✅ Press Escape key to close</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Only load eco-popup JavaScript -->
+    <script src="static/js/eco-popup.js"></script>
+    
+    <script>
+        let currentTheme = 'air';
+        
+        function showPopup() {
+            logStatus('🚀 Showing eco popup...', 'info');
+            
+            // Remove existing popup if present
+            const existing = document.getElementById('ecoPopupOverlay');
+            if (existing) {
+                existing.remove();
+                logStatus('🗑️ Removed existing popup', 'info');
+            }
+            
+            // Reset instance
+            window.ecoPopupInstance = null;
+            
+            // Create new popup
+            try {
+                const popup = new EcoPopup();
+                logStatus('✅ Eco popup created successfully', 'success');
+            } catch (error) {
+                logStatus('❌ Error: ' + error.message, 'error');
+            }
+        }
+        
+        function reloadPage() {
+            logStatus('🔄 Reloading page...', 'info');
+            location.reload();
+        }
+        
+        function switchTheme() {
+            const body = document.body;
+            
+            if (currentTheme === 'air') {
+                body.classList.remove('air-theme');
+                body.classList.add('water-theme');
+                currentTheme = 'water';
+                logStatus('💧 Switched to Water theme', 'success');
+                
+                // Dispatch theme change event
+                document.dispatchEvent(new CustomEvent('themeChanged', { 
+                    detail: { theme: 'water' } 
+                }));
+            } else {
+                body.classList.remove('water-theme');
+                body.classList.add('air-theme');
+                currentTheme = 'air';
+                logStatus('🌿 Switched to Air theme', 'success');
+                
+                // Dispatch theme change event
+                document.dispatchEvent(new CustomEvent('themeChanged', { 
+                    detail: { theme: 'air' } 
+                }));
+            }
+        }
+        
+        function logStatus(message, type = 'info') {
+            const statusBox = document.getElementById('statusBox');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'success' ? 'success' : type === 'error' ? 'error' : 'info';
+            statusBox.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+            statusBox.scrollTop = statusBox.scrollHeight;
+        }
+        
+        // Monitor popup events
+        document.addEventListener('click', (e) => {
+            if (e.target && e.target.id === 'ecoPopupClose') {
+                logStatus('🗙 Close button (X) clicked', 'success');
+            }
+            if (e.target && e.target.id === 'closeNowBtn') {
+                logStatus('🗙 "Close" button clicked', 'success');
+            }
+            if (e.target && e.target.id === 'learnMoreBtn') {
+                logStatus('📖 "Learn More" button clicked', 'success');
+            }
+            if (e.target && e.target.classList.contains('eco-popup-overlay')) {
+                logStatus('🖱️ Clicked outside popup', 'info');
+            }
+        });
+        
+        // Monitor escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const popup = document.getElementById('ecoPopupOverlay');
+                if (popup) {
+                    logStatus('⌨️ Escape key pressed', 'info');
+                }
+            }
+        });
+        
+        // Monitor theme changes
+        document.addEventListener('themeChanged', (event) => {
+            logStatus(`🎨 Theme changed to: ${event.detail.theme}`, 'success');
+        });
+        
+        // Auto-show popup on page load
+        window.addEventListener('load', () => {
+            logStatus('🚀 Page loaded', 'success');
+            setTimeout(() => {
+                logStatus('🎯 Auto-showing popup in 2 seconds...', 'info');
+                setTimeout(showPopup, 2000);
+            }, 1000);
+        });
+        
+        logStatus('✅ Demo initialized', 'success');
+    </script>
+</body>
+</html>

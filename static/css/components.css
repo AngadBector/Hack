@@ -98,8 +98,96 @@
 
 /* Water theme form file hover */
 body.water-theme .form-file:hover {
-    border-color: var(--theme-primary);
-    background: rgba(var(--theme-primary), 0.1);
+    border-color: var(--light-blue);
+    background: rgba(33, 150, 243, 0.1);
+}
+
+/* Water theme component border overrides */
+body.water-theme .form-input,
+body.water-theme .form-select,
+body.water-theme .form-textarea {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme .form-input:focus,
+body.water-theme .form-select:focus,
+body.water-theme .form-textarea:focus {
+    border-color: var(--light-blue);
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .form-file {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme .card,
+body.water-theme .glass-card {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme .card-icon {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme .status-excellent {
+    border-color: var(--excellent);
+}
+
+body.water-theme .status-good {
+    border-color: var(--good);
+}
+
+body.water-theme .status-moderate {
+    border-color: var(--moderate);
+}
+
+body.water-theme .status-unhealthy {
+    border-color: var(--unhealthy);
+}
+
+body.water-theme .status-hazardous {
+    border-color: var(--hazardous);
+}
+
+body.water-theme .chart-container {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme .table-container {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme .table th,
+body.water-theme .table td {
+    border-bottom-color: rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .badge {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme .badge-primary {
+    border-color: var(--light-blue);
+}
+
+body.water-theme .badge-blue {
+    border-color: var(--primary-blue);
+}
+
+body.water-theme .alert-success {
+    border-color: var(--excellent);
+}
+
+body.water-theme .alert-warning {
+    border-color: var(--moderate);
+}
+
+body.water-theme .alert-error {
+    border-color: var(--hazardous);
+}
+
+body.water-theme .alert-info {
+    border-color: var(--light-blue);
 }
 
 .form-error {

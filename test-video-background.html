@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Background Test - INNOVENGERS</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Video Background Styles */
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -4;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .bg-video.active {
+            opacity: 1; /* Full opacity - no transparency */
+        }
+
+        /* Video Overlay - NO COLOR TINT */
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: transparent; /* No color overlay */
+        }
+
+        body.water-theme .video-overlay {
+            background: transparent; /* No color overlay */
+        }
+
+        /* Control Panel */
+        .controls {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .controls button {
+            margin: 5px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .controls .air-btn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .controls .water-btn {
+            background: #2196F3;
+            color: white;
+        }
+
+        .controls .debug-btn {
+            background: #FF9800;
+            color: white;
+        }
+
+        /* Debug Info */
+        .debug-info {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            font-family: monospace;
+            font-size: 12px;
+            max-width: 400px;
+        }
+
+        /* Content */
+        .content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: white;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .content p {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Videos -->
+    <video id="airVideo" muted loop playsinline preload="auto" class="bg-video active">
+        <source src="static/videos/air.mp4" type="video/mp4">
+    </video>
+    <video id="waterVideo" muted loop playsinline preload="auto" class="bg-video">
+        <source src="static/videos/water.mp4" type="video/mp4">
+    </video>
+    
+    <!-- Video Overlay -->
+    <div class="video-overlay"></div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <h3>Video Background Test</h3>
+        <button class="air-btn" onclick="switchToAir()">🌿 Air Theme</button>
+        <button class="water-btn" onclick="switchToWater()">💧 Water Theme</button>
+        <button class="debug-btn" onclick="debugVideos()">🔍 Debug Videos</button>
+        <button class="debug-btn" onclick="forceShowVideos()">👁️ Force Show Videos</button>
+    </div>
+
+    <!-- Debug Info -->
+    <div class="debug-info" id="debugInfo">
+        <strong>Debug Info:</strong><br>
+        Loading...
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <div>
+            <h1>INNOVENGERS</h1>
+            <p>Video Background Test</p>
+            <p id="currentTheme">Current Theme: Air</p>
+        </div>
+    </div>
+
+    <script>
+        const airVideo = document.getElementById('airVideo');
+        const waterVideo = document.getElementById('waterVideo');
+        const debugInfo = document.getElementById('debugInfo');
+        const currentTheme = document.getElementById('currentTheme');
+
+        function updateDebugInfo() {
+            const info = `
+                <strong>Debug Info:</strong><br>
+                Air Video:<br>
+                - Ready State: ${airVideo.readyState}<br>
+                - Network State: ${airVideo.networkState}<br>
+                - Current Time: ${airVideo.currentTime.toFixed(2)}s<br>
+                - Duration: ${airVideo.duration || 'Unknown'}<br>
+                - Paused: ${airVideo.paused}<br>
+                - Opacity: ${getComputedStyle(airVideo).opacity}<br>
+                - Z-Index: ${getComputedStyle(airVideo).zIndex}<br>
+                - Display: ${getComputedStyle(airVideo).display}<br>
+                <br>
+                Water Video:<br>
+                - Ready State: ${waterVideo.readyState}<br>
+                - Network State: ${waterVideo.networkState}<br>
+                - Current Time: ${waterVideo.currentTime.toFixed(2)}s<br>
+                - Duration: ${waterVideo.duration || 'Unknown'}<br>
+                - Paused: ${waterVideo.paused}<br>
+                - Opacity: ${getComputedStyle(waterVideo).opacity}<br>
+                - Z-Index: ${getComputedStyle(waterVideo).zIndex}<br>
+                - Display: ${getComputedStyle(waterVideo).display}<br>
+            `;
+            debugInfo.innerHTML = info;
+        }
+
+        function switchToAir() {
+            console.log('🌿 Switching to Air theme');
+            document.body.classList.remove('water-theme');
+            
+            airVideo.classList.add('active');
+            waterVideo.classList.remove('active');
+            
+            waterVideo.pause();
+            airVideo.currentTime = 0;
+            airVideo.play().then(() => {
+                console.log('✅ Air video playing');
+            }).catch(error => {
+                console.error('❌ Air video play failed:', error);
+            });
+            
+            currentTheme.textContent = 'Current Theme: Air';
+        }
+
+        function switchToWater() {
+            console.log('💧 Switching to Water theme');
+            document.body.classList.add('water-theme');
+            
+            waterVideo.classList.add('active');
+            airVideo.classList.remove('active');
+            
+            airVideo.pause();
+            waterVideo.currentTime = 0;
+            waterVideo.play().then(() => {
+                console.log('✅ Water video playing');
+            }).catch(error => {
+                console.error('❌ Water video play failed:', error);
+            });
+            
+            currentTheme.textContent = 'Current Theme: Water';
+        }
+
+        function debugVideos() {
+            console.log('🔍 Debug Videos');
+            console.log('Air video element:', airVideo);
+            console.log('Water video element:', waterVideo);
+            console.log('Air video source:', airVideo.querySelector('source')?.src);
+            console.log('Water video source:', waterVideo.querySelector('source')?.src);
+            
+            // Test video URLs
+            fetch('static/videos/air.mp4', { method: 'HEAD' })
+                .then(response => {
+                    console.log('Air video URL test:', response.status, response.statusText);
+                })
+                .catch(error => {
+                    console.error('Air video URL error:', error);
+                });
+                
+            fetch('static/videos/water.mp4', { method: 'HEAD' })
+                .then(response => {
+                    console.log('Water video URL test:', response.status, response.statusText);
+                })
+                .catch(error => {
+                    console.error('Water video URL error:', error);
+                });
+        }
+
+        function forceShowVideos() {
+            console.log('👁️ Force showing videos');
+            airVideo.style.opacity = '1'; // Full opacity
+            airVideo.style.zIndex = '1';
+            airVideo.style.display = 'block';
+            
+            waterVideo.style.opacity = '1'; // Full opacity
+            waterVideo.style.zIndex = '0';
+            waterVideo.style.display = 'block';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎬 Initializing video test');
+            
+            // Load videos
+            airVideo.load();
+            waterVideo.load();
+            
+            // Add event listeners
+            airVideo.addEventListener('loadeddata', () => {
+                console.log('✅ Air video loaded');
+                updateDebugInfo();
+            });
+            
+            waterVideo.addEventListener('loadeddata', () => {
+                console.log('✅ Water video loaded');
+                updateDebugInfo();
+            });
+            
+            airVideo.addEventListener('error', (e) => {
+                console.error('❌ Air video error:', e);
+                updateDebugInfo();
+            });
+            
+            waterVideo.addEventListener('error', (e) => {
+                console.error('❌ Water video error:', e);
+                updateDebugInfo();
+            });
+            
+            // Update debug info every second
+            setInterval(updateDebugInfo, 1000);
+            
+            // Initial debug update
+            setTimeout(updateDebugInfo, 500);
+        });
+    </script>
+</body>
+</html>

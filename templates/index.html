@@ -186,99 +186,102 @@
     <div class="container">
         <h2 class="section-title">Latest Environmental Updates</h2>
         
-        <div class="featured-grid">
-            <!-- Air Quality Card -->
-            <div class="featured-card air-card air-theme">
-                <div class="card-header">
-                    <div class="card-icon">🌬️</div>
-                    <h3>Air Quality Alert</h3>
-                </div>
-                <div class="card-content">
-                    <p>Delhi AQI reaches hazardous levels. Immediate action needed to protect public health.</p>
-                    <div class="card-stats">
-                        <span class="stat">AQI: {{ env_data.current_aqi }}</span>
-                        <span class="status {{ env_data.aqi_status.lower() }}">{{ env_data.aqi_status }}</span>
+        <!-- Content Box Container -->
+        <div class="featured-content-box">
+            <div class="featured-grid">
+                <!-- Air Quality Card -->
+                <div class="featured-card air-card air-theme">
+                    <div class="card-header">
+                        <div class="card-icon">🌬️</div>
+                        <h3>Air Quality Alert</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Delhi AQI reaches hazardous levels. Immediate action needed to protect public health.</p>
+                        <div class="card-stats">
+                            <span class="stat">AQI: {{ env_data.current_aqi }}</span>
+                            <span class="status {{ env_data.aqi_status.lower() }}">{{ env_data.aqi_status }}</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="{{ url_for('air_pollution') }}" class="btn btn-outline">View Details</a>
+                        <a href="{{ url_for('public_input') }}" class="btn btn-primary">Report Issue</a>
                     </div>
                 </div>
-                <div class="card-actions">
-                    <a href="{{ url_for('air_pollution') }}" class="btn btn-outline">View Details</a>
-                    <a href="{{ url_for('public_input') }}" class="btn btn-primary">Report Issue</a>
-                </div>
-            </div>
-            
-            <!-- Water Quality Card -->
-            <div class="featured-card water-card water-theme">
-                <div class="card-header">
-                    <div class="card-icon">💧</div>
-                    <h3>Water Quality Status</h3>
-                </div>
-                <div class="card-content">
-                    <p>Ganga water quality shows improvement with ongoing conservation efforts and pollution control measures.</p>
-                    <div class="card-stats">
-                        <span class="stat">WQI: {{ env_data.current_wqi }}</span>
-                        <span class="status {{ env_data.wqi_status.lower() }}">{{ env_data.wqi_status }}</span>
+                
+                <!-- Water Quality Card -->
+                <div class="featured-card water-card water-theme">
+                    <div class="card-header">
+                        <div class="card-icon">💧</div>
+                        <h3>Water Quality Status</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Ganga water quality shows improvement with ongoing conservation efforts and pollution control measures.</p>
+                        <div class="card-stats">
+                            <span class="stat">WQI: {{ env_data.current_wqi }}</span>
+                            <span class="status {{ env_data.wqi_status.lower() }}">{{ env_data.wqi_status }}</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="{{ url_for('water_quality') }}" class="btn btn-outline">View Details</a>
+                        <a href="{{ url_for('public_input') }}" class="btn btn-primary">Report Issue</a>
                     </div>
                 </div>
-                <div class="card-actions">
-                    <a href="{{ url_for('water_quality') }}" class="btn btn-outline">View Details</a>
-                    <a href="{{ url_for('public_input') }}" class="btn btn-primary">Report Issue</a>
-                </div>
-            </div>
-            
-            <!-- Vehicle Emissions Card -->
-            <div class="featured-card emission-card air-theme">
-                <div class="card-header">
-                    <div class="card-icon">🚗</div>
-                    <h3>Vehicle Emissions Control</h3>
-                </div>
-                <div class="card-content">
-                    <p>New BS-VI emission standards reduce vehicular pollution by 30%. Join car-free initiatives.</p>
-                    <div class="card-stats">
-                        <span class="stat">30% Reduction</span>
-                        <span class="status good">Improving</span>
+                
+                <!-- Vehicle Emissions Card -->
+                <div class="featured-card emission-card air-theme">
+                    <div class="card-header">
+                        <div class="card-icon">🚗</div>
+                        <h3>Vehicle Emissions Control</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>New BS-VI emission standards reduce vehicular pollution by 30%. Join car-free initiatives.</p>
+                        <div class="card-stats">
+                            <span class="stat">30% Reduction</span>
+                            <span class="status good">Improving</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="{{ url_for('air_pollution') }}" class="btn btn-outline">View Details</a>
+                        <button class="btn btn-primary" data-action="joinEmissionControl">Join Initiative</button>
                     </div>
                 </div>
-                <div class="card-actions">
-                    <a href="{{ url_for('air_pollution') }}" class="btn btn-outline">View Details</a>
-                    <button class="btn btn-primary" data-action="joinEmissionControl">Join Initiative</button>
-                </div>
-            </div>
-            
-            <!-- Water Conservation Card -->
-            <div class="featured-card conservation-card water-theme">
-                <div class="card-header">
-                    <div class="card-icon">🌊</div>
-                    <h3>Water Conservation Drive</h3>
-                </div>
-                <div class="card-content">
-                    <p>Community rainwater harvesting project saves 50,000 liters daily. Join conservation efforts.</p>
-                    <div class="card-stats">
-                        <span class="stat">50K Liters Saved</span>
-                        <span class="status excellent">Success</span>
+                
+                <!-- Water Conservation Card -->
+                <div class="featured-card conservation-card water-theme">
+                    <div class="card-header">
+                        <div class="card-icon">🌊</div>
+                        <h3>Water Conservation Drive</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Community rainwater harvesting project saves 50,000 liters daily. Join conservation efforts.</p>
+                        <div class="card-stats">
+                            <span class="stat">50K Liters Saved</span>
+                            <span class="status excellent">Success</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="{{ url_for('water_quality') }}" class="btn btn-outline">View Details</a>
+                        <button class="btn btn-primary" data-action="joinWaterConservation">Join Drive</button>
                     </div>
                 </div>
-                <div class="card-actions">
-                    <a href="{{ url_for('water_quality') }}" class="btn btn-outline">View Details</a>
-                    <button class="btn btn-primary" data-action="joinWaterConservation">Join Drive</button>
-                </div>
-            </div>
-            
-            <!-- Success Story Card -->
-            <div class="featured-card success-card">
-                <div class="card-header">
-                    <div class="card-icon">🏆</div>
-                    <h3>Success Story</h3>
-                </div>
-                <div class="card-content">
-                    <p>Mumbai community plants 10,000 trees, reducing CO2 by 500 tons annually.</p>
-                    <div class="card-stats">
-                        <span class="stat">10,000 Trees</span>
-                        <span class="status excellent">Success</span>
+                
+                <!-- Success Story Card -->
+                <div class="featured-card success-card">
+                    <div class="card-header">
+                        <div class="card-icon">🏆</div>
+                        <h3>Success Story</h3>
                     </div>
-                </div>
-                <div class="card-actions">
-                    <a href="{{ url_for('news') }}" class="btn btn-outline">Read More</a>
-                    <button class="btn btn-primary" data-action="startSuccessStory">Start Task</button>
+                    <div class="card-content">
+                        <p>Mumbai community plants 10,000 trees, reducing CO2 by 500 tons annually.</p>
+                        <div class="card-stats">
+                            <span class="stat">10,000 Trees</span>
+                            <span class="status excellent">Success</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="{{ url_for('news') }}" class="btn btn-outline">Read More</a>
+                        <button class="btn btn-primary" data-action="startSuccessStory">Start Task</button>
+                    </div>
                 </div>
             </div>
         </div>

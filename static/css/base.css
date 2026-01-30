@@ -108,7 +108,53 @@ body {
     position: relative;
 }
 
-/* Enhanced Interactive Animated Background with Environmental Imagery */
+/* Background Videos - moved to higher z-index */
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2; /* Moved higher than overlay */
+    opacity: 0;
+    transition: opacity 1s ease;
+    pointer-events: none;
+}
+
+.bg-video.active {
+    opacity: 1; /* Full opacity - no transparency */
+}
+
+/* Video fallback - hide videos if they fail to load */
+.video-fallback .bg-video {
+    display: none;
+}
+
+/* Video overlays for theme coloring - REMOVED for clear videos */
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+    pointer-events: none;
+    transition: background 1s ease;
+    background: transparent; /* No color overlay - clear videos */
+}
+
+/* Air theme video overlay - NO COLOR TINT */
+body:not(.water-theme) .video-overlay {
+    background: transparent; /* Completely clear */
+}
+
+/* Water theme video overlay - NO COLOR TINT */
+body.water-theme .video-overlay {
+    background: transparent; /* Completely clear */
+}
+
+/* Fallback backgrounds - lowest z-index */
 body::before {
     content: '';
     position: fixed;
@@ -116,28 +162,35 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background: 
-        /* Environmental pattern overlay */
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="trees" patternUnits="userSpaceOnUse" width="40" height="40"><path d="M20,35 L15,25 L10,30 L5,20 L0,25 L5,35 Z M25,35 L30,25 L35,30 L40,20 L35,35 Z" fill="%23ffffff" opacity="0.03"/></pattern></defs><rect width="200" height="200" fill="url(%23trees)"/></svg>'),
-        /* Animated gradient layers */
-        radial-gradient(circle at 20% 80%, rgba(76, 175, 80, 0.4) 0%, transparent 60%),
-        radial-gradient(circle at 80% 20%, rgba(129, 199, 132, 0.3) 0%, transparent 60%),
-        radial-gradient(circle at 40% 40%, rgba(46, 125, 50, 0.2) 0%, transparent 50%),
-        radial-gradient(circle at 60% 70%, rgba(165, 214, 167, 0.15) 0%, transparent 40%),
-        /* Base gradient */
-        linear-gradient(135deg, 
-            rgba(27, 94, 32, 0.95) 0%,
-            rgba(46, 125, 50, 0.8) 20%,
-            rgba(76, 175, 80, 0.6) 40%,
-            rgba(129, 199, 132, 0.4) 60%,
-            rgba(165, 214, 167, 0.2) 80%,
-            rgba(200, 230, 201, 0.1) 100%
-        );
-    z-index: -4;
-    animation: backgroundShift 25s ease-in-out infinite;
+    background: linear-gradient(135deg, 
+        rgba(27, 94, 32, 0.6) 0%,
+        rgba(46, 125, 50, 0.4) 25%,
+        rgba(76, 175, 80, 0.3) 50%,
+        rgba(129, 199, 132, 0.2) 75%,
+        rgba(200, 230, 201, 0.1) 100%
+    );
+    z-index: -5;
+    opacity: 0.2; /* Very low opacity */
 }
 
-/* Enhanced Interactive Floating Particles Animation */
+/* Water theme fallback background */
+body.water-theme::before {
+    background: linear-gradient(135deg, 
+        rgba(0, 77, 92, 0.6) 0%,
+        rgba(0, 96, 100, 0.4) 25%,
+        rgba(2, 119, 189, 0.3) 50%,
+        rgba(2, 136, 209, 0.2) 75%,
+        rgba(100, 181, 246, 0.1) 100%
+    );
+    opacity: 0.2; /* Very low opacity */
+}
+
+/* Hide fallback gradients when videos are successfully loaded */
+body:not(.video-fallback)::before {
+    opacity: 0;
+}
+
+/* Simple Floating Particles - highest background z-index but still behind content */
 body::after {
     content: '';
     position: fixed;
@@ -146,113 +199,31 @@ body::after {
     width: 100%;
     height: 100%;
     background-image: 
-        /* Leaf particles */
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20,30 Q30,20 40,30 Q35,40 30,35 Q25,40 20,30" fill="%23ffffff" opacity="0.1"/></svg>'),
-        /* Tree silhouettes */
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,80 L45,60 Q40,50 45,40 Q50,35 55,40 Q60,50 55,60 L50,80" fill="%23ffffff" opacity="0.06"/></svg>'),
-        /* Environmental dots */
-        radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.12), transparent),
-        radial-gradient(3px 3px at 40px 70px, rgba(158, 255, 165, 0.15), transparent),
-        radial-gradient(1px 1px at 90px 40px, rgba(255, 255, 255, 0.1), transparent),
-        radial-gradient(2px 2px at 130px 80px, rgba(129, 199, 132, 0.12), transparent),
-        radial-gradient(1px 1px at 160px 30px, rgba(255, 255, 255, 0.08), transparent),
-        /* Wind effect lines */
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10,20 Q30,15 50,20 Q70,25 90,20" stroke="%23ffffff" stroke-width="0.5" fill="none" opacity="0.08"/><path d="M5,40 Q25,35 45,40 Q65,45 85,40" stroke="%23ffffff" stroke-width="0.5" fill="none" opacity="0.06"/></svg>');
+        radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.03), transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.03), transparent),
+        radial-gradient(1px 1px at 90px 40px, rgba(255, 255, 255, 0.03), transparent),
+        radial-gradient(2px 2px at 130px 80px, rgba(255, 255, 255, 0.03), transparent),
+        radial-gradient(1px 1px at 160px 30px, rgba(255, 255, 255, 0.03), transparent);
     background-repeat: repeat;
-    background-size: 250px 120px, 180px 100px, 200px 100px, 200px 100px, 200px 100px, 200px 100px, 200px 100px, 300px 150px;
-    z-index: -3;
-    animation: particleFloat 30s linear infinite;
-    opacity: 0.7;
+    background-size: 200px 100px;
+    z-index: -1; /* Highest background z-index */
+    animation: particleFloat 20s linear infinite;
+    opacity: 0.2; /* Very subtle particles */
 }
 
-/* Enhanced Background Animation Keyframes */
-@keyframes backgroundShift {
-    0%, 100% {
-        background: 
-            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="trees" patternUnits="userSpaceOnUse" width="40" height="40"><path d="M20,35 L15,25 L10,30 L5,20 L0,25 L5,35 Z M25,35 L30,25 L35,30 L40,20 L35,35 Z" fill="%23ffffff" opacity="0.03"/></pattern></defs><rect width="200" height="200" fill="url(%23trees)"/></svg>'),
-            radial-gradient(circle at 20% 80%, rgba(76, 175, 80, 0.4) 0%, transparent 60%),
-            radial-gradient(circle at 80% 20%, rgba(129, 199, 132, 0.3) 0%, transparent 60%),
-            radial-gradient(circle at 40% 40%, rgba(46, 125, 50, 0.2) 0%, transparent 50%),
-            radial-gradient(circle at 60% 70%, rgba(165, 214, 167, 0.15) 0%, transparent 40%),
-            linear-gradient(135deg, 
-                rgba(27, 94, 32, 0.95) 0%,
-                rgba(46, 125, 50, 0.8) 20%,
-                rgba(76, 175, 80, 0.6) 40%,
-                rgba(129, 199, 132, 0.4) 60%,
-                rgba(165, 214, 167, 0.2) 80%,
-                rgba(200, 230, 201, 0.1) 100%
-            );
-    }
-    25% {
-        background: 
-            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="trees" patternUnits="userSpaceOnUse" width="40" height="40"><path d="M20,35 L15,25 L10,30 L5,20 L0,25 L5,35 Z M25,35 L30,25 L35,30 L40,20 L35,35 Z" fill="%23ffffff" opacity="0.04"/></pattern></defs><rect width="200" height="200" fill="url(%23trees)"/></svg>'),
-            radial-gradient(circle at 70% 30%, rgba(76, 175, 80, 0.45) 0%, transparent 65%),
-            radial-gradient(circle at 30% 70%, rgba(129, 199, 132, 0.35) 0%, transparent 65%),
-            radial-gradient(circle at 60% 60%, rgba(46, 125, 50, 0.25) 0%, transparent 55%),
-            radial-gradient(circle at 20% 30%, rgba(165, 214, 167, 0.18) 0%, transparent 45%),
-            linear-gradient(225deg, 
-                rgba(46, 125, 50, 0.9) 0%,
-                rgba(76, 175, 80, 0.7) 20%,
-                rgba(129, 199, 132, 0.5) 40%,
-                rgba(165, 214, 167, 0.3) 60%,
-                rgba(200, 230, 201, 0.15) 80%,
-                rgba(27, 94, 32, 0.1) 100%
-            );
-    }
-    50% {
-        background: 
-            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="trees" patternUnits="userSpaceOnUse" width="40" height="40"><path d="M20,35 L15,25 L10,30 L5,20 L0,25 L5,35 Z M25,35 L30,25 L35,30 L40,20 L35,35 Z" fill="%23ffffff" opacity="0.05"/></pattern></defs><rect width="200" height="200" fill="url(%23trees)"/></svg>'),
-            radial-gradient(circle at 80% 20%, rgba(76, 175, 80, 0.5) 0%, transparent 70%),
-            radial-gradient(circle at 20% 80%, rgba(129, 199, 132, 0.4) 0%, transparent 70%),
-            radial-gradient(circle at 50% 30%, rgba(46, 125, 50, 0.3) 0%, transparent 60%),
-            radial-gradient(circle at 70% 80%, rgba(165, 214, 167, 0.2) 0%, transparent 50%),
-            linear-gradient(315deg, 
-                rgba(129, 199, 132, 0.85) 0%,
-                rgba(165, 214, 167, 0.65) 20%,
-                rgba(200, 230, 201, 0.45) 40%,
-                rgba(76, 175, 80, 0.25) 60%,
-                rgba(46, 125, 50, 0.15) 80%,
-                rgba(27, 94, 32, 0.05) 100%
-            );
-    }
-    75% {
-        background: 
-            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="trees" patternUnits="userSpaceOnUse" width="40" height="40"><path d="M20,35 L15,25 L10,30 L5,20 L0,25 L5,35 Z M25,35 L30,25 L35,30 L40,20 L35,35 Z" fill="%23ffffff" opacity="0.04"/></pattern></defs><rect width="200" height="200" fill="url(%23trees)"/></svg>'),
-            radial-gradient(circle at 30% 60%, rgba(76, 175, 80, 0.45) 0%, transparent 65%),
-            radial-gradient(circle at 70% 40%, rgba(129, 199, 132, 0.35) 0%, transparent 65%),
-            radial-gradient(circle at 40% 80%, rgba(46, 125, 50, 0.25) 0%, transparent 55%),
-            radial-gradient(circle at 80% 60%, rgba(165, 214, 167, 0.18) 0%, transparent 45%),
-            linear-gradient(45deg, 
-                rgba(165, 214, 167, 0.9) 0%,
-                rgba(129, 199, 132, 0.7) 20%,
-                rgba(76, 175, 80, 0.5) 40%,
-                rgba(46, 125, 50, 0.3) 60%,
-                rgba(27, 94, 32, 0.15) 80%,
-                rgba(200, 230, 201, 0.1) 100%
-            );
-    }
-}
-
+/* Simple Background Animation Keyframes */
 @keyframes particleFloat {
     0% {
-        transform: translateY(0px) translateX(0px) rotate(0deg);
-        opacity: 0.7;
-    }
-    25% {
-        transform: translateY(-25px) translateX(15px) rotate(90deg);
-        opacity: 0.9;
+        transform: translateY(0px) translateX(0px);
+        opacity: 0.5;
     }
     50% {
-        transform: translateY(-15px) translateX(-10px) rotate(180deg);
-        opacity: 0.8;
-    }
-    75% {
-        transform: translateY(-30px) translateX(20px) rotate(270deg);
-        opacity: 0.6;
+        transform: translateY(-10px) translateX(5px);
+        opacity: 0.7;
     }
     100% {
-        transform: translateY(0px) translateX(0px) rotate(360deg);
-        opacity: 0.7;
+        transform: translateY(0px) translateX(0px);
+        opacity: 0.5;
     }
 }
 
@@ -298,37 +269,6 @@ body.air-theme::before {
     transition: opacity 1s ease;
 }
 
-body.water-theme::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: 
-        /* Water wave patterns */
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="waves" patternUnits="userSpaceOnUse" width="60" height="20"><path d="M0,10 Q15,0 30,10 Q45,20 60,10" stroke="%23ffffff" stroke-width="1" fill="none" opacity="0.04"/></pattern></defs><rect width="200" height="200" fill="url(%23waves)"/></svg>'),
-        /* Droplet patterns */
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="%23ffffff" opacity="0.06"/><circle cx="75" cy="75" r="1.5" fill="%23ffffff" opacity="0.04"/><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.05"/></svg>'),
-        /* Animated gradient layers */
-        radial-gradient(circle at 30% 70%, rgba(33, 150, 243, 0.4) 0%, transparent 60%),
-        radial-gradient(circle at 70% 30%, rgba(100, 181, 246, 0.3) 0%, transparent 60%),
-        radial-gradient(circle at 50% 50%, rgba(2, 119, 189, 0.2) 0%, transparent 50%),
-        radial-gradient(circle at 20% 40%, rgba(129, 212, 250, 0.15) 0%, transparent 40%),
-        /* Base gradient */
-        linear-gradient(135deg, 
-            rgba(0, 77, 92, 0.95) 0%,
-            rgba(0, 96, 100, 0.8) 20%,
-            rgba(2, 119, 189, 0.6) 40%,
-            rgba(2, 136, 209, 0.4) 60%,
-            rgba(100, 181, 246, 0.2) 80%,
-            rgba(129, 212, 250, 0.1) 100%
-        );
-    z-index: -4;
-    animation: waterBackgroundShift 22s ease-in-out infinite;
-}
-
-/* Enhanced water theme particles */
 body.water-theme::after {
     content: '';
     position: fixed;
@@ -337,345 +277,35 @@ body.water-theme::after {
     width: 100%;
     height: 100%;
     background-image: 
-        /* Water droplets */
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M30,20 Q40,10 50,20 Q60,30 50,40 Q40,35 30,40 Q25,30 30,20" fill="%23ffffff" opacity="0.08"/></svg>'),
-        /* Fish silhouettes */
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20,50 Q30,45 40,50 Q35,55 30,52 Q25,55 20,50 M15,50 L10,48 L10,52 Z" fill="%23ffffff" opacity="0.05"/></svg>'),
-        /* Bubble effects */
-        radial-gradient(3px 3px at 25px 35px, rgba(255, 255, 255, 0.15), transparent),
-        radial-gradient(2px 2px at 45px 75px, rgba(129, 212, 250, 0.12), transparent),
-        radial-gradient(1px 1px at 95px 45px, rgba(255, 255, 255, 0.1), transparent),
-        radial-gradient(2px 2px at 135px 85px, rgba(100, 181, 246, 0.1), transparent),
-        radial-gradient(1px 1px at 165px 35px, rgba(255, 255, 255, 0.08), transparent),
-        /* Water current lines */
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M5,25 Q25,20 45,25 Q65,30 85,25" stroke="%23ffffff" stroke-width="0.5" fill="none" opacity="0.06"/><path d="M10,45 Q30,40 50,45 Q70,50 90,45" stroke="%23ffffff" stroke-width="0.5" fill="none" opacity="0.04"/></svg>');
+        radial-gradient(2px 2px at 25px 35px, rgba(255, 255, 255, 0.1), transparent),
+        radial-gradient(1px 1px at 45px 75px, rgba(255, 255, 255, 0.1), transparent),
+        radial-gradient(2px 2px at 95px 45px, rgba(255, 255, 255, 0.1), transparent),
+        radial-gradient(1px 1px at 135px 85px, rgba(255, 255, 255, 0.1), transparent),
+        radial-gradient(2px 2px at 165px 35px, rgba(255, 255, 255, 0.1), transparent);
     background-repeat: repeat;
-    background-size: 220px 110px, 160px 90px, 200px 100px, 200px 100px, 200px 100px, 200px 100px, 200px 100px, 280px 140px;
-    z-index: -3;
-    animation: waterParticleFloat 28s linear infinite;
-    opacity: 0.7;
+    background-size: 200px 100px;
+    z-index: -2;
+    animation: waterParticleFloat 18s linear infinite;
+    opacity: 0.5;
 }
 
-/* Enhanced Water Background Animation */
-@keyframes waterBackgroundShift {
-    0%, 100% {
-        background: 
-            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="waves" patternUnits="userSpaceOnUse" width="60" height="20"><path d="M0,10 Q15,0 30,10 Q45,20 60,10" stroke="%23ffffff" stroke-width="1" fill="none" opacity="0.04"/></pattern></defs><rect width="200" height="200" fill="url(%23waves)"/></svg>'),
-            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="%23ffffff" opacity="0.06"/><circle cx="75" cy="75" r="1.5" fill="%23ffffff" opacity="0.04"/><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.05"/></svg>'),
-            radial-gradient(circle at 30% 70%, rgba(33, 150, 243, 0.4) 0%, transparent 60%),
-            radial-gradient(circle at 70% 30%, rgba(100, 181, 246, 0.3) 0%, transparent 60%),
-            radial-gradient(circle at 50% 50%, rgba(2, 119, 189, 0.2) 0%, transparent 50%),
-            radial-gradient(circle at 20% 40%, rgba(129, 212, 250, 0.15) 0%, transparent 40%),
-            linear-gradient(135deg, 
-                rgba(0, 77, 92, 0.95) 0%,
-                rgba(0, 96, 100, 0.8) 20%,
-                rgba(2, 119, 189, 0.6) 40%,
-                rgba(2, 136, 209, 0.4) 60%,
-                rgba(100, 181, 246, 0.2) 80%,
-                rgba(129, 212, 250, 0.1) 100%
-            );
-    }
-    25% {
-        background: 
-            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="waves" patternUnits="userSpaceOnUse" width="60" height="20"><path d="M0,10 Q15,0 30,10 Q45,20 60,10" stroke="%23ffffff" stroke-width="1" fill="none" opacity="0.05"/></pattern></defs><rect width="200" height="200" fill="url(%23waves)"/></svg>'),
-            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="%23ffffff" opacity="0.07"/><circle cx="75" cy="75" r="1.5" fill="%23ffffff" opacity="0.05"/><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.06"/></svg>'),
-            radial-gradient(circle at 70% 30%, rgba(33, 150, 243, 0.45) 0%, transparent 65%),
-            radial-gradient(circle at 30% 70%, rgba(100, 181, 246, 0.35) 0%, transparent 65%),
-            radial-gradient(circle at 60% 40%, rgba(2, 119, 189, 0.25) 0%, transparent 55%),
-            radial-gradient(circle at 80% 70%, rgba(129, 212, 250, 0.18) 0%, transparent 45%),
-            linear-gradient(225deg, 
-                rgba(2, 119, 189, 0.9) 0%,
-                rgba(33, 150, 243, 0.7) 20%,
-                rgba(100, 181, 246, 0.5) 40%,
-                rgba(129, 212, 250, 0.3) 60%,
-                rgba(0, 96, 100, 0.15) 80%,
-                rgba(0, 77, 92, 0.1) 100%
-            );
-    }
-    50% {
-        background: 
-            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="waves" patternUnits="userSpaceOnUse" width="60" height="20"><path d="M0,10 Q15,0 30,10 Q45,20 60,10" stroke="%23ffffff" stroke-width="1" fill="none" opacity="0.06"/></pattern></defs><rect width="200" height="200" fill="url(%23waves)"/></svg>'),
-            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="%23ffffff" opacity="0.08"/><circle cx="75" cy="75" r="1.5" fill="%23ffffff" opacity="0.06"/><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.07"/></svg>'),
-            radial-gradient(circle at 70% 30%, rgba(33, 150, 243, 0.5) 0%, transparent 70%),
-            radial-gradient(circle at 30% 70%, rgba(100, 181, 246, 0.4) 0%, transparent 70%),
-            radial-gradient(circle at 50% 60%, rgba(2, 119, 189, 0.3) 0%, transparent 60%),
-            radial-gradient(circle at 20% 20%, rgba(129, 212, 250, 0.2) 0%, transparent 50%),
-            linear-gradient(315deg, 
-                rgba(100, 181, 246, 0.85) 0%,
-                rgba(129, 212, 250, 0.65) 20%,
-                rgba(2, 136, 209, 0.45) 40%,
-                rgba(33, 150, 243, 0.25) 60%,
-                rgba(2, 119, 189, 0.15) 80%,
-                rgba(0, 77, 92, 0.05) 100%
-            );
-    }
-    75% {
-        background: 
-            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="waves" patternUnits="userSpaceOnUse" width="60" height="20"><path d="M0,10 Q15,0 30,10 Q45,20 60,10" stroke="%23ffffff" stroke-width="1" fill="none" opacity="0.05"/></pattern></defs><rect width="200" height="200" fill="url(%23waves)"/></svg>'),
-            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="%23ffffff" opacity="0.07"/><circle cx="75" cy="75" r="1.5" fill="%23ffffff" opacity="0.05"/><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.06"/></svg>'),
-            radial-gradient(circle at 40% 80%, rgba(33, 150, 243, 0.45) 0%, transparent 65%),
-            radial-gradient(circle at 80% 40%, rgba(100, 181, 246, 0.35) 0%, transparent 65%),
-            radial-gradient(circle at 60% 20%, rgba(2, 119, 189, 0.25) 0%, transparent 55%),
-            radial-gradient(circle at 10% 60%, rgba(129, 212, 250, 0.18) 0%, transparent 45%),
-            linear-gradient(45deg, 
-                rgba(129, 212, 250, 0.9) 0%,
-                rgba(100, 181, 246, 0.7) 20%,
-                rgba(2, 136, 209, 0.5) 40%,
-                rgba(2, 119, 189, 0.3) 60%,
-                rgba(0, 96, 100, 0.15) 80%,
-                rgba(0, 77, 92, 0.1) 100%
-            );
-    }
-}
-
+/* Simple Water Particle Animation */
 @keyframes waterParticleFloat {
     0% {
-        transform: translateY(0px) translateX(0px) rotate(0deg) scale(1);
-        opacity: 0.7;
-    }
-    20% {
-        transform: translateY(-18px) translateX(12px) rotate(72deg) scale(1.1);
-        opacity: 0.9;
-    }
-    40% {
-        transform: translateY(-8px) translateX(-6px) rotate(144deg) scale(0.9);
-        opacity: 0.8;
-    }
-    60% {
-        transform: translateY(-22px) translateX(18px) rotate(216deg) scale(1.05);
-        opacity: 0.6;
-    }
-    80% {
-        transform: translateY(-12px) translateX(-8px) rotate(288deg) scale(0.95);
-        opacity: 0.85;
-    }
-    100% {
-        transform: translateY(0px) translateX(0px) rotate(360deg) scale(1);
-        opacity: 0.7;
-    }
-}
-
-/* Interactive Live Background Elements */
-.live-background-elements {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: -2;
-    overflow: hidden;
-}
-
-/* Floating Environmental Icons */
-.floating-icon {
-    position: absolute;
-    font-size: 1.5rem;
-    opacity: 0.1;
-    animation: floatIcon 15s ease-in-out infinite;
-    transition: all 0.3s ease;
-}
-
-.floating-icon.leaf {
-    color: #4CAF50;
-    animation-delay: 0s;
-}
-
-.floating-icon.droplet {
-    color: #2196F3;
-    animation-delay: 2s;
-}
-
-.floating-icon.wind {
-    color: #81C784;
-    animation-delay: 4s;
-}
-
-.floating-icon.tree {
-    color: #2E7D32;
-    animation-delay: 6s;
-}
-
-.floating-icon.cloud {
-    color: #E3F2FD;
-    animation-delay: 8s;
-}
-
-/* Mouse interaction effects */
-.mouse-trail {
-    position: fixed;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(158, 255, 165, 0.3), transparent);
-    pointer-events: none;
-    z-index: -1;
-    animation: trailFade 1s ease-out forwards;
-}
-
-body.water-theme .mouse-trail {
-    background: radial-gradient(circle, rgba(100, 181, 246, 0.3), transparent);
-}
-
-/* Live weather simulation */
-.weather-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: -2;
-    opacity: 0.1;
-}
-
-.rain-drop {
-    position: absolute;
-    width: 2px;
-    height: 10px;
-    background: linear-gradient(to bottom, transparent, rgba(100, 181, 246, 0.6));
-    animation: rainFall 1s linear infinite;
-}
-
-.pollution-particle {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    background: rgba(255, 87, 34, 0.4);
-    border-radius: 50%;
-    animation: pollutionDrift 8s ease-in-out infinite;
-}
-
-/* Keyframe animations */
-@keyframes floatIcon {
-    0%, 100% {
-        transform: translateY(0px) translateX(0px) rotate(0deg);
-        opacity: 0.1;
-    }
-    25% {
-        transform: translateY(-30px) translateX(20px) rotate(90deg);
-        opacity: 0.2;
-    }
-    50% {
-        transform: translateY(-20px) translateX(-15px) rotate(180deg);
-        opacity: 0.15;
-    }
-    75% {
-        transform: translateY(-40px) translateX(25px) rotate(270deg);
-        opacity: 0.1;
-    }
-}
-
-@keyframes trailFade {
-    0% {
-        opacity: 0.6;
-        transform: scale(1);
-    }
-    100% {
-        opacity: 0;
-        transform: scale(0.3);
-    }
-}
-
-@keyframes rainFall {
-    0% {
-        transform: translateY(-100vh);
-        opacity: 0;
-    }
-    10% {
-        opacity: 1;
-    }
-    90% {
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(100vh);
-        opacity: 0;
-    }
-}
-
-@keyframes pollutionDrift {
-    0%, 100% {
         transform: translateY(0px) translateX(0px);
-        opacity: 0.4;
-    }
-    25% {
-        transform: translateY(-20px) translateX(30px);
-        opacity: 0.6;
+        opacity: 0.5;
     }
     50% {
-        transform: translateY(-10px) translateX(-20px);
-        opacity: 0.3;
+        transform: translateY(-8px) translateX(6px);
+        opacity: 0.7;
     }
-    75% {
-        transform: translateY(-30px) translateX(40px);
+    100% {
+        transform: translateY(0px) translateX(0px);
         opacity: 0.5;
     }
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .floating-icon {
-        font-size: 1.2rem;
-    }
-    
-    .mouse-trail {
-        width: 15px;
-        height: 15px;
-    }
-}
 
-/* Air theme patterns */
-body.air-theme .environmental-pattern::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20,50 Q30,30 40,50 Q50,70 60,50 Q70,30 80,50" stroke="%23ffffff" stroke-width="1" fill="none" opacity="0.1"/></svg>'),
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="%23ffffff" opacity="0.08"/><circle cx="75" cy="75" r="1.5" fill="%23ffffff" opacity="0.06"/></svg>'),
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10,10 L20,20 M80,80 L90,90 M10,90 L20,80 M80,20 L90,10" stroke="%23ffffff" stroke-width="0.5" opacity="0.05"/></svg>');
-    background-size: 200px 200px, 150px 150px, 100px 100px;
-    background-position: 0 0, 50px 50px, 25px 25px;
-    animation: patternDrift 30s linear infinite;
-}
-
-/* Water theme patterns */
-body.water-theme .environmental-pattern::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20,60 Q30,40 40,60 Q50,80 60,60 Q70,40 80,60" stroke="%23ffffff" stroke-width="1" fill="none" opacity="0.1"/></svg>'),
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M30,20 Q40,10 50,20 Q60,30 50,40 Q40,35 30,40 Q25,30 30,20" fill="%23ffffff" opacity="0.06"/></svg>'),
-        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="80" r="1" fill="%23ffffff" opacity="0.08"/><circle cx="80" cy="20" r="1.5" fill="%23ffffff" opacity="0.06"/></svg>');
-    background-size: 180px 180px, 120px 120px, 90px 90px;
-    background-position: 0 0, 40px 40px, 20px 20px;
-    animation: waterPatternDrift 25s linear infinite;
-}
-
-@keyframes patternDrift {
-    0% {
-        transform: translateX(0) translateY(0);
-    }
-    100% {
-        transform: translateX(-200px) translateY(-100px);
-    }
-}
-
-@keyframes waterPatternDrift {
-    0% {
-        transform: translateX(0) translateY(0) rotate(0deg);
-    }
-    100% {
-        transform: translateX(-180px) translateY(-90px) rotate(360deg);
-    }
-}
 
 .video-overlay {
     position: fixed;
@@ -1294,17 +924,57 @@ body.water-theme .btn-outline:hover {
 
 /* Theme-specific section titles */
 body.air-theme .section-title {
-    background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+    /* Enhanced visibility for air theme with stronger colors */
+    background: linear-gradient(135deg, #2E7D32, #4CAF50);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    /* Fallback solid color for better visibility */
+    color: #2E7D32;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(46, 125, 50, 0.4);
+    position: relative;
+}
+
+/* Add a semi-transparent background for better contrast in air theme */
+body.air-theme .section-title::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -10px;
+    right: -10px;
+    bottom: -5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    z-index: -1;
+    backdrop-filter: blur(4px);
 }
 
 body.water-theme .section-title {
-    background: linear-gradient(135deg, var(--light-blue), var(--sky-blue));
+    /* Enhanced visibility for water theme with stronger colors */
+    background: linear-gradient(135deg, #1976D2, #42A5F5);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    /* Fallback solid color for better visibility */
+    color: #1976D2;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(25, 118, 210, 0.4);
+    position: relative;
+}
+
+/* Add a semi-transparent background for better contrast in water theme */
+body.water-theme .section-title::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -10px;
+    right: -10px;
+    bottom: -5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    z-index: -1;
+    backdrop-filter: blur(4px);
 }
 
 /* Enhanced Glass Cards with Live Effects */
@@ -1455,9 +1125,98 @@ body.water-theme .section-title {
     color: var(--primary-green);
 }
 
-/* Water theme footer hover */
-body.water-theme .footer-section a:hover {
-    color: var(--light-blue);
+/* Water theme border color overrides */
+body.water-theme .glass-card {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme .navbar {
+    border-bottom-color: rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .dropdown-menu {
+    border-color: rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .btn {
+    border-color: var(--light-blue);
+}
+
+body.water-theme .btn-outline {
+    border-color: var(--light-blue);
+}
+
+body.water-theme .theme-btn.active {
+    border-color: rgba(33, 150, 243, 0.8);
+}
+
+body.water-theme .flash-message {
+    border-color: rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .modal-content {
+    border-color: rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .footer {
+    border-top-color: rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .footer-bottom {
+    border-top-color: rgba(33, 150, 243, 0.2);
+}
+
+/* Form elements water theme borders */
+body.water-theme input,
+body.water-theme textarea,
+body.water-theme select {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+body.water-theme input:focus,
+body.water-theme textarea:focus,
+body.water-theme select:focus {
+    border-color: var(--light-blue);
+    box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+}
+
+/* Card and container borders */
+body.water-theme .stat-card,
+body.water-theme .featured-card,
+body.water-theme .category-card {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+/* Table borders */
+body.water-theme table,
+body.water-theme th,
+body.water-theme td {
+    border-color: rgba(33, 150, 243, 0.2);
+}
+
+/* Divider borders */
+body.water-theme hr {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+/* Profile and menu borders */
+body.water-theme .profile-icon {
+    border-color: rgba(33, 150, 243, 0.5);
+}
+
+/* Notification borders */
+body.water-theme .notification {
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+/* Any other generic borders */
+body.water-theme [class*="border"],
+body.water-theme .border,
+body.water-theme .border-top,
+body.water-theme .border-bottom,
+body.water-theme .border-left,
+body.water-theme .border-right {
+    border-color: rgba(33, 150, 243, 0.3) !important;
 }
 
 .social-links {
@@ -1916,3 +1675,4 @@ body:not(.air-theme):not(.water-theme) .featured-card.air-theme {
     width: 16px;
     text-align: center;
 }
+

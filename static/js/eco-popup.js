@@ -3,6 +3,15 @@
 
 class EcoPopup {
     constructor() {
+        // Check if popup already exists on current page
+        if (document.getElementById('ecoPopupOverlay')) {
+            console.log('🌱 EcoPopup: Already exists on page, skipping');
+            return;
+        }
+        
+        // Set instance reference
+        window.ecoPopupInstance = this;
+        
         this.sponsors = [
             {
                 name: 'Tesla Energy',
@@ -86,18 +95,23 @@ class EcoPopup {
             return;
         }
         
-        // Always show popup on home page load (don't check localStorage)
+        // Check if popup already exists
+        if (document.getElementById('ecoPopupOverlay')) {
+            console.log('🌱 EcoPopup: Already exists, skipping');
+            return;
+        }
+        
         console.log('🌱 EcoPopup: On home page, will show popup');
         
         // Show popup immediately
         if (document.readyState === 'loading') {
             console.log('🌱 EcoPopup: DOM still loading, adding event listener');
             document.addEventListener('DOMContentLoaded', () => {
-                this.show(); // Show immediately
+                this.show();
             });
         } else {
             console.log('🌱 EcoPopup: DOM ready, showing popup now');
-            this.show(); // Show immediately
+            this.show();
         }
     }
     
@@ -262,37 +276,60 @@ class EcoPopup {
     }
     
     addEventListeners() {
-        // Close button
-        document.getElementById('ecoPopupClose').addEventListener('click', () => this.close());
-        document.getElementById('closeNowBtn').addEventListener('click', () => this.close());
+        // Close button - Single, reliable approach
+        const closeBtn = document.getElementById('ecoPopupClose');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('🌱 EcoPopup: Close button clicked');
+                this.close();
+            }, { once: true }); // Use once: true to prevent multiple listeners
+        }
+        
+        const closeNowBtn = document.getElementById('closeNowBtn');
+        if (closeNowBtn) {
+            closeNowBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('🌱 EcoPopup: Close now button clicked');
+                this.close();
+            }, { once: true });
+        }
         
         // Learn more button
-        document.getElementById('learnMoreBtn').addEventListener('click', () => {
-            // Scroll to environmental data section or redirect
-            this.close();
-            setTimeout(() => {
-                const envSection = document.querySelector('.environmental-stats') || 
-                                 document.querySelector('.stats-container') ||
-                                 document.querySelector('.featured-section');
-                if (envSection) {
-                    envSection.scrollIntoView({ behavior: 'smooth' });
-                }
-            }, 300);
-        });
+        const learnMoreBtn = document.getElementById('learnMoreBtn');
+        if (learnMoreBtn) {
+            learnMoreBtn.addEventListener('click', () => {
+                // Scroll to environmental data section or redirect
+                this.close();
+                setTimeout(() => {
+                    const envSection = document.querySelector('.environmental-stats') || 
+                                     document.querySelector('.stats-container') ||
+                                     document.querySelector('.featured-section');
+                    if (envSection) {
+                        envSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 300);
+            });
+        }
         
         // Close on overlay click
-        this.overlay.addEventListener('click', (e) => {
-            if (e.target === this.overlay) {
-                this.close();
-            }
-        });
+        if (this.overlay) {
+            this.overlay.addEventListener('click', (e) => {
+                if (e.target === this.overlay) {
+                    this.close();
+                }
+            });
+        }
         
         // Close on Escape key
-        document.addEventListener('keydown', (e) => {
+        const escapeHandler = (e) => {
             if (e.key === 'Escape' && this.isShowing) {
                 this.close();
             }
-        });
+        };
+        document.addEventListener('keydown', escapeHandler, { once: true });
     }
     
     startCountdown() {
@@ -319,6 +356,7 @@ class EcoPopup {
     close() {
         if (!this.isShowing) return;
         
+        console.log('🌱 EcoPopup: Closing...');
         this.isShowing = false;
         
         // Clear countdown
@@ -327,17 +365,25 @@ class EcoPopup {
             this.countdownInterval = null;
         }
         
-        // Add closing animation
-        this.overlay.classList.add('closing');
+        // Add smooth closing animation
+        if (this.overlay) {
+            this.overlay.style.transition = 'all 0.3s ease';
+            this.overlay.style.opacity = '0';
+            this.overlay.style.transform = 'scale(0.9)';
+            
+            // Remove popup after animation
+            setTimeout(() => {
+                if (this.overlay && this.overlay.parentNode) {
+                    this.overlay.parentNode.removeChild(this.overlay);
+                    console.log('🌱 EcoPopup: Removed after animation');
+                }
+            }, 300);
+        }
         
-        // Remove popup after animation
-        setTimeout(() => {
-            if (this.overlay && this.overlay.parentNode) {
-                this.overlay.parentNode.removeChild(this.overlay);
-            }
-        }, 300);
+        // Reset instance tracker so it can show again on theme change
+        window.ecoPopupInstance = null;
         
-        console.log('🌱 Eco-friendly popup closed');
+        console.log('🌱 Eco-friendly popup closed (will show again on page reload)');
     }
     
     trapFocus() {
@@ -387,7 +433,7 @@ class EcoPopup {
     }
 }
 
-// Initialize popup when DOM is ready
+// Initialize popup when DOM is ready - Always show on home page
 function initializeEcoPopup() {
     console.log('🌱 Eco-popup: Initializing...');
     
@@ -480,6 +526,9 @@ document.addEventListener('themeChanged', (event) => {
         console.log('🌱 Eco-popup: Removed existing popup for theme change');
     }
     
+    // Reset instance tracker
+    window.ecoPopupInstance = null;
+    
     // Show new popup with new theme colors
     setTimeout(() => {
         try {
@@ -501,7 +550,7 @@ if (document.readyState === 'loading') {
     }
 }
 
-// Additional initialization on window load
+// Additional initialization on window load (fallback)
 window.addEventListener('load', () => {
     console.log('🌱 Eco-popup: Window loaded, checking if home page...');
     setTimeout(() => {

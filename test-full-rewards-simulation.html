@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Rewards Page Simulation</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Load ALL CSS files in the same order as the real page -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/components.css">
+    <link rel="stylesheet" href="static/css/rewards.css">
+    
+    <style>
+        .debug-panel {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            width: 300px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 10000;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .debug-panel h4 {
+            margin: 0 0 10px 0;
+            color: #4CAF50;
+        }
+        
+        .debug-log {
+            max-height: 200px;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .debug-controls button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            margin: 2px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+        
+        .log-success { color: #4CAF50; }
+        .log-error { color: #f44336; }
+        .log-info { color: #2196F3; }
+        .log-warning { color: #ff9800; }
+    </style>
+</head>
+<body>
+    <!-- Debug Panel -->
+    <div class="debug-panel">
+        <h4>🔧 Debug Panel</h4>
+        <div class="debug-controls">
+            <button onclick="testAll()">Test All</button>
+            <button onclick="testLogin()">Login</button>
+            <button onclick="clearDebugLog()">Clear</button>
+        </div>
+        <div class="debug-log" id="debugLog">
+            <div class="log-info">[INIT] Debug panel ready</div>
+        </div>
+    </div>
+
+    <!-- Simulate the exact rewards page structure -->
+    <div class="rewards-container">
+        <!-- Hero Section -->
+        <section class="rewards-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>🏆 Environmental Rewards & Tasks</h1>
+                    <p>Complete eco-friendly tasks, earn points, and make a real environmental impact</p>
+                    <div class="user-progress">
+                        <div class="progress-item">
+                            <span class="progress-label">Your Points</span>
+                            <span class="progress-value">0</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">Current Rank</span>
+                            <span class="progress-value">#N/A</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">Tasks Completed</span>
+                            <span class="progress-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Available Tasks Section -->
+        <section class="tasks-section" id="tasks">
+            <div class="container">
+                <h2 class="section-title">Available Environmental Tasks</h2>
+                <div class="tasks-filter">
+                    <button class="filter-btn active" data-category="all">All Tasks</button>
+                    <button class="filter-btn air-theme-filter" data-category="air">🌬️ Air Quality</button>
+                    <button class="filter-btn water-theme-filter" data-category="water">💧 Water Conservation</button>
+                    <button class="filter-btn" data-category="waste">♻️ Waste Management</button>
+                    <button class="filter-btn" data-category="community">👥 Community Action</button>
+                </div>
+
+                <div class="tasks-grid">
+                    <!-- Task Card 1 - Exact replica from rewards.html -->
+                    <div class="task-card" data-category="air" data-task-id="1">
+                        <div class="task-header">
+                            <div class="task-icon">🪴</div>
+                            <div class="task-points">+120 pts</div>
+                        </div>
+                        <div class="task-content">
+                            <h3>Install Air Purifying Plants Indoors</h3>
+                            <p>Set up 10+ air-purifying plants in your home or office to naturally filter indoor air quality.</p>
+                            <div class="task-meta">
+                                <span class="task-difficulty difficulty-easy">🟢 Easy</span>
+                                <span class="task-duration">⏱️ 2-3 hours</span>
+                            </div>
+                            <div class="task-requirements">
+                                <strong>Requirements:</strong>
+                                <ul>
+                                    <li>Research best air-purifying plants</li>
+                                    <li>Purchase plants and suitable pots</li>
+                                    <li>Install in strategic locations</li>
+                                    <li>Submit before/after photos</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-primary" data-action="start" data-task-id="1" data-task-title="Install Air Purifying Plants Indoors">
+                                🚀 Start Task
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Task Card 2 -->
+                    <div class="task-card" data-category="water" data-task-id="7">
+                        <div class="task-header">
+                            <div class="task-icon">🏖️</div>
+                            <div class="task-points">+120 pts</div>
+                        </div>
+                        <div class="task-content">
+                            <h3>Organize Beach/River Cleanup</h3>
+                            <p>Lead a cleanup drive at a local water body. Collect and properly dispose of waste.</p>
+                            <div class="task-meta">
+                                <span class="task-difficulty difficulty-medium">🟡 Medium</span>
+                                <span class="task-duration">⏱️ 2-3 hours</span>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-primary" data-action="start" data-task-id="7" data-task-title="Organize Beach/River Cleanup">
+                                🚀 Start Task
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Task Modal - Exact replica -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Start Environmental Task</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body" id="taskModalBody">
+                <!-- Task details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript in the same order as the real page -->
+    <script src="static/js/interactive-background.js"></script>
+    <script src="static/js/base.js"></script>
+    <script src="static/js/chatbot.js"></script>
+    <script src="static/js/eco-popup.js"></script>
+    <script src="static/js/fixed-ad.js"></script>
+    
+    <!-- Load rewards.js last (like in the real page) -->
+    <script src="static/js/rewards.js"></script>
+    
+    <script>
+        // Debug logging
+        function debugLog(message, type = 'info') {
+            const log = document.getElementById('debugLog');
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = `log-${type}`;
+            entry.textContent = `[${timestamp}] ${message}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+            console.log(`[DEBUG] ${message}`);
+        }
+        
+        function clearDebugLog() {
+            document.getElementById('debugLog').innerHTML = '<div class="log-info">[INIT] Log cleared</div>';
+        }
+        
+        function testAll() {
+            debugLog('Running comprehensive tests...', 'info');
+            
+            // Test 1: Function availability
+            const functions = ['startTask', 'openModal', 'closeModal', 'showNotification', 'initTaskActions'];
+            functions.forEach(funcName => {
+                if (typeof window[funcName] === 'function') {
+                    debugLog(`✅ ${funcName} available`, 'success');
+                } else {
+                    debugLog(`❌ ${funcName} missing`, 'error');
+                }
+            });
+            
+            // Test 2: DOM elements
+            const modal = document.getElementById('taskModal');
+            const modalBody = document.getElementById('taskModalBody');
+            const buttons = document.querySelectorAll('[data-action="start"]');
+            
+            debugLog(`Modal: ${modal ? '✅' : '❌'}`, modal ? 'success' : 'error');
+            debugLog(`Modal Body: ${modalBody ? '✅' : '❌'}`, modalBody ? 'success' : 'error');
+            debugLog(`Start Buttons: ${buttons.length}`, buttons.length > 0 ? 'success' : 'error');
+            
+            // Test 3: Event listeners
+            debugLog('Testing event delegation...', 'info');
+            setTimeout(() => {
+                const firstButton = buttons[0];
+                if (firstButton) {
+                    debugLog('Simulating click on first button...', 'info');
+                    firstButton.click();
+                }
+            }, 1000);
+        }
+        
+        function testLogin() {
+            debugLog('Testing login...', 'info');
+            fetch('/test-login')
+                .then(response => {
+                    debugLog(`Login response: ${response.status}`, 'success');
+                    return response.text();
+                })
+                .then(data => {
+                    debugLog('Login successful, try clicking Start Task now', 'success');
+                })
+                .catch(error => {
+                    debugLog(`Login error: ${error.message}`, 'error');
+                });
+        }
+        
+        // Monitor all clicks
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('[data-action="start"]')) {
+                const button = e.target.closest('[data-action="start"]');
+                const taskId = button.getAttribute('data-task-id');
+                const taskTitle = button.getAttribute('data-task-title');
+                debugLog(`🖱️ Start Task clicked: ID=${taskId}`, 'info');
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            debugLog('🚀 Full simulation loaded', 'success');
+            setTimeout(() => {
+                debugLog('Running auto-tests...', 'info');
+                testAll();
+            }, 1000);
+        });
+        
+        // Error handling
+        window.addEventListener('error', function(e) {
+            debugLog(`💥 Error: ${e.message} at ${e.filename}:${e.lineno}`, 'error');
+        });
+    </script>
+</body>
+</html>

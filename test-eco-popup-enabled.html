@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOVENGERS | Environmental Awareness</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/components.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    <link rel="stylesheet" href="static/css/fixed-ad.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .test-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .test-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .test-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            font-family: monospace;
+            text-align: left;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .theme-switcher {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .theme-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-btn.active {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+        
+        body.water-theme {
+            background: linear-gradient(135deg, #006064, #0097a7);
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .success {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .error {
+            color: #f44336;
+            font-weight: bold;
+        }
+        
+        .info {
+            color: #2196f3;
+        }
+    </style>
+</head>
+<body class="air-theme" data-page="home">
+    <div class="test-container">
+        <h1><i class="fas fa-seedling"></i> Eco Popup Test</h1>
+        <p>Testing the initial advertisement popup with working close button</p>
+        
+        <div class="theme-switcher">
+            <button class="theme-btn active" id="airBtn" data-theme="air">
+                <i class="fas fa-wind"></i> Air Theme
+            </button>
+            <button class="theme-btn" id="waterBtn" data-theme="water">
+                <i class="fas fa-tint"></i> Water Theme
+            </button>
+        </div>
+        
+        <div class="test-buttons">
+            <button class="test-btn" onclick="forceShowPopup()">
+                <i class="fas fa-play"></i> Force Show Popup
+            </button>
+            <button class="test-btn" onclick="reloadPage()">
+                <i class="fas fa-sync"></i> Reload Page
+            </button>
+            <button class="test-btn" onclick="switchTheme()">
+                <i class="fas fa-palette"></i> Switch Theme
+            </button>
+            <button class="test-btn" onclick="checkPopupStatus()">
+                <i class="fas fa-search"></i> Check Status
+            </button>
+            <button class="test-btn" onclick="clearStatus()">
+                <i class="fas fa-trash"></i> Clear Status
+            </button>
+        </div>
+        
+        <div class="status" id="status">
+            <div class="success">✅ Eco Popup Test Status:</div>
+            <div>- Page loaded successfully</div>
+            <div>- Eco popup should appear automatically</div>
+            <div>- Close button (X) should work immediately</div>
+            <div>- Popup should reappear on page reload</div>
+            <div>- Theme switching should update popup colors</div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-clipboard-list"></i> Test Instructions:</h3>
+            <ol>
+                <li><strong>Automatic Show:</strong> Eco popup should appear automatically when page loads</li>
+                <li><strong>Close Button Test:</strong> Click the X button in top-right corner of popup</li>
+                <li><strong>Countdown Test:</strong> Wait for 5-second countdown to auto-close</li>
+                <li><strong>Force Show:</strong> Click "Force Show Popup" to manually trigger popup</li>
+                <li><strong>Reload Test:</strong> Reload page to see popup appear again</li>
+                <li><strong>Theme Test:</strong> Switch themes to see popup colors update</li>
+            </ol>
+            
+            <h3><i class="fas fa-check-circle"></i> Expected Behavior:</h3>
+            <ul>
+                <li>✅ Popup appears automatically on page load</li>
+                <li>✅ Close button (X) works immediately</li>
+                <li>✅ Smooth fade-out animation when closed</li>
+                <li>✅ 5-second countdown timer works</li>
+                <li>✅ "Close" and "Learn More" buttons work</li>
+                <li>✅ Popup reappears on page reload</li>
+                <li>✅ Theme colors update correctly</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="static/js/base.js"></script>
+    <script src="static/js/eco-popup.js"></script>
+    <script src="static/js/fixed-ad.js"></script>
+    
+    <script>
+        // Test functions
+        function forceShowPopup() {
+            updateStatus('🚀 Forcing eco popup to show...', 'info');
+            
+            // Remove existing popup if present
+            const existingPopup = document.getElementById('ecoPopupOverlay');
+            if (existingPopup) {
+                existingPopup.remove();
+                updateStatus('🗑️ Removed existing popup', 'info');
+            }
+            
+            // Reset instance tracker
+            window.ecoPopupInstance = null;
+            
+            // Create new popup
+            try {
+                new EcoPopup();
+                updateStatus('✅ Eco popup created successfully', 'success');
+            } catch (error) {
+                updateStatus('❌ Error creating popup: ' + error.message, 'error');
+            }
+        }
+        
+        function reloadPage() {
+            updateStatus('🔄 Reloading page...', 'info');
+            setTimeout(() => {
+                location.reload();
+            }, 500);
+        }
+        
+        function switchTheme() {
+            const body = document.body;
+            const airBtn = document.getElementById('airBtn');
+            const waterBtn = document.getElementById('waterBtn');
+            
+            if (body.classList.contains('air-theme')) {
+                body.classList.remove('air-theme');
+                body.classList.add('water-theme');
+                airBtn.classList.remove('active');
+                waterBtn.classList.add('active');
+                updateStatus('💧 Switched to Water theme', 'success');
+                
+                // Dispatch theme change event
+                document.dispatchEvent(new CustomEvent('themeChanged', { 
+                    detail: { theme: 'water' } 
+                }));
+            } else {
+                body.classList.remove('water-theme');
+                body.classList.add('air-theme');
+                waterBtn.classList.remove('active');
+                airBtn.classList.add('active');
+                updateStatus('🌿 Switched to Air theme', 'success');
+                
+                // Dispatch theme change event
+                document.dispatchEvent(new CustomEvent('themeChanged', { 
+                    detail: { theme: 'air' } 
+                }));
+            }
+        }
+        
+        function checkPopupStatus() {
+            const popup = document.getElementById('ecoPopupOverlay');
+            
+            let status = '🔍 Eco Popup Status:\n';
+            status += `- Popup Present: ${popup ? '✅ Yes' : '❌ No'}\n`;
+            
+            if (popup) {
+                const closeBtn = popup.querySelector('#ecoPopupClose');
+                const closeNowBtn = popup.querySelector('#closeNowBtn');
+                const learnMoreBtn = popup.querySelector('#learnMoreBtn');
+                const countdownElement = popup.querySelector('#countdownNumber');
+                
+                status += `- Close Button (X): ${closeBtn ? '✅ Found' : '❌ Missing'}\n`;
+                status += `- Close Now Button: ${closeNowBtn ? '✅ Found' : '❌ Missing'}\n`;
+                status += `- Learn More Button: ${learnMoreBtn ? '✅ Found' : '❌ Missing'}\n`;
+                status += `- Countdown Timer: ${countdownElement ? '✅ Found' : '❌ Missing'}\n`;
+                
+                const isVisible = popup.style.display !== 'none' && popup.style.opacity !== '0';
+                status += `- Visible: ${isVisible ? '✅ Yes' : '❌ No'}\n`;
+                
+                if (countdownElement) {
+                    status += `- Countdown Value: ${countdownElement.textContent}\n`;
+                }
+            }
+            
+            updateStatus(status, 'info');
+        }
+        
+        function clearStatus() {
+            const status = document.getElementById('status');
+            status.innerHTML = '<div class="success">✅ Status cleared</div>';
+        }
+        
+        function updateStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'success' ? 'success' : type === 'error' ? 'error' : type === 'info' ? 'info' : '';
+            status.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+            status.scrollTop = status.scrollHeight;
+        }
+        
+        // Theme button handlers
+        document.getElementById('airBtn').addEventListener('click', () => {
+            if (!document.body.classList.contains('air-theme')) {
+                switchTheme();
+            }
+        });
+        
+        document.getElementById('waterBtn').addEventListener('click', () => {
+            if (!document.body.classList.contains('water-theme')) {
+                switchTheme();
+            }
+        });
+        
+        // Monitor for popup events
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStatus('📄 DOM Content Loaded', 'success');
+        });
+        
+        window.addEventListener('load', () => {
+            updateStatus('🚀 Window Loaded', 'success');
+            
+            // Check for popup after a short delay
+            setTimeout(() => {
+                checkPopupStatus();
+                updateStatus('💡 Tip: The eco popup should appear automatically. Try the close button!', 'info');
+            }, 2000);
+        });
+        
+        // Monitor theme changes
+        document.addEventListener('themeChanged', (event) => {
+            updateStatus(`🎨 Theme changed to: ${event.detail.theme}`, 'success');
+            setTimeout(() => {
+                checkPopupStatus();
+            }, 1000);
+        });
+        
+        // Monitor popup close events
+        document.addEventListener('click', (e) => {
+            if (e.target && (e.target.id === 'ecoPopupClose' || e.target.closest('#ecoPopupClose'))) {
+                updateStatus('🗙 Eco Popup close button (X) clicked', 'success');
+            }
+            if (e.target && (e.target.id === 'closeNowBtn' || e.target.closest('#closeNowBtn'))) {
+                updateStatus('🗙 Eco Popup "Close" button clicked', 'success');
+            }
+            if (e.target && (e.target.id === 'learnMoreBtn' || e.target.closest('#learnMoreBtn'))) {
+                updateStatus('📖 Eco Popup "Learn More" button clicked', 'success');
+            }
+        });
+        
+        // Monitor popup overlay clicks
+        document.addEventListener('click', (e) => {
+            if (e.target && e.target.classList.contains('eco-popup-overlay')) {
+                updateStatus('🖱️ Clicked outside popup (overlay click)', 'info');
+            }
+        });
+        
+        // Monitor escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const popup = document.getElementById('ecoPopupOverlay');
+                if (popup) {
+                    updateStatus('⌨️ Escape key pressed - popup should close', 'info');
+                }
+            }
+        });
+        
+        // Initial status
+        updateStatus('✅ Test page initialized - Eco popup should appear automatically', 'success');
+        updateStatus('🎯 Focus: Testing the initial advertisement popup with working close button', 'info');
+    </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Button Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .btn { background: #4CAF50; color: white; border: none; padding: 15px 30px; margin: 10px; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        .log { background: #f0f0f0; padding: 15px; margin: 15px 0; border-radius: 5px; font-family: monospace; }
+        .success { color: #4CAF50; font-weight: bold; }
+        .error { color: #f44336; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Simple Button Test</h1>
+    
+    <div id="log" class="log">Ready to test...</div>
+    
+    <h2>Test 1: Basic Click</h2>
+    <button class="btn" onclick="basicTest()">Basic Click Test</button>
+    
+    <h2>Test 2: Data Attribute Click</h2>
+    <button class="btn" data-action="start" data-task-id="1" data-task-title="Test Task" onclick="dataTest(this)">
+        Data Attribute Test
+    </button>
+    
+    <h2>Test 3: Start Task Button (Exact Copy)</h2>
+    <button class="btn" data-action="start" data-task-id="1" data-task-title="Install Air Purifying Plants">
+        🚀 Start Task
+    </button>
+    
+    <h2>Test 4: API Tests</h2>
+    <button class="btn" onclick="testSession()">Test Session</button>
+    <button class="btn" onclick="testTaskAPI()">Test Task API</button>
+    <button class="btn" onclick="testLogin()">Test Login</button>
+
+    <script>
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#333';
+            logDiv.innerHTML += `<br><span style="color: ${color}; font-weight: bold;">[${timestamp}] ${message}</span>`;
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+        
+        function basicTest() {
+            log('✅ Basic click works!', 'success');
+        }
+        
+        function dataTest(button) {
+            const taskId = button.getAttribute('data-task-id');
+            const taskTitle = button.getAttribute('data-task-title');
+            const action = button.getAttribute('data-action');
+            log(`✅ Data attributes work! Action: ${action}, ID: ${taskId}, Title: ${taskTitle}`, 'success');
+        }
+        
+        function testSession() {
+            log('🔍 Testing session API...', 'info');
+            fetch('/api/check-session')
+                .then(response => response.json())
+                .then(data => {
+                    log(`📊 Session: logged_in=${data.logged_in}, user_id=${data.user_id}`, 'success');
+                })
+                .catch(error => {
+                    log(`❌ Session error: ${error.message}`, 'error');
+                });
+        }
+        
+        function testTaskAPI() {
+            log('🎯 Testing task API...', 'info');
+            fetch('/start-task', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    log(`✅ Task API works: "${data.task.title}" (+${data.task.points} points)`, 'success');
+                } else {
+                    log(`⚠️ Task API: ${data.message}`, 'error');
+                }
+            })
+            .catch(error => {
+                log(`❌ Task API error: ${error.message}`, 'error');
+            });
+        }
+        
+        function testLogin() {
+            log('🔑 Testing login...', 'info');
+            fetch('/test-login')
+                .then(response => {
+                    log(`Login response: ${response.status}`, 'success');
+                    log('✅ Now try the Start Task button!', 'success');
+                })
+                .catch(error => {
+                    log(`❌ Login error: ${error.message}`, 'error');
+                });
+        }
+        
+        // Event delegation for Start Task buttons
+        document.addEventListener('click', function(e) {
+            const button = e.target.closest('[data-action="start"]');
+            if (button) {
+                const taskId = button.getAttribute('data-task-id');
+                const taskTitle = button.getAttribute('data-task-title');
+                log(`🎯 Start Task clicked! ID: ${taskId}, Title: ${taskTitle}`, 'success');
+                
+                // Try to call startTask if it exists
+                if (typeof startTask === 'function') {
+                    log('📞 Calling startTask function...', 'info');
+                    startTask(taskId, taskTitle);
+                } else {
+                    log('❌ startTask function not found - creating manual modal', 'error');
+                    
+                    // Create a simple modal manually
+                    const modal = document.createElement('div');
+                    modal.style.cssText = `
+                        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                        background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center;
+                        z-index: 10000;
+                    `;
+                    
+                    modal.innerHTML = `
+                        <div style="background: white; padding: 30px; border-radius: 10px; max-width: 500px; text-align: center;">
+                            <h3>🎯 Task Assignment Test</h3>
+                            <p>Start Task button clicked successfully!</p>
+                            <p><strong>Task:</strong> ${taskTitle}</p>
+                            <p><strong>ID:</strong> ${taskId}</p>
+                            <p>The button click is working, but the startTask function from rewards.js is not available.</p>
+                            <button onclick="this.parentElement.parentElement.remove()" style="background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 15px;">Close</button>
+                        </div>
+                    `;
+                    
+                    document.body.appendChild(modal);
+                    log('✅ Manual modal created - button click is working!', 'success');
+                }
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            log('🚀 Simple button test loaded', 'success');
+            log('Click the buttons above to test functionality', 'info');
+        });
+        
+        // Error handling
+        window.addEventListener('error', function(e) {
+            log(`💥 Error: ${e.message}`, 'error');
+        });
+    </script>
+</body>
+</html>

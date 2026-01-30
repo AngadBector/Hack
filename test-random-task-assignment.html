@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Task Assignment Test</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/components.css">
+    <link rel="stylesheet" href="static/css/rewards.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .demo-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .demo-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .demo-btn.primary {
+            background: #4CAF50;
+            border-color: #4CAF50;
+        }
+        
+        .demo-btn.primary:hover {
+            background: #45a049;
+        }
+        
+        .task-preview {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .task-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .task-sample {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .task-sample h4 {
+            margin: 0 0 10px 0;
+            color: #4CAF50;
+        }
+        
+        .task-sample .task-meta {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin: 5px 0;
+        }
+        
+        .theme-switcher {
+            margin: 20px 0;
+        }
+        
+        .theme-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-btn.active {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+        
+        body.water-theme {
+            background: linear-gradient(135deg, #006064, #0097a7);
+        }
+        
+        body.water-theme .task-sample h4 {
+            color: #42A5F5;
+        }
+    </style>
+</head>
+<body class="air-theme">
+    <div class="test-container">
+        <h1><i class="fas fa-dice"></i> Random Task Assignment Test</h1>
+        <p>Testing the new random task assignment system for environmental tasks</p>
+        
+        <div class="theme-switcher">
+            <button class="theme-btn active" id="airBtn" onclick="switchToAir()">
+                <i class="fas fa-wind"></i> Air Theme
+            </button>
+            <button class="theme-btn" id="waterBtn" onclick="switchToWater()">
+                <i class="fas fa-tint"></i> Water Theme
+            </button>
+        </div>
+        
+        <div class="demo-section">
+            <h2><i class="fas fa-play-circle"></i> Test Random Task Assignment</h2>
+            <p>Click the button below to simulate the random task assignment process</p>
+            
+            <button class="demo-btn primary" onclick="simulateTaskAssignment()">
+                <i class="fas fa-dice"></i> Get Random Task
+            </button>
+            
+            <div class="task-preview">
+                <h3>How it works:</h3>
+                <ol>
+                    <li>User clicks "Start Task" button</li>
+                    <li>System randomly selects from 20 available environmental tasks</li>
+                    <li>Avoids tasks already assigned to the user</li>
+                    <li>Displays detailed task information with requirements</li>
+                    <li>Task is added to user's profile for tracking</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2><i class="fas fa-list"></i> Available Task Categories</h2>
+            <div class="task-list">
+                <div class="task-sample">
+                    <h4>🌬️ Air Quality Tasks</h4>
+                    <div class="task-meta">• Install Air Purifying Plants</div>
+                    <div class="task-meta">• Vehicle Emission Awareness</div>
+                    <div class="task-meta">• Industrial Pollution Monitoring</div>
+                    <div class="task-meta">• Anti-Smoking Drive</div>
+                    <div class="task-meta">• Urban Tree Planting</div>
+                </div>
+                
+                <div class="task-sample">
+                    <h4>💧 Water Conservation Tasks</h4>
+                    <div class="task-meta">• Home Water Filtration System</div>
+                    <div class="task-meta">• Beach/River Cleanup</div>
+                    <div class="task-meta">• Greywater Recycling System</div>
+                    <div class="task-meta">• Rainwater Harvesting</div>
+                    <div class="task-meta">• Water Quality Testing</div>
+                </div>
+                
+                <div class="task-sample">
+                    <h4>🌍 Community Tasks</h4>
+                    <div class="task-meta">• Environmental Awareness Video</div>
+                    <div class="task-meta">• Community Composting</div>
+                    <div class="task-meta">• Energy Audit & Optimization</div>
+                    <div class="task-meta">• Solar Panel Advocacy</div>
+                    <div class="task-meta">• Community Garden</div>
+                </div>
+                
+                <div class="task-sample">
+                    <h4>♻️ Waste Management Tasks</h4>
+                    <div class="task-meta">• Plastic-Free Week Challenge</div>
+                    <div class="task-meta">• Organic Waste Reduction</div>
+                    <div class="task-meta">• Green Transportation</div>
+                    <div class="task-meta">• Eco-Friendly Cleaning Products</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2><i class="fas fa-star"></i> Task Features</h2>
+            <div class="task-preview">
+                <h3>Task Difficulty Levels:</h3>
+                <div style="display: flex; gap: 20px; justify-content: center; margin: 15px 0;">
+                    <span style="background: #4CAF50; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;">Easy (85-120 points)</span>
+                    <span style="background: #FF9800; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;">Medium (125-180 points)</span>
+                    <span style="background: #F44336; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;">Hard (200-250 points)</span>
+                </div>
+                
+                <h3>Task Information Includes:</h3>
+                <ul>
+                    <li><strong>Title & Description:</strong> Clear task objectives</li>
+                    <li><strong>Category:</strong> Air, Water, Community, or Waste</li>
+                    <li><strong>Points:</strong> Reward points for completion</li>
+                    <li><strong>Duration:</strong> Estimated time to complete</li>
+                    <li><strong>Requirements:</strong> Step-by-step completion guide</li>
+                    <li><strong>Difficulty:</strong> Easy, Medium, or Hard</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Modal (simulated) -->
+    <div class="modal" id="taskModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Task Assignment</h3>
+                <button class="modal-close" onclick="closeModal('taskModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="taskModalBody">
+                <!-- Content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/rewards.js"></script>
+    
+    <script>
+        // Sample tasks for simulation
+        const sampleTasks = [
+            {
+                id: 1,
+                title: 'Install Air Purifying Plants Indoors',
+                description: 'Set up 10+ air-purifying plants in your home or office to naturally filter indoor air quality.',
+                category: 'air',
+                icon: '🪴',
+                points: 120,
+                difficulty: 'easy',
+                duration: '2-3 hours',
+                requirements: [
+                    'Research best air-purifying plants',
+                    'Purchase plants and suitable pots',
+                    'Install in strategic locations',
+                    'Submit before/after photos'
+                ]
+            },
+            {
+                id: 7,
+                title: 'Organize Beach/River Cleanup',
+                description: 'Lead a cleanup drive at a local water body. Collect and properly dispose of waste.',
+                category: 'water',
+                icon: '🏖️',
+                points: 120,
+                difficulty: 'medium',
+                duration: '2-3 hours',
+                requirements: [
+                    'Gather 5+ volunteers',
+                    'Bring cleanup supplies',
+                    'Document waste collected',
+                    'Submit impact photos'
+                ]
+            },
+            {
+                id: 19,
+                title: 'Community Garden Establishment',
+                description: 'Start a community garden to promote local food production and reduce carbon footprint.',
+                category: 'community',
+                icon: '🌱',
+                points: 250,
+                difficulty: 'hard',
+                duration: '1 month',
+                requirements: [
+                    'Find suitable location',
+                    'Gather community volunteers',
+                    'Set up garden infrastructure',
+                    'Plant initial crops'
+                ]
+            },
+            {
+                id: 13,
+                title: 'Plastic-Free Week Challenge',
+                description: 'Live plastic-free for one week and document alternatives used.',
+                category: 'waste',
+                icon: '🚫',
+                points: 90,
+                difficulty: 'easy',
+                duration: '1 week',
+                requirements: [
+                    'Avoid single-use plastics',
+                    'Find eco-friendly alternatives',
+                    'Track daily progress',
+                    'Submit weekly report'
+                ]
+            }
+        ];
+        
+        function simulateTaskAssignment() {
+            // Simulate the task assignment process
+            startTask(null, null);
+        }
+        
+        // Override the confirmStartRandomTask function for simulation
+        function confirmStartRandomTask() {
+            // Show loading state
+            const modalBody = document.getElementById('taskModalBody');
+            modalBody.innerHTML = `
+                <div class="task-loading">
+                    <div class="loading-spinner">🔄</div>
+                    <h4>Assigning Your Task...</h4>
+                    <p>Finding the perfect environmental task for you...</p>
+                </div>
+            `;
+            
+            // Simulate API delay
+            setTimeout(() => {
+                // Randomly select a task
+                const randomTask = sampleTasks[Math.floor(Math.random() * sampleTasks.length)];
+                displayAssignedTask(randomTask);
+            }, 2000);
+        }
+        
+        function switchToAir() {
+            document.body.classList.remove('water-theme');
+            document.body.classList.add('air-theme');
+            document.getElementById('airBtn').classList.add('active');
+            document.getElementById('waterBtn').classList.remove('active');
+        }
+        
+        function switchToWater() {
+            document.body.classList.remove('air-theme');
+            document.body.classList.add('water-theme');
+            document.getElementById('waterBtn').classList.add('active');
+            document.getElementById('airBtn').classList.remove('active');
+        }
+        
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        function goToProfile() {
+            closeModal('taskModal');
+            alert('In a real implementation, this would redirect to the user profile page.');
+        }
+        
+        function showNotification(message, type) {
+            // Simple notification simulation
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#4CAF50' : '#F44336'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                z-index: 10000;
+                max-width: 300px;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

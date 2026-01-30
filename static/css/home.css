@@ -78,10 +78,7 @@
     line-height: 1.2;
     margin-bottom: var(--spacing-lg);
     text-shadow: 0 5px 15px rgba(0, 0, 0, 0.8);
-    background: linear-gradient(135deg, var(--white), var(--primary-green));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--white);
     animation: fadeInUp 1s ease 0.2s both;
 }
 
@@ -90,6 +87,7 @@
     opacity: 0.75;
     margin-bottom: var(--spacing-2xl);
     font-style: italic;
+    color: var(--white);
     animation: fadeInUp 1s ease 0.4s both;
 }
 
@@ -282,11 +280,77 @@ body.water-theme .stat-number {
     padding: var(--spacing-3xl) 0;
 }
 
+/* Featured Content Box */
+.featured-content-box {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--glass-border);
+    padding: var(--spacing-2xl);
+    margin-top: var(--spacing-2xl);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-normal);
+}
+
+/* Light blue shade for water theme */
+body.water-theme .featured-content-box {
+    background: linear-gradient(135deg, 
+        rgba(33, 150, 243, 0.08) 0%,
+        rgba(100, 181, 246, 0.06) 25%,
+        rgba(129, 212, 250, 0.04) 50%,
+        rgba(187, 222, 251, 0.03) 75%,
+        rgba(227, 242, 253, 0.02) 100%
+    );
+    border-color: rgba(33, 150, 243, 0.2);
+}
+
+/* Light green shade for air theme */
+body.air-theme .featured-content-box,
+body:not(.water-theme) .featured-content-box {
+    background: linear-gradient(135deg, 
+        rgba(76, 175, 80, 0.08) 0%,
+        rgba(129, 199, 132, 0.06) 25%,
+        rgba(165, 214, 167, 0.04) 50%,
+        rgba(200, 230, 201, 0.03) 75%,
+        rgba(232, 245, 233, 0.02) 100%
+    );
+    border-color: rgba(76, 175, 80, 0.2);
+}
+
+/* Subtle glow effect for the content box */
+.featured-content-box::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, 
+        rgba(76, 175, 80, 0.1) 0%, 
+        rgba(255, 255, 255, 0.05) 50%, 
+        rgba(76, 175, 80, 0.1) 100%);
+    border-radius: var(--radius-xl);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+body.water-theme .featured-content-box::before {
+    background: linear-gradient(135deg, 
+        rgba(33, 150, 243, 0.1) 0%, 
+        rgba(255, 255, 255, 0.05) 50%, 
+        rgba(33, 150, 243, 0.1) 100%);
+}
+
+.featured-content-box:hover::before {
+    opacity: 1;
+}
+
 .featured-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: var(--spacing-xl);
-    margin-top: var(--spacing-2xl);
 }
 
 .featured-card {
@@ -714,6 +778,11 @@ body.water-theme .cta-content h2 {
         gap: var(--spacing-lg);
     }
     
+    .featured-content-box {
+        padding: var(--spacing-lg);
+        margin-top: var(--spacing-lg);
+    }
+    
     .featured-grid {
         grid-template-columns: 1fr;
         gap: var(--spacing-lg);
@@ -760,6 +829,11 @@ body.water-theme .cta-content h2 {
     
     .category-icon {
         font-size: 2.5rem;
+    }
+    
+    .featured-content-box {
+        padding: var(--spacing-md);
+        border-radius: var(--radius-lg);
     }
     
     .featured-card {

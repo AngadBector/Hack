@@ -298,7 +298,30 @@ body.water-theme .fixed-ad-sponsor-info h5 {
 .fixed-ad-btn {
     width: 100%;
     padding: 6px 12px; /* Reduced from 8px 15px */
+/* Water theme fixed ad border overrides */
+body.water-theme .fixed-ad {
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .fixed-ad-close {
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+body.water-theme .fixed-ad-close:hover {
+    border-color: rgba(255, 255, 255, 1);
+}
+
+body.water-theme .fixed-ad-stat {
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .fixed-ad-sponsor {
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.water-theme .fixed-ad-cta {
     border: none;
+}
     border-radius: 5px; /* Reduced from 6px */
     font-size: 0.7rem; /* Reduced from 0.8rem */
     font-weight: 500;

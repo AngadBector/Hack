@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task System - Fixed Version</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/components.css">
+    <link rel="stylesheet" href="static/css/rewards.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .status-panel {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .status-success { color: #4CAF50; }
+        .status-error { color: #F44336; }
+        .status-info { color: #2196F3; }
+        .status-warning { color: #FF9800; }
+        
+        .test-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .task-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .task-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .task-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+        
+        .task-meta h3 {
+            margin: 0 0 5px 0;
+            color: white;
+        }
+        
+        .task-points {
+            background: rgba(76, 175, 80, 0.3);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+        
+        .task-description {
+            margin: 15px 0;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .task-actions {
+            margin-top: 20px;
+        }
+        
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #4CAF50;
+            color: #4CAF50;
+        }
+        
+        .btn-outline:hover {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-primary {
+            background: #4CAF50;
+        }
+        
+        .test-btn {
+            background: #2196F3;
+            margin: 5px;
+        }
+        
+        .test-btn:hover {
+            background: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1><i class="fas fa-tools"></i> Task System - Fixed Version</h1>
+            <p>Testing the improved task assignment system with better error handling and debugging</p>
+        </div>
+        
+        <div class="status-panel" id="statusLog">
+            <div class="status-info">[System] Task system test page loaded</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🧪 System Tests</h2>
+            <button class="btn test-btn" onclick="testSessionCheck()">Test Session Check</button>
+            <button class="btn test-btn" onclick="testModalSystem()">Test Modal System</button>
+            <button class="btn test-btn" onclick="testEventListeners()">Test Event Listeners</button>
+            <button class="btn test-btn" onclick="testTaskAssignment()">Test Task Assignment</button>
+            <button class="btn test-btn" onclick="clearLog()">Clear Log</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>🎯 Task Cards</h2>
+            <p>Click any "Start Task" button to test the random task assignment system</p>
+            
+            <!-- Task Card 1 -->
+            <div class="task-card" data-category="air" data-task-id="1">
+                <div class="task-header">
+                    <div class="task-icon">🪴</div>
+                    <div class="task-meta">
+                        <h3>Install Air Purifying Plants</h3>
+                    </div>
+                    <div class="task-points">+120 pts</div>
+                </div>
+                <div class="task-description">
+                    Set up 10+ air-purifying plants in your home or office to naturally filter indoor air quality.
+                </div>
+                <div class="task-actions">
+                    <button class="btn btn-primary" data-action="start" data-task-id="1" data-task-title="Install Air Purifying Plants">
+                        🚀 Start Task
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Task Card 2 -->
+            <div class="task-card" data-category="water" data-task-id="2">
+                <div class="task-header">
+                    <div class="task-icon">🏖️</div>
+                    <div class="task-meta">
+                        <h3>Beach Cleanup Drive</h3>
+                    </div>
+                    <div class="task-points">+120 pts</div>
+                </div>
+                <div class="task-description">
+                    Lead a cleanup drive at a local water body. Collect and properly dispose of waste.
+                </div>
+                <div class="task-actions">
+                    <button class="btn btn-primary" data-action="start" data-task-id="2" data-task-title="Beach Cleanup Drive">
+                        🚀 Start Task
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Task Card 3 -->
+            <div class="task-card" data-category="community" data-task-id="3">
+                <div class="task-header">
+                    <div class="task-icon">🌱</div>
+                    <div class="task-meta">
+                        <h3>Community Garden Project</h3>
+                    </div>
+                    <div class="task-points">+250 pts</div>
+                </div>
+                <div class="task-description">
+                    Start a community garden to promote local food production and reduce carbon footprint.
+                </div>
+                <div class="task-actions">
+                    <button class="btn btn-primary" data-action="start" data-task-id="3" data-task-title="Community Garden Project">
+                        🚀 Start Task
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Task Assignment</h3>
+                <span class="modal-close" onclick="closeModal('taskModal')">&times;</span>
+            </div>
+            <div class="modal-body" id="taskModalBody">
+                <!-- Task details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load the fixed rewards.js -->
+    <script src="static/js/rewards.js"></script>
+    
+    <script>
+        // Status logging
+        function logStatus(message, type = 'info') {
+            const log = document.getElementById('statusLog');
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = `status-${type}`;
+            entry.textContent = `[${timestamp}] ${message}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+        
+        function clearLog() {
+            document.getElementById('statusLog').innerHTML = '<div class="status-info">[System] Log cleared</div>';
+        }
+        
+        // Test functions
+        function testSessionCheck() {
+            logStatus('Testing session check API...', 'info');
+            
+            fetch('/api/check-session')
+                .then(response => response.json())
+                .then(data => {
+                    logStatus(`Session check result: logged_in=${data.logged_in}, user_id=${data.user_id}`, 'success');
+                })
+                .catch(error => {
+                    logStatus(`Session check failed: ${error.message}`, 'error');
+                });
+        }
+        
+        function testModalSystem() {
+            logStatus('Testing modal system...', 'info');
+            
+            const modal = document.getElementById('taskModal');
+            if (modal) {
+                logStatus('Modal element found', 'success');
+                
+                if (typeof openModal === 'function') {
+                    logStatus('openModal function available', 'success');
+                    
+                    // Test opening modal
+                    const modalBody = document.getElementById('taskModalBody');
+                    modalBody.innerHTML = `
+                        <div style="text-align: center; padding: 20px;">
+                            <h4>✅ Modal Test Successful!</h4>
+                            <p>The modal system is working correctly.</p>
+                            <button class="btn" onclick="closeModal('taskModal')" style="margin-top: 15px;">Close</button>
+                        </div>
+                    `;
+                    
+                    openModal('taskModal');
+                    logStatus('Modal opened successfully', 'success');
+                } else {
+                    logStatus('openModal function not available', 'error');
+                }
+            } else {
+                logStatus('Modal element not found', 'error');
+            }
+        }
+        
+        function testEventListeners() {
+            logStatus('Testing event listeners...', 'info');
+            
+            const startButtons = document.querySelectorAll('[data-action="start"]');
+            logStatus(`Found ${startButtons.length} start task buttons`, 'info');
+            
+            if (startButtons.length > 0) {
+                logStatus('Event listeners should be attached to buttons', 'success');
+                
+                // Test if startTask function is available
+                if (typeof startTask === 'function') {
+                    logStatus('startTask function is available', 'success');
+                } else {
+                    logStatus('startTask function is NOT available', 'error');
+                }
+            } else {
+                logStatus('No start task buttons found', 'warning');
+            }
+        }
+        
+        function testTaskAssignment() {
+            logStatus('Testing task assignment API...', 'info');
+            
+            fetch('/start-task', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({})
+            })
+            .then(response => {
+                logStatus(`API response status: ${response.status}`, 'info');
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    logStatus(`Task assigned successfully: "${data.task.title}" (+${data.task.points} points)`, 'success');
+                } else {
+                    logStatus(`Task assignment failed: ${data.message}`, 'warning');
+                }
+            })
+            .catch(error => {
+                logStatus(`Task assignment API error: ${error.message}`, 'error');
+            });
+        }
+        
+        // Monitor all clicks for debugging
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('[data-action="start"]')) {
+                const button = e.target.closest('[data-action="start"]');
+                const taskId = button.getAttribute('data-task-id');
+                const taskTitle = button.getAttribute('data-task-title');
+                logStatus(`Start Task button clicked: ID=${taskId}, Title="${taskTitle}"`, 'info');
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            logStatus('Test page DOM loaded', 'success');
+            
+            setTimeout(() => {
+                logStatus('Running initial system checks...', 'info');
+                testSessionCheck();
+                testEventListeners();
+            }, 1000);
+        });
+        
+        // Catch JavaScript errors
+        window.addEventListener('error', function(e) {
+            logStatus(`JavaScript Error: ${e.message} at ${e.filename}:${e.lineno}`, 'error');
+        });
+    </script>
+</body>
+</html>

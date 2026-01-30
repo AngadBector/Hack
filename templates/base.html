@@ -23,9 +23,6 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
 </head>
 <body>
-    <!-- Environmental Pattern Background -->
-    <div class="environmental-pattern"></div>
-    
     <!-- Background Videos -->
     <video id="airVideo" muted loop playsinline preload="auto" class="bg-video active">
         <source src="{{ url_for('static', filename='videos/air.mp4') }}" type="video/mp4">
@@ -33,12 +30,14 @@
     <video id="waterVideo" muted loop playsinline preload="auto" class="bg-video">
         <source src="{{ url_for('static', filename='videos/water.mp4') }}" type="video/mp4">
     </video>
+    
+    <!-- Video Overlay for Theme Coloring -->
     <div class="video-overlay" id="videoOverlay"></div>
 
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo" onclick="window.location.href='{{ url_for('home') }}'">
+            <div class="logo" onclick="window.location.href='/'">
                 <span class="logo-air active">
                     <i class="fas fa-seedling"></i> INNOVENGERS
                 </span>

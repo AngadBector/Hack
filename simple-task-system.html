@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Task System</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .task-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .task-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .task-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+        
+        .task-meta h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+        }
+        
+        .task-category {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .task-description {
+            margin: 15px 0;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .task-details {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        
+        .task-detail {
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .task-detail i {
+            margin-right: 5px;
+            color: #4CAF50;
+        }
+        
+        .task-actions {
+            margin-top: 20px;
+        }
+        
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #4CAF50;
+            color: #4CAF50;
+        }
+        
+        .btn-outline:hover {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-success {
+            background: #2E7D32;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            color: #333;
+        }
+        
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            color: #2e7d32;
+        }
+        
+        .modal-close {
+            color: #666;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            color: #2e7d32;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .task-confirmation {
+            text-align: center;
+        }
+        
+        .confirmation-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .task-guidelines {
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .task-guidelines h5 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .task-guidelines ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .task-guidelines li {
+            margin: 8px 0;
+            color: #666;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        
+        .loading-spinner {
+            font-size: 3rem;
+            animation: spin 2s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .assigned-task-card {
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .task-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+        
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .badge-category {
+            background: rgba(76, 175, 80, 0.2);
+            color: #2e7d32;
+        }
+        
+        .badge-difficulty {
+            color: white;
+        }
+        
+        .badge-points {
+            background: rgba(255, 193, 7, 0.2);
+            color: #F57C00;
+        }
+        
+        .requirements-list {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .requirements-list li {
+            margin: 8px 0;
+            color: #666;
+        }
+        
+        .status-panel {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .status-success { color: #4CAF50; }
+        .status-error { color: #F44336; }
+        .status-info { color: #2196F3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-trophy"></i> Simple Task System</h1>
+            <p>Working implementation of the task assignment system</p>
+        </div>
+        
+        <div class="status-panel" id="statusPanel">
+            <div class="status-info">System ready - Click any Start Task button</div>
+        </div>
+        
+        <div class="tasks-grid">
+            <!-- Task 1 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-icon">🪴</div>
+                    <div class="task-meta">
+                        <h3>Install Air Purifying Plants</h3>
+                        <span class="task-category">air</span>
+                    </div>
+                </div>
+                <div class="task-description">
+                    Set up 10+ air-purifying plants in your home or office to naturally filter indoor air quality.
+                </div>
+                <div class="task-details">
+                    <div class="task-detail">
+                        <i class="fas fa-star"></i>
+                        <span>120 points</span>
+                    </div>
+                    <div class="task-detail">
+                        <i class="fas fa-clock"></i>
+                        <span>2-3 hours</span>
+                    </div>
+                    <div class="task-detail">
+                        <i class="fas fa-signal"></i>
+                        <span>Easy</span>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <button class="btn" onclick="startTask(1, 'Install Air Purifying Plants')">
+                        🚀 Start Task
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Task 2 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-icon">🏖️</div>
+                    <div class="task-meta">
+                        <h3>Beach Cleanup Drive</h3>
+                        <span class="task-category">water</span>
+                    </div>
+                </div>
+                <div class="task-description">
+                    Lead a cleanup drive at a local water body. Collect and properly dispose of waste.
+                </div>
+                <div class="task-details">
+                    <div class="task-detail">
+                        <i class="fas fa-star"></i>
+                        <span>120 points</span>
+                    </div>
+                    <div class="task-detail">
+                        <i class="fas fa-clock"></i>
+                        <span>2-3 hours</span>
+                    </div>
+                    <div class="task-detail">
+                        <i class="fas fa-signal"></i>
+                        <span>Medium</span>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <button class="btn" onclick="startTask(2, 'Beach Cleanup Drive')">
+                        🚀 Start Task
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Task 3 -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-icon">🌱</div>
+                    <div class="task-meta">
+                        <h3>Community Garden</h3>
+                        <span class="task-category">community</span>
+                    </div>
+                </div>
+                <div class="task-description">
+                    Start a community garden to promote local food production and reduce carbon footprint.
+                </div>
+                <div class="task-details">
+                    <div class="task-detail">
+                        <i class="fas fa-star"></i>
+                        <span>250 points</span>
+                    </div>
+                    <div class="task-detail">
+                        <i class="fas fa-clock"></i>
+                        <span>1 month</span>
+                    </div>
+                    <div class="task-detail">
+                        <i class="fas fa-signal"></i>
+                        <span>Hard</span>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <button class="btn" onclick="startTask(3, 'Community Garden')">
+                        🚀 Start Task
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Task 4 - In Progress -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-icon">🚫</div>
+                    <div class="task-meta">
+                        <h3>Plastic-Free Week</h3>
+                        <span class="task-category">waste</span>
+                    </div>
+                </div>
+                <div class="task-description">
+                    Live plastic-free for one week and document alternatives used.
+                </div>
+                <div class="task-details">
+                    <div class="task-detail">
+                        <i class="fas fa-star"></i>
+                        <span>90 points</span>
+                    </div>
+                    <div class="task-detail">
+                        <i class="fas fa-clock"></i>
+                        <span>1 week</span>
+                    </div>
+                    <div class="task-detail">
+                        <i class="fas fa-signal"></i>
+                        <span>Easy</span>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <button class="btn btn-outline" onclick="completeTask(4, 'Plastic-Free Week')">
+                        📸 Complete Task
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Task 5 - Completed -->
+            <div class="task-card">
+                <div class="task-header">
+                    <div class="task-icon">🚲</div>
+                    <div class="task-meta">
+                        <h3>Green Transportation</h3>
+                        <span class="task-category">air</span>
+                    </div>
+                </div>
+                <div class="task-description">
+                    Use only eco-friendly transportation for one week to reduce carbon emissions.
+                </div>
+                <div class="task-details">
+                    <div class="task-detail">
+                        <i class="fas fa-star"></i>
+                        <span>95 points</span>
+                    </div>
+                    <div class="task-detail">
+                        <i class="fas fa-clock"></i>
+                        <span>1 week</span>
+                    </div>
+                    <div class="task-detail">
+                        <i class="fas fa-signal"></i>
+                        <span>Easy</span>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <button class="btn btn-success" disabled>
+                        ✅ Completed
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Task Assignment</h3>
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="taskModalBody">
+                <!-- Task details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample tasks for random assignment
+        const availableTasks = [
+            {
+                id: 15,
+                title: 'Urban Tree Planting Initiative',
+                description: 'Plant 5 trees in your neighborhood and organize a community tree care program.',
+                category: 'air',
+                icon: '🌳',
+                points: 140,
+                difficulty: 'medium',
+                duration: '1 day',
+                requirements: [
+                    'Get permission from local authorities',
+                    'Purchase appropriate tree saplings',
+                    'Plant trees with proper spacing',
+                    'Create maintenance schedule'
+                ]
+            },
+            {
+                id: 16,
+                title: 'Solar Panel Installation Advocacy',
+                description: 'Research and promote solar panel installation in your community.',
+                category: 'community',
+                icon: '☀️',
+                points: 180,
+                difficulty: 'hard',
+                duration: '1 week',
+                requirements: [
+                    'Research solar panel benefits',
+                    'Create presentation materials',
+                    'Contact 10+ households',
+                    'Submit advocacy report'
+                ]
+            },
+            {
+                id: 17,
+                title: 'Organic Waste Reduction Program',
+                description: 'Implement a food waste reduction program in your household and neighborhood.',
+                category: 'waste',
+                icon: '🥬',
+                points: 125,
+                difficulty: 'medium',
+                duration: '2 weeks',
+                requirements: [
+                    'Track current food waste',
+                    'Implement reduction strategies',
+                    'Teach neighbors waste reduction',
+                    'Document waste reduction results'
+                ]
+            },
+            {
+                id: 18,
+                title: 'Green Transportation Challenge',
+                description: 'Use only eco-friendly transportation for one week to reduce carbon emissions.',
+                category: 'air',
+                icon: '🚲',
+                points: 95,
+                difficulty: 'easy',
+                duration: '1 week',
+                requirements: [
+                    'Plan eco-friendly routes',
+                    'Track daily transportation',
+                    'Calculate carbon savings',
+                    'Submit weekly log'
+                ]
+            },
+            {
+                id: 20,
+                title: 'Eco-Friendly Home Cleaning Products',
+                description: 'Replace all chemical cleaning products with homemade eco-friendly alternatives.',
+                category: 'water',
+                icon: '🧽',
+                points: 85,
+                difficulty: 'easy',
+                duration: '1 day',
+                requirements: [
+                    'Research eco-friendly recipes',
+                    'Make natural cleaning products',
+                    'Test effectiveness',
+                    'Share recipes with neighbors'
+                ]
+            }
+        ];
+        
+        // Status logging
+        function updateStatus(message, type = 'info') {
+            const panel = document.getElementById('statusPanel');
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = `status-${type}`;
+            entry.textContent = `[${timestamp}] ${message}`;
+            panel.appendChild(entry);
+            panel.scrollTop = panel.scrollHeight;
+        }
+        
+        // Start Task Function
+        function startTask(taskId, taskTitle) {
+            updateStatus(`Start Task clicked: ${taskTitle}`, 'info');
+            
+            // Show confirmation modal
+            const modalBody = document.getElementById('taskModalBody');
+            modalBody.innerHTML = `
+                <div class="task-confirmation">
+                    <div class="confirmation-icon">🎲</div>
+                    <h4>Get Random Environmental Task</h4>
+                    <p>Ready to make a difference? We'll assign you a random environmental task based on current environmental needs.</p>
+                    
+                    <div class="task-guidelines">
+                        <h5>🌍 What happens next:</h5>
+                        <ul>
+                            <li>You'll receive a randomly selected environmental task</li>
+                            <li>Get detailed instructions and requirements</li>
+                            <li>Complete the task within the given timeframe</li>
+                            <li>Submit evidence of your completion</li>
+                            <li>Earn points and badges upon verification</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                        <button class="btn" onclick="confirmStartRandomTask()">
+                            🎲 Get My Task
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            openModal();
+        }
+        
+        // Confirm Random Task Assignment
+        function confirmStartRandomTask() {
+            updateStatus('Random task assignment initiated', 'info');
+            
+            // Show loading state
+            const modalBody = document.getElementById('taskModalBody');
+            modalBody.innerHTML = `
+                <div class="task-confirmation">
+                    <div class="loading-spinner">🔄</div>
+                    <h4>Assigning Your Task...</h4>
+                    <p>Finding the perfect environmental task for you...</p>
+                </div>
+            `;
+            
+            // Simulate API call
+            setTimeout(() => {
+                const randomTask = availableTasks[Math.floor(Math.random() * availableTasks.length)];
+                displayAssignedTask(randomTask);
+                updateStatus(`Task assigned: "${randomTask.title}" (+${randomTask.points} points)`, 'success');
+            }, 2000);
+        }
+        
+        // Display Assigned Task
+        function displayAssignedTask(task) {
+            const difficultyColors = {
+                'easy': '#4CAF50',
+                'medium': '#FF9800', 
+                'hard': '#F44336'
+            };
+            
+            const difficultyColor = difficultyColors[task.difficulty] || '#2196F3';
+            
+            const modalBody = document.getElementById('taskModalBody');
+            modalBody.innerHTML = `
+                <div class="assigned-task">
+                    <div style="text-align: center; margin-bottom: 25px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">🎉</div>
+                        <h3>Task Assigned Successfully!</h3>
+                    </div>
+                    
+                    <div class="assigned-task-card">
+                        <div class="task-header">
+                            <div class="task-icon">${task.icon}</div>
+                            <div class="task-meta">
+                                <h4>${task.title}</h4>
+                                <div class="task-badges">
+                                    <span class="badge badge-category">${task.category}</span>
+                                    <span class="badge badge-difficulty" style="background-color: ${difficultyColor}">
+                                        ${task.difficulty}
+                                    </span>
+                                    <span class="badge badge-points">+${task.points} points</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-details">
+                            <p style="margin-bottom: 15px; color: #666;">${task.description}</p>
+                            
+                            <div style="margin-bottom: 15px;">
+                                <strong>⏱️ Duration:</strong> ${task.duration}
+                            </div>
+                            
+                            <div>
+                                <strong>📋 Requirements:</strong>
+                                <ul class="requirements-list">
+                                    ${task.requirements.map(req => `<li>${req}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 25px;">
+                        <p style="background: rgba(33, 150, 243, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 20px; color: #666; font-size: 0.9rem;">
+                            <strong>Next Steps:</strong> Your task has been assigned! In a real implementation, this would be added to your profile for tracking and completion.
+                        </p>
+                        
+                        <div class="modal-actions">
+                            <button class="btn btn-outline" onclick="closeModal()">Close</button>
+                            <button class="btn" onclick="goToProfile()">
+                                📊 View My Tasks
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Complete Task Function
+        function completeTask(taskId, taskTitle) {
+            updateStatus(`Complete Task clicked: ${taskTitle}`, 'info');
+            alert(`In a real implementation, this would open the task completion interface for "${taskTitle}"`);
+        }
+        
+        // Modal Functions
+        function openModal() {
+            document.getElementById('taskModal').style.display = 'block';
+            updateStatus('Task modal opened', 'info');
+        }
+        
+        function closeModal() {
+            document.getElementById('taskModal').style.display = 'none';
+            updateStatus('Task modal closed', 'info');
+        }
+        
+        function goToProfile() {
+            closeModal();
+            updateStatus('Redirecting to profile page...', 'info');
+            alert('In a real implementation, this would redirect to the user profile page.');
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('taskModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatus('Simple task system loaded successfully', 'success');
+            updateStatus('All Start Task buttons are functional', 'success');
+        });
+    </script>
+</body>
+</html>

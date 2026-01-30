@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOVENGERS | Environmental Awareness</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/components.css">
+    <link rel="stylesheet" href="static/css/eco-popup.css">
+    <link rel="stylesheet" href="static/css/fixed-ad.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .test-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .test-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .test-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            font-family: monospace;
+            text-align: left;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .theme-switcher {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .theme-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-btn.active {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+        
+        body.water-theme {
+            background: linear-gradient(135deg, #006064, #0097a7);
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            color: #fff;
+            margin-top: 0;
+        }
+        
+        .instructions ol {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .instructions li {
+            margin: 8px 0;
+        }
+        
+        .success {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .error {
+            color: #f44336;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="air-theme" data-page="home">
+    <div class="test-container">
+        <h1><i class="fas fa-seedling"></i> Advertisement Reload Test</h1>
+        <p>Testing that advertisements show on every page load and close buttons work properly</p>
+        
+        <div class="theme-switcher">
+            <button class="theme-btn active" id="airBtn" data-theme="air">
+                <i class="fas fa-wind"></i> Air Theme
+            </button>
+            <button class="theme-btn" id="waterBtn" data-theme="water">
+                <i class="fas fa-tint"></i> Water Theme
+            </button>
+        </div>
+        
+        <div class="test-buttons">
+            <button class="test-btn" onclick="reloadPage()">
+                <i class="fas fa-sync"></i> Reload Page
+            </button>
+            <button class="test-btn" onclick="switchTheme()">
+                <i class="fas fa-palette"></i> Switch Theme
+            </button>
+            <button class="test-btn" onclick="testCloseButtons()">
+                <i class="fas fa-times"></i> Test Close Buttons
+            </button>
+            <button class="test-btn" onclick="checkAds()">
+                <i class="fas fa-search"></i> Check Ads Status
+            </button>
+            <button class="test-btn" onclick="clearStatus()">
+                <i class="fas fa-trash"></i> Clear Status
+            </button>
+        </div>
+        
+        <div class="status" id="status">
+            <div class="success">✅ Test Status:</div>
+            <div>- Page loaded successfully</div>
+            <div>- Advertisements should appear on every page load</div>
+            <div>- Close buttons should work immediately</div>
+            <div>- Advertisements should reappear after page reload</div>
+            <div>- Theme switching should work properly</div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-clipboard-list"></i> Test Instructions:</h3>
+            <ol>
+                <li><strong>Initial Load:</strong> Check that both advertisements appear when page loads</li>
+                <li><strong>Close Test:</strong> Click the X button on both advertisements - they should close with smooth animation</li>
+                <li><strong>Reload Test:</strong> Click "Reload Page" - advertisements should appear again</li>
+                <li><strong>Theme Test:</strong> Switch themes - advertisements should update colors and reappear if closed</li>
+                <li><strong>Multiple Reload:</strong> Reload multiple times - should always show advertisements</li>
+                <li><strong>Console Check:</strong> Open browser console to verify no errors</li>
+            </ol>
+            
+            <h3><i class="fas fa-check-circle"></i> Expected Behavior:</h3>
+            <ul>
+                <li>✅ Advertisements show on every page load</li>
+                <li>✅ Close buttons work immediately when clicked</li>
+                <li>✅ Smooth closing animation</li>
+                <li>✅ No duplicate advertisements</li>
+                <li>✅ Advertisements reappear after page reload</li>
+                <li>✅ Theme colors update correctly</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="static/js/base.js"></script>
+    <script src="static/js/eco-popup.js"></script>
+    <script src="static/js/fixed-ad.js"></script>
+    
+    <script>
+        let testCount = 0;
+        
+        // Test functions
+        function reloadPage() {
+            updateStatus('🔄 Reloading page...', 'info');
+            setTimeout(() => {
+                location.reload();
+            }, 500);
+        }
+        
+        function switchTheme() {
+            const body = document.body;
+            const airBtn = document.getElementById('airBtn');
+            const waterBtn = document.getElementById('waterBtn');
+            
+            if (body.classList.contains('air-theme')) {
+                body.classList.remove('air-theme');
+                body.classList.add('water-theme');
+                airBtn.classList.remove('active');
+                waterBtn.classList.add('active');
+                updateStatus('💧 Switched to Water theme', 'success');
+                
+                // Dispatch theme change event
+                document.dispatchEvent(new CustomEvent('themeChanged', { 
+                    detail: { theme: 'water' } 
+                }));
+            } else {
+                body.classList.remove('water-theme');
+                body.classList.add('air-theme');
+                waterBtn.classList.remove('active');
+                airBtn.classList.add('active');
+                updateStatus('🌿 Switched to Air theme', 'success');
+                
+                // Dispatch theme change event
+                document.dispatchEvent(new CustomEvent('themeChanged', { 
+                    detail: { theme: 'air' } 
+                }));
+            }
+        }
+        
+        function testCloseButtons() {
+            const fixedAd = document.getElementById('fixedAdContainer');
+            const ecoPopup = document.getElementById('ecoPopupOverlay');
+            
+            let message = '🧪 Testing close buttons:\n';
+            
+            if (fixedAd) {
+                const closeBtn = fixedAd.querySelector('#fixedAdClose');
+                if (closeBtn) {
+                    message += '- Fixed Ad close button found ✅\n';
+                    message += '- Click the X button on the fixed advertisement to test\n';
+                } else {
+                    message += '- Fixed Ad close button NOT found ❌\n';
+                }
+            } else {
+                message += '- Fixed Ad not present\n';
+            }
+            
+            if (ecoPopup) {
+                const closeBtn = ecoPopup.querySelector('#ecoPopupClose');
+                if (closeBtn) {
+                    message += '- Eco Popup close button found ✅\n';
+                    message += '- Click the X button on the eco popup to test\n';
+                } else {
+                    message += '- Eco Popup close button NOT found ❌\n';
+                }
+            } else {
+                message += '- Eco Popup not present\n';
+            }
+            
+            updateStatus(message, 'info');
+        }
+        
+        function checkAds() {
+            const fixedAd = document.getElementById('fixedAdContainer');
+            const ecoPopup = document.getElementById('ecoPopupOverlay');
+            
+            let status = '🔍 Advertisement Status:\n';
+            status += `- Fixed Ad: ${fixedAd ? '✅ Present' : '❌ Not found'}\n`;
+            status += `- Eco Popup: ${ecoPopup ? '✅ Present' : '❌ Not found'}\n`;
+            
+            if (fixedAd) {
+                const closeBtn = fixedAd.querySelector('#fixedAdClose');
+                status += `- Fixed Ad Close Button: ${closeBtn ? '✅ Found' : '❌ Missing'}\n`;
+                const isVisible = fixedAd.style.display !== 'none' && fixedAd.style.opacity !== '0';
+                status += `- Fixed Ad Visible: ${isVisible ? '✅ Yes' : '❌ No'}\n`;
+            }
+            
+            if (ecoPopup) {
+                const closeBtn = ecoPopup.querySelector('#ecoPopupClose');
+                status += `- Eco Popup Close Button: ${closeBtn ? '✅ Found' : '❌ Missing'}\n`;
+                const isVisible = ecoPopup.style.display !== 'none' && ecoPopup.style.opacity !== '0';
+                status += `- Eco Popup Visible: ${isVisible ? '✅ Yes' : '❌ No'}\n`;
+            }
+            
+            updateStatus(status, 'info');
+        }
+        
+        function clearStatus() {
+            const status = document.getElementById('status');
+            status.innerHTML = '<div class="success">✅ Status cleared</div>';
+        }
+        
+        function updateStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'success' ? 'success' : type === 'error' ? 'error' : '';
+            status.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+            status.scrollTop = status.scrollHeight;
+        }
+        
+        // Theme button handlers
+        document.getElementById('airBtn').addEventListener('click', () => {
+            if (!document.body.classList.contains('air-theme')) {
+                switchTheme();
+            }
+        });
+        
+        document.getElementById('waterBtn').addEventListener('click', () => {
+            if (!document.body.classList.contains('water-theme')) {
+                switchTheme();
+            }
+        });
+        
+        // Monitor for advertisement events
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStatus('📄 DOM Content Loaded', 'success');
+            testCount++;
+            updateStatus(`🔢 Page load count: ${testCount}`, 'info');
+        });
+        
+        window.addEventListener('load', () => {
+            updateStatus('🚀 Window Loaded', 'success');
+            
+            // Check for advertisements after a short delay
+            setTimeout(() => {
+                checkAds();
+                updateStatus('💡 Tip: Try closing advertisements and then reloading the page', 'info');
+            }, 2000);
+        });
+        
+        // Monitor theme changes
+        document.addEventListener('themeChanged', (event) => {
+            updateStatus(`🎨 Theme changed to: ${event.detail.theme}`, 'success');
+            setTimeout(() => {
+                checkAds();
+            }, 1000);
+        });
+        
+        // Monitor advertisement close events
+        document.addEventListener('click', (e) => {
+            if (e.target && (e.target.id === 'fixedAdClose' || e.target.closest('#fixedAdClose'))) {
+                updateStatus('🗙 Fixed Advertisement close button clicked', 'success');
+            }
+            if (e.target && (e.target.id === 'ecoPopupClose' || e.target.closest('#ecoPopupClose'))) {
+                updateStatus('🗙 Eco Popup close button clicked', 'success');
+            }
+        });
+        
+        // Initial status
+        updateStatus('✅ Test page initialized - Advertisements should appear on every page load', 'success');
+        
+        // Store test count in localStorage to persist across reloads
+        const storedCount = localStorage.getItem('testReloadCount');
+        if (storedCount) {
+            testCount = parseInt(storedCount) + 1;
+        } else {
+            testCount = 1;
+        }
+        localStorage.setItem('testReloadCount', testCount.toString());
+    </script>
+</body>
+</html>

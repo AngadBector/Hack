@@ -306,7 +306,7 @@ body.water-theme .sponsor-info h4 {
 /* Water theme countdown timer */
 body.water-theme .countdown-timer {
     color: #1976D2;
-}
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
@@ -400,6 +400,32 @@ body.water-theme .eco-btn-primary:hover {
 body.water-theme .eco-btn-secondary {
     background: rgba(33, 150, 243, 0.1);
     color: #1976D2;
+/* Water theme eco-popup border overrides */
+body.water-theme .eco-popup {
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .eco-popup-close {
+    border: none;
+}
+
+body.water-theme .eco-stat {
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .sponsor-section {
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.water-theme .countdown-section {
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+body.water-theme .eco-popup-action {
+    border: none;
+}
+
+body.water-theme .eco-popup-action.secondary {
     border: 1px solid rgba(33, 150, 243, 0.3);
 }
 
