@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | INNOVENGERS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}?v=14.0">
+{% endblock %}
+
+{% block content %}
+<div class="profile-page-container">
+    <div class="profile-main-card">
+        <!-- Left Section - Profile Avatar -->
+        <div class="profile-avatar-section">
+            <div class="avatar-container">
+                <div class="avatar-circle">
+                    <div class="avatar-image">
+                        <span class="avatar-letter">{{ user.name[0].upper() if user and user.name else 'A' }}</span>
+                    </div>
+                    <div class="avatar-status-indicator">
+                        <i class="status-checkmark">✓</i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section - Profile Information -->
+        <div class="profile-info-section">
+            <!-- User Header -->
+            <div class="user-header">
+                <div class="user-name-row">
+                    <i class="user-icon">👤</i>
+                    <h1 class="user-name">{{ user.name if user and user.name else 'Angad Bector' }}</h1>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <div class="contact-row">
+                    <div class="contact-item">
+                        <i class="contact-icon">📱</i>
+                        <span class="contact-label">Phone:</span>
+                        <span class="contact-value">{{ user.phone if user and user.phone else '9876XXXXX' }}</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="contact-icon">🆔</i>
+                        <span class="contact-label">Aadhaar ID:</span>
+                        <span class="contact-value">{{ user.aadhaar if user and user.aadhaar else 'XXXX-XXXX-4321' }}</span>
+                    </div>
+                </div>
+                
+                <div class="location-row">
+                    <div class="location-item">
+                        <i class="location-icon">📍</i>
+                        <span class="location-label">City:</span>
+                        <span class="location-value">{{ user.city if user and user.city else 'Chandigarh' }}</span>
+                        <i class="verified-badge">✓</i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Points & Rewards Header -->
+            <div class="rewards-header">
+                <i class="rewards-icon">🌱</i>
+                <h2 class="rewards-title">Your Points & Rewards</h2>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Total Points</div>
+                        <div class="stat-number">{{ reward_system.total_points if reward_system and reward_system.total_points else 145 }}</div>
+                        <div class="stat-progress">
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill green-progress" style="width: 72%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Leaderboard Rank</div>
+                        <div class="stat-number">{{ stats.rank if stats and stats.rank else 18 }}</div>
+                        <div class="stat-progress">
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill orange-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Contribution Streak</div>
+                        <div class="stat-number">{{ stats.streak if stats and stats.streak else 7 }} days</div>
+                        <div class="stat-progress">
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill gray-progress" style="width: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards & Certificate Section -->
+            <div class="rewards-certificate-container">
+                <!-- Left: Rewards Info -->
+                <div class="rewards-info">
+                    <div class="reward-row">
+                        <i class="reward-icon">🎁</i>
+                        <span class="reward-label">Rewards Earned:</span>
+                        <span class="reward-value">Eco Gift</span>
+                    </div>
+                    <div class="reward-row">
+                        <span class="reward-label">Rewards Claimed:</span>
+                        <span class="reward-value">{{ reward_system.badges|length if reward_system and reward_system.badges else 1 }}</span>
+                    </div>
+                    <div class="reward-row">
+                        <span class="reward-label">Pending Rewards:</span>
+                        <span class="reward-value">0</span>
+                    </div>
+                </div>
+
+                <!-- Right: Certificate Info -->
+                <div class="certificate-info">
+                    <div class="cert-row">
+                        <i class="cert-icon">📜</i>
+                        <span class="cert-label">Certificate Status:</span>
+                        <span class="cert-status eligible">✓ Eligible</span>
+                    </div>
+                    <div class="cert-row">
+                        <span class="cert-label">Certificate Issued On:</span>
+                        <span class="cert-date">12 Jan 2026</span>
+                    </div>
+                    <button class="download-cert-button" data-action="download-certificate">
+                        <i class="download-icon">⬇️</i>
+                        <span>Download Certificate</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons-container">
+                <button class="action-button reports-button" data-url="{{ url_for('my_reports') }}">
+                    <i class="button-icon">📋</i>
+                    <span>View My Reports</span>
+                </button>
+                
+                <button class="action-button rewards-button" data-url="{{ url_for('rewards') }}">
+                    <i class="button-icon">🎁</i>
+                    <span>View My Rewards</span>
+                </button>
+                
+                <button class="action-button logout-button" data-url="{{ url_for('logout') }}">
+                    <i class="button-icon">🚪</i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Certificate download functionality
+function downloadCertificate() {
+    const certificateContent = `INNOVENGERS Environmental Certificate
+
+Certificate Name: Environmental Champion Certificate
+Recipient: {{ user.name if user and user.name else 'Angad Bector' }}
+Total Points: {{ reward_system.total_points if reward_system and reward_system.total_points else 145 }}
+Reports Submitted: {{ stats.reports_submitted if stats and stats.reports_submitted else 3 }}
+Leaderboard Rank: {{ stats.rank if stats and stats.rank else 18 }}
+Contribution Streak: {{ stats.streak if stats and stats.streak else 7 }} days
+
+This certifies exceptional contribution to environmental protection and awareness.
+
+Certificate ID: ENV-{{ user.id if user and user.id else '001' }}-2026
+Issued by: INNOVENGERS Environmental Platform
+Date: 12 Jan 2026
+Verified: ✓ Authentic Certificate`;
+
+    const link = document.createElement('a');
+    link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(certificateContent);
+    link.download = 'INNOVENGERS_Environmental_Certificate.txt';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    alert('🎉 Certificate downloaded successfully!');
+}
+
+// Action button handlers
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle action buttons
+    const actionButtons = document.querySelectorAll('.action-button');
+    actionButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const url = this.getAttribute('data-url');
+            if (url) {
+                window.location.href = url;
+            }
+        });
+    });
+    
+    // Handle certificate download button
+    const downloadBtn = document.querySelector('[data-action="download-certificate"]');
+    if (downloadBtn) {
+        downloadBtn.addEventListener('click', downloadCertificate);
+    }
+    
+    // Animate progress bars on load
+    const progressBars = document.querySelectorAll('.progress-bar-fill');
+    progressBars.forEach((bar, index) => {
+        const currentWidth = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+            bar.style.width = currentWidth;
+        }, 300 + (index * 200));
+    });
+    
+    console.log('✅ Profile page JavaScript loaded successfully');
+});
+</script>
+{% endblock %}
